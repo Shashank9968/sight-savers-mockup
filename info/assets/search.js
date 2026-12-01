@@ -35,7 +35,7 @@ const variants=q=>[[q,1]].concat((SYN[q]||[]).map(s=>[s,.92]));
 let IDX=null,loading=null;
 function prep(d){d._t=toks(d.title);d._b=toks(d.brand||'');d._a=toks((d.aliases||[]).join(' '));d._y=toks(d.body||'');d._n=norm(d.title);return d;}
 function load(){if(IDX)return Promise.resolve(IDX);if(loading)return loading;
-  loading=fetch('assets/search-index.json'+(V?'?v='+V:'')).then(r=>r.json()).then(j=>{j.docs.forEach(prep);j._s=j.suggest.map(s=>({s,_t:toks(s)}));IDX=j;return j;});return loading;}
+  loading=fetch((document.documentElement.getAttribute('data-root')||'./').replace(/\/?$/, '/')+'assets/search-index.json'+(V?'?v='+V:'')).then(r=>r.json()).then(j=>{j.docs.forEach(prep);j._s=j.suggest.map(s=>({s,_t:toks(s)}));IDX=j;return j;});return loading;}
 function scoreDoc(d,qt){let total=0,matched=0,need=0;
   for(const q of qt){const stop=STOP.has(q);if(!stop)need++;let best=0;
     for(const [v,w] of variants(q)){best=Math.max(best,w*Math.max(4*tokScore(v,d._t),3*tokScore(v,d._b),2.5*tokScore(v,d._a),1*tokScore(v,d._y)));}
@@ -66,8 +66,7 @@ const prodOpt=d=>opt(d.url,esc(d.title),esc(d.brand||d.body||''),d.image||'','',
 function groupsFor(q){
   const g=[];
   if(!q.trim()){
-    g.push([T.pop,(IDX?IDX.popular:[]).map(s=>opt('search.html?q='+encodeURIComponent(s),esc(s),'','',''))]);
-    return {g,total:0};
+    return {g:[],total:0};
   }
   const {qt,res,med}=search(q);
   const by=t=>res.filter(r=>t.includes(r.d.type)).map(r=>r.d);
@@ -124,7 +123,7 @@ if(page){
     const top=med&&i===0&&d.type==='clinic';
     const thumb=d.image?`<a class="sres-th" href="${d.url}" tabindex="-1" aria-hidden="true"><img src="${d.image}" alt="" loading="lazy"></a>`:`<span class="sres-th sres-ic" aria-hidden="true"><svg class="ico l"><use href="#i-${{brand:'star',clinic:'eye',service:'cal',store:'pin',faq:'info'}[d.type]||'search'}"/></svg></span>`;
     let acts='';
-    if(d.cta)acts=`<a class="btn ${top?'btn-book':'btn-ink'} btn-sm" href="${d.cta}">${d.type==='store'?'Book here':'Book an assessment'}</a>`;
+    if(d.cta)acts=`<a class="btn btn-ink btn-sm" href="${d.cta}">${d.type==='store'?'Book here':'Book an assessment'}</a>`;
     else if(d.type==='service'&&/book\.html/.test(d.url))acts=`<a class="btn btn-ink btn-sm" href="${d.url}">Book</a>`;
     return `<li class="sres-item${top?' sres-med':''}">${thumb}<div class="sres-b"><span class="mono">${label[d.type]}${d.brand&&d.type==='product'?' · '+esc(d.brand):''}${top?' · in store only':''}</span><h2><a href="${d.url}">${esc(d.title)}</a></h2><p class="small muted">${esc(d.body)}</p></div><div class="sres-acts">${acts}</div></li>`;}
   function run(){
@@ -135,13 +134,12 @@ if(page){
       list.innerHTML=shown.slice(0,40).map((r,i)=>item(r.d,i,med)).join('');
       cnt.textContent=q?`${shown.length} result${shown.length===1?'':'s'} for “${q}”`:'Type to search';
       empty.hidden=!!(q&&shown.length);
-      $('[data-sempty-h]').textContent=q?`No results for “${q}”.`:'Popular searches';
+      var eh=$('[data-sempty-h]');if(eh)eh.textContent=q?`No results for “${q}”.`:'';
       const u=new URL(location);u.searchParams.set('q',q);if(ft!=='all')u.searchParams.set('type',ft);else u.searchParams.delete('type');history.replaceState(null,'',u);
       document.title=(q?`“${q}” · `:'')+'Search · Sight Savers Optics';});}
   let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,150);});
   $('#sform').addEventListener('submit',e=>{e.preventDefault();run();});
   $$('[data-sf]').forEach(c=>c.addEventListener('click',()=>{ft=c.dataset.sf;run();}));
-  load().then(()=>{$('[data-spop]').innerHTML=IDX.popular.map(s=>`<a class="chip" href="search.html?q=${encodeURIComponent(s)}">${esc(s)}</a>`).join('');
-    run();});
+  load().then(()=>{var pop=$('[data-spop]');if(pop)pop.innerHTML='';run();});
 }
 })();

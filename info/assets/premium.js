@@ -44,7 +44,7 @@ d.addEventListener('click',function(e){var b=e.target.closest('[data-qf]');if(!b
   var f=(D.frames||[]).find(function(x){return x.id===b.dataset.qf});if(!f)return;var card=b.closest('.lq');
   var col=(card.querySelector('.lq-s[aria-pressed=true]')||{}).dataset;col=col&&col.col||f.cols[0];var sz=(card.querySelector('.lq-z[aria-pressed=true]')||{}).dataset;sz=sz&&sz.sz||f.sizes[0][0];
   var C=D.cols||{};var c=A.getCart();c.push({id:f.id,name:f.name,brand:f.brand,img:'assets/img/frames/'+f.id+'-'+col+'.svg',price:f.price,q:1,del:'deliver',frame:true,opt:(C[col]?C[col][0]:col)+' · size '+sz+' · lenses added in store'});
-  A.setCart(c);A.added();b.classList.add('ok');b.textContent='Added';setTimeout(function(){b.classList.remove('ok');b.textContent='Add to cart'},1600)});
+  A.setCart(c);A.added();b.classList.add('ok');b.textContent='Added';setTimeout(function(){b.classList.remove('ok');b.textContent='Book a visit'},1600)});
 $$('[data-lq]').forEach(function(car){var sec=car.closest('section'),tabs=$$('[role=tab]',sec),tr=car.querySelector('.car-track'),items=$$('.car-i',car);
   var sel=function(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});if(focus)t.focus();
     var k=t.dataset.tab;items.forEach(function(i){i.hidden=k==='all'?!i.hasAttribute('data-feat'):i.dataset.fk!==k});tr.setAttribute('aria-labelledby',t.id);tr.scrollLeft=0;

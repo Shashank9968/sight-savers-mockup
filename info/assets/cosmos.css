@@ -674,7 +674,7 @@ img[src*="/products/"],img[src*="/studio/"],img[src*="/frames/"],img[src$=".svg"
 .crumb a{min-height:48px}
 footer a{min-height:48px}
 footer .legal a,.legal a{min-width:48px}
-/* Product-card "Add to cart" / "Choose power" button dropped to 44px on narrow screens */
+/* Product-card "Book a visit" / "Choose power" button dropped to 44px on narrow screens */
 @media (max-width:640px){.pcard .lq-qa{min-height:48px}}
 /* Recommendation-rail cards ("You may also need", "Similar lenses"): the product-name link was
    a bare text line (~24px tall). Match the pcard/cz-ex pattern already used elsewhere on the

@@ -6,7 +6,7 @@
 
    Variants                     Use
    .btn-book                    primary booking action (Book red)
-   .btn-ink                     non-booking primary (Add to cart, Show times, Search)
+   .btn-ink                     non-booking primary (Book a visit, Show times, Search)
    .btn-line                    secondary outline: light bg -> ink hairline; on .on-photo/.on-dark -> translucent white outline (no blur)
    .btn-white / .btn-on-dark    white filled, for dark photos and dark bands
    .btn-wa                      WhatsApp (soft green tint; solid green on dark)
