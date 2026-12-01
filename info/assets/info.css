@@ -175,7 +175,10 @@
   .info-browse { grid-template-columns:1fr; }
 }
 
-/* ——— Type: Inter Tight (EN headings + body), IBM Plex Sans Arabic (AR). Weights 400/500/600/700 are distinct files. ——— */
+/* ——— Type: Fraunces (EN headings, incl. italic accents) + Inter Tight (body). IBM Plex Sans Arabic (AR). ——— */
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;}
+
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
@@ -186,7 +189,7 @@
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
 :root{
-  --disp:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Fraunces",Georgia,"Times New Roman",serif;
   --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --sans:var(--body);
   --ar:"IBM Plex Sans Arabic","Inter Tight",Tahoma,sans-serif;
@@ -195,18 +198,43 @@
 html,body{font-family:var(--body);font-size:16px;line-height:1.5;font-weight:400;
   font-synthesis:none;-webkit-font-smoothing:antialiased;}
 body.ar{font-family:var(--ar);}
-h1,h2,.d1,.d2,.d3,.h-disp,.tag,.ftr .tag,h3{
+h1,h2,.d1,.d2,.d3,.h-disp{
   font-family:var(--disp)!important;
+  font-weight:400!important;
+  font-style:normal;
+  font-optical-sizing:auto;
+  letter-spacing:-.02em!important;
+}
+h1,.h-disp,.d1,.ph-head h1,.cl-head h1,.about-hero-text h1{
+  font-size:clamp(40px,5vw,64px);
+  line-height:1.1;
+}
+h2,.d3,.hs-h2,.about-statement{
+  font-size:clamp(28px,3vw,40px);
+  line-height:1.15;
+}
+/* Fraunces is display-only: never below 28px. Card/item titles use the body sans. */
+h3,.tag,.ftr .tag,
+.info-types h3,.info-cap-name,.bf-n,.bf-also-h,
+.hs-sv h3,.hs-st h3,
+.about-node .about-node-t,.about-pillar h3,
+.sv2-steps h3,.sv2-trust b,.sv2-faq summary,.gf-out b,
+.gf-face h3,.gf-store h3{
+  font-family:var(--body)!important;
   font-weight:600!important;
+  font-size:18px!important;
+  line-height:1.3!important;
   font-style:normal!important;
+  font-optical-sizing:auto;
   font-variation-settings:normal!important;
-  letter-spacing:-.015em!important;
+  letter-spacing:-.01em!important;
 }
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .d2,[dir=rtl] .d3,.ar h1,.ar h2,.ar h3,.ar .d2,.ar .d3,.ar .h-disp{
   font-family:var(--ar)!important;letter-spacing:0!important;font-weight:600!important;
 }
-.focus-word{font-style:normal!important;font-weight:600!important;}
+.focus-word{font-style:italic!important;font-weight:400!important;font-variation-settings:"opsz" 144;}
 .focus-word::after{display:none;}
+.ar .focus-word,[dir=rtl] .focus-word{font-style:normal!important;font-family:var(--ar)!important;font-variation-settings:normal!important;}
 .sv2-steps h3,.sv2-trust b,.sv2-faq summary,.gf-out b{
   font-family:var(--disp)!important;font-weight:600!important;font-style:normal!important;
 }
@@ -911,9 +939,8 @@ body.hiq .xq1 h1.h-disp,
 .sv2-steps h3, .sv2-trust b, .sv2-faq summary, .sv2-pc2 summary b,
 .gf-track {
   font-family: var(--disp) !important;
-  font-weight: 600 !important;
-  font-style: normal !important;
-  font-variation-settings: normal !important;
+  font-weight: 400 !important;
+  font-variation-settings: "opsz" 144;
 }
 body.hiq .xq-eb,
 .sv2-eb, .sv2-pc b, .sv2-num,
@@ -1154,7 +1181,6 @@ html body .hdr .info-lang-btn.is-active{
 .ar .about-link{font-family:var(--ar);}
 .about-link:hover{text-decoration-color:var(--ab-ink);}
 .about-link span{margin-inline-start:6px;}
-[dir=rtl] .about-link span{display:inline-block;transform:scaleX(-1);}
 .about-links{display:flex;flex-wrap:wrap;gap:0 24px;}
 .about-hero-stores{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--ab-line);display:flex;flex-wrap:wrap;gap:4px 0;font:600 14px/1.5 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ab-ink);}
 .about-hero-stores li+li::before{content:"\00b7";margin-inline:12px;color:var(--ab-mute);}
@@ -1273,7 +1299,7 @@ html body .hdr .info-lang-btn.is-active{
 :root{--hs-pad:clamp(64px,9vw,128px);--hs-ink:#0D1B2A;--hs-mute:#4F5B68;--hs-line:#DADEE3;}
 body{font-feature-settings:"ss01" 0;}
 html[lang=ar] body,.ar{--disp:var(--ar);--body:var(--ar);}
-.focus-word{position:relative;white-space:nowrap;font-style:normal;}
+.focus-word{position:relative;white-space:nowrap;font-style:italic;}
 .focus-word::after{display:block!important;content:"";position:absolute;left:-.06em;right:-.06em;bottom:.02em;height:.08em;border-radius:9px;background:linear-gradient(90deg,transparent,currentColor 20%,currentColor 80%,transparent);opacity:.4;}
 .ar .focus-word::after,[dir=rtl] .focus-word::after{display:none!important;}
 
@@ -1327,7 +1353,7 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
 .hs-h2{font:600 clamp(28px,3.2vw,44px)/1.15 var(--disp)!important;letter-spacing:-.02em!important;color:var(--hs-ink);margin:0 0 40px;text-wrap:balance;}
 .hs-head .hs-h2{margin:0;}
 .ar .hs-h2{letter-spacing:0!important;line-height:1.3;}
-.hs-svs,.hs-sts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);}
+.hs-svs,.hs-sts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:start;}
 .hs-sv,.hs-st{padding-inline:32px;border-inline-start:1px solid var(--hs-line);}
 .hs-sv:first-child,.hs-st:first-child{padding-inline-start:0;border-inline-start:0;}
 .hs-sv:last-child,.hs-st:last-child{padding-inline-end:0;}
@@ -1345,7 +1371,6 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
 .hs .about-link{display:inline-flex;align-items:center;min-height:48px;font:600 16px/1 var(--body);color:var(--hs-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#B4BBC3;}
 .hs .about-link:hover{text-decoration-color:var(--hs-ink);}
 .hs .about-link span{margin-inline-start:6px;}
-[dir=rtl] .hs .about-link span{display:inline-block;transform:scaleX(-1);}
 .hs .about-links{display:flex;flex-wrap:wrap;gap:0 24px;}
 .hs .about-ctas{display:flex;flex-wrap:wrap;gap:12px;}
 .hs .about-ctas .btn{min-height:48px;height:48px;border-radius:999px;padding:0 24px;font:600 16px/1 var(--body);}
@@ -1400,10 +1425,10 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
   html body{font-size:16px;line-height:1.55;}
   html body main p,html body main li{line-height:1.55;}
   html body main h1,html body .about-hero-text h1,html body .irishero h1{font-size:clamp(30px,8vw,40px)!important;line-height:1.15;}
-  html body main h2,html body .hs-h2,html body .d2{font-size:clamp(24px,6.5vw,30px)!important;line-height:1.2;}
+  html body main h2,html body .hs-h2,html body .d2{font-size:clamp(28px,7.2vw,32px)!important;line-height:1.2;}
   html body .wrap,html body .about-pg .wrap,html body .hs .wrap,html body .hs .wrap.rv{padding-inline:20px;}
   html body .hs .wrap{padding-inline:20px;}
-  html body .about-statement{font-size:clamp(24px,6.5vw,30px);}
+  html body .about-statement{font-size:clamp(28px,7.2vw,32px);}
   .hs-svs,.hs-sts{grid-template-columns:1fr;}
   .hs-sv,.hs-st,.hs-sv:first-child,.hs-sv:last-child,.hs-st:first-child,.hs-st:last-child{padding:24px 0;border-inline-start:0;border-top:1px solid var(--hs-line);}
   .hs-sv:first-child,.hs-st:first-child{border-top:0;padding-top:0;}
@@ -1458,3 +1483,242 @@ html body .mbar{display:none!important;}
   /* Desktop keeps the 3 quick links; mobile already has search + Book + WhatsApp */
   html body .ih-opts.info-sopts{display:none;}
 }
+/* Fraunces optical size on About and review display lines (EN only). */
+.about-hero-text h1,.about-statement,.about-node .about-node-t,.about-pillar h3,
+.about-review blockquote p,.rv-q,.hs-h2,.ih-t h1{
+  font-variation-settings:"opsz" 144;
+}
+.about-hero-text h1,.about-statement,.about-node .about-node-t,.hs-h2{
+  font-weight:400!important;
+}
+
+/* Home + stores page: real storefront photos (3:2). Keep the sign at the top. */
+.hs-st-ph{margin:16px 0 0;aspect-ratio:3/2;overflow:hidden;background:#F4F6F8;}
+.hs-st-ph img,.store-ph img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.store-ph picture{display:block;width:100%;height:100%;}
+@media (max-width:800px){
+  html body .store-ph{display:block;margin-top:16px;}
+}
+
+/* ===== v14 type: Fraunces only at 28px+. Small titles stay Inter Tight 600. ===== */
+h3,.tag,.ftr .tag,
+.info-types h3,.cl-types h3,.info-cap-name,.bf-n,.bf-also-h,
+.hs-sv h3,.hs-st h3,
+.about-node .about-node-t,.about-pillar h3,
+.sv2-steps h3,.sv2-trust b,.sv2-faq summary,.sv2-pc2 summary b,.gf-out b,.gf-why b,
+.gf-face h3,.gf-store h3{
+  font-family:var(--body)!important;
+  font-weight:600!important;
+  font-size:18px!important;
+  line-height:1.3!important;
+  font-style:normal!important;
+  font-variation-settings:normal!important;
+  letter-spacing:-.01em!important;
+}
+/* Low-vision menu figure: printed-menu text is small, so it uses the body sans too. */
+.lvf-title-html,.lvf-dish-html,.lvf-key-html{font-family:var(--body)!important;font-variation-settings:normal!important;}
+.ar h3,.ar .tag,.ar .ftr .tag,
+.ar .info-types h3,.ar .hs-sv h3,.ar .hs-st h3,
+.ar .about-node .about-node-t,.ar .about-pillar h3,
+.ar .bf-n,.ar .bf-also-h{
+  font-family:var(--ar)!important;
+  letter-spacing:0!important;
+}
+h1,h2,.d1,.d2,.d3,.h-disp,.hs-h2,.about-hero-text h1,.about-statement,.ih-t h1{
+  font-optical-sizing:auto;
+}
+/* Keep review quotes as Fraunces by staying at 28px+ */
+.about-review blockquote p,.rv-q{
+  font-family:var(--disp)!important;
+  font-weight:400!important;
+  font-size:clamp(28px,2.6vw,32px)!important;
+  line-height:1.35!important;
+  font-optical-sizing:auto;
+}
+.ar .about-review blockquote p,.ar .rv-q{font-family:var(--ar)!important;letter-spacing:0!important;}
+
+/* H2 size cap site-wide (home section titles included) */
+.hs-h2,h2,.d3{
+  font-size:clamp(28px,3vw,40px)!important;
+  line-height:1.15!important;
+  font-family:var(--disp)!important;
+  font-weight:400!important;
+}
+.ar .hs-h2,.ar h2,.ar .d3{font-family:var(--ar)!important;letter-spacing:0!important;}
+
+/* ===== Contact lenses / coloured page layout ===== */
+.cl-sec,.cl-head,.cl-close{
+  padding-block:clamp(64px,8vw,112px);
+}
+.cl-head{border-bottom:0;}
+/* One token between sections: stacked white sections share the gap instead of doubling it. */
+.cl-head + .cl-sec,.cl-sec + .cl-sec{padding-top:0;}
+.cl-head .wrap,.cl-sec .wrap,.cl-close .wrap{
+  max-width:1200px;
+  padding-inline:max(24px,calc((100vw - 1200px)/2));
+}
+.cl-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,0.9fr);
+  gap:32px 48px;
+  align-items:start;
+}
+.cl-hero-text{padding-top:clamp(8px,2vw,24px);}
+.cl-hero-text .lead{margin:0 0 24px;max-width:52ch;}
+.cl-hero-text .ctas,.cl-split-text .ctas,.cl-close .ctas{
+  display:flex;flex-wrap:wrap;gap:12px;margin:0;
+}
+.cl-hero-text .btn,.cl-split-text .btn,.cl-close .btn{
+  min-height:48px;height:48px;padding:0 24px;box-sizing:border-box;
+}
+.cl-photo{margin:0;}
+.cl-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:0;background:#F4F6F8;}
+
+/* Types we fit: ruled columns, no boxes */
+.cl-types-sec .d3{margin:0 0 28px;}
+.info-types.cl-types{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:24px;
+  list-style:none;margin:0;padding:0;
+}
+.info-types.cl-types li{
+  padding:16px 0 0;
+  border:0;
+  border-top:1px solid var(--line,#DADEE3);
+  background:transparent;
+}
+.info-types.cl-types h3{margin:0 0 8px;}
+.info-types.cl-types p{margin:0;font-size:16px;line-height:1.5;color:var(--ink-2,#5B6675);}
+.info-note{font-size:15px;color:var(--ink-2,#5B6675);margin-top:24px;font-weight:400;}
+.info-note a.lnk,.info-note a{
+  font-weight:400!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-color:#B4BBC3;
+}
+
+/* White flat-lay band */
+.cl-band{margin:0 auto;max-width:1200px;}
+.cl-band img{
+  display:block;width:100%;height:auto;
+  aspect-ratio:21/9;object-fit:cover;object-position:center top;
+  border-radius:0;background:#F4F6F8;
+}
+.cl-band figcaption{
+  margin:10px 0 0;
+  font-size:14px;line-height:1.4;
+  color:var(--ink-2,#5B6675);
+  font-weight:400;
+}
+
+/* Brands: same ruled list as And many more, 3 / 2 columns */
+.cl-brands{
+  list-style:none;margin:16px 0 0;padding:0;
+  columns:3;column-gap:32px;
+  border-top:1px solid var(--hs-line,#DADEE3);
+}
+.cl-brands li{
+  break-inside:avoid;
+  font:400 16px/1.4 var(--body)!important;
+  padding:12px 0;
+  border-bottom:1px solid var(--hs-line,#DADEE3);
+  color:var(--ink,#1D242B)!important;
+}
+.cl-brand-note{
+  display:inline;
+  margin-inline-start:8px;
+  font:400 14px/1.4 var(--body)!important;
+  color:var(--ink-2,#5B6675)!important;
+}
+.ar .cl-brands li,.ar .cl-brand-note{font-family:var(--ar)!important;}
+
+/* Coloured lenses: 6/6, 4:5 portrait ~420px, face in frame */
+.cl-split{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px 48px;
+  align-items:start;
+}
+.cl-split-text .lead{margin:12px 0 24px;max-width:52ch;}
+.cl-portrait{width:420px;max-width:100%;margin:0;justify-self:end;}
+.cl-portrait img{
+  width:420px;max-width:100%;height:auto;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:center 35%;
+  border-radius:0;
+  filter:saturate(.92);
+}
+
+/* Pale close, same as home Start with a visit */
+.cl-close{background:#F4F6F8;}
+.cl-close .hs-h2{margin:0 0 16px;color:var(--hs-ink,#0D1B2A);}
+.cl-close .lead{font-size:18px;line-height:1.6;max-width:56ch;margin:0 0 24px;color:#1D242B;}
+.cl-close .ctas{margin:0 0 16px;}
+.cl-call,.cl-stores{margin:0;font-size:16px;line-height:1.5;}
+.cl-call,.cl-stores a{
+  display:inline-flex;align-items:center;
+  min-height:48px;
+  color:var(--hs-ink,#0D1B2A);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-color:#B4BBC3;
+  font-weight:400;
+}
+.cl-call:hover,.cl-stores a:hover{text-decoration-color:currentColor;}
+.cl-stores{margin-top:0;}
+.ar .cl-call,.ar .cl-stores a,.ar .cl-close .lead{font-family:var(--ar);}
+
+@media (max-width:800px){
+  .cl-head .wrap,.cl-sec .wrap,.cl-close .wrap{padding-inline:20px;}
+  .cl-hero,.cl-split{grid-template-columns:1fr;gap:24px;}
+  .cl-hero-text{padding-top:0;}
+  .cl-hero-text .ctas,.cl-split-text .ctas,.cl-close .ctas{
+    flex-direction:column;align-items:stretch;
+  }
+  .cl-hero-text .btn,.cl-split-text .btn,.cl-close .btn{width:100%;}
+  .info-types.cl-types{grid-template-columns:1fr;gap:0;}
+  .info-types.cl-types li{padding:16px 0;border-top:1px solid var(--line,#DADEE3);}
+  .info-types.cl-types li:first-child{border-top:1px solid var(--line,#DADEE3);}
+  .cl-band img{aspect-ratio:4/3;object-position:center top;}
+  .cl-brands{columns:2;column-gap:20px;}
+  /* item 8: image first (already in DOM after text on desktop — reorder on mobile) */
+  .cl-split{display:flex;flex-direction:column;}
+  .cl-portrait{order:-1;width:100%;}
+  .cl-portrait img{width:100%;}
+  .cl-split-text .ctas{margin-top:8px;}
+}
+
+/* ===== v15 review fixes (type scale, 14px floor, 48px taps, Arabic, focus) ===== */
+/* H1 page titles: one desktop scale, clamp(40px,5vw,64px). Home .irishero keeps its own clamp. */
+@media (min-width:801px){
+  html body main .lhero h1,
+  html body main .sv2-hero h1,
+  html body.hiq main .xq1 h1,
+  html body main h1.d2,
+  html body main .about-hero-text h1,
+  html body main .shx-h1{font-size:clamp(40px,5vw,64px)!important;line-height:1.08!important;}
+}
+/* Specialist clinic hero matched the 30–40px mobile H1 used on every other page. */
+@media (max-width:800px){html body main .sv2-hero h1{font-size:clamp(30px,8vw,40px)!important;line-height:1.15!important;}}
+/* 14px text floor */
+html body .sv2-eb{font-size:14px;}
+html body #bkf .slots label{font-size:14px;}
+/* 48px taps: language toggle (hit area grows past the 42px pill), mobile logo, footer links */
+.info-lang-btn{position:relative;}
+.info-lang-btn::after{content:"";position:absolute;inset:-4.5px 0;}
+@media (max-width:800px){
+  .info-lang-btn{min-width:48px;}
+  html body .hdr .brand{min-width:48px;justify-content:center;}
+}
+.ftr li a{min-width:48px;}
+/* Home hero search: a visible keyboard focus ring, not only a 1px border change */
+.ih-s:has(input:focus-visible){outline:2px solid var(--focus,#1D242B);outline-offset:2px;}
+/* Arabic: no tracking and no italic anywhere (uppercase-label tracking and Latin italics leaked into RTL). */
+html[lang=ar] body,html[lang=ar] body *{letter-spacing:0!important;font-style:normal!important;}
+/* RTL: SVG link arrows point forward (left), and the hover nudge follows them. Text arrows are swapped to ← in i18n_ar.py. */
+[dir=rtl] .lnk:not(.lnk-wa) .ico{transform:scaleX(-1);}
+[dir=rtl] .lnk:not(.lnk-wa):hover .ico{transform:scaleX(-1) translateX(3px);}
+/* Specialist-clinic heroes: three CTAs wrapped raggedly (and differently in EN/AR) on phones; stack them full width like every other hero. */
+@media (max-width:560px){html body main .sp-lhero .ctas>.btn{flex:1 1 100%;}}

@@ -118,25 +118,25 @@ if(page){
   const inp=$('#sq'),list=$('[data-sres]'),cnt=$('[data-scount]'),empty=$('[data-sempty]');
   const P=new URLSearchParams(location.search);inp.value=P.get('q')||'';let ft=P.get('type')||'all';
   const TY={brand:d=>d.type==='brand',service:d=>d.type==='clinic'||d.type==='service',store:d=>d.type==='store',faq:d=>d.type==='faq'};
-  const label={product:'Product',brand:'Brand',clinic:'Specialist clinic',service:'Service',store:'Store',faq:'Help'};
+  const label=AR?{product:'منتج',brand:'علامة',clinic:'العيادة التخصصية',service:'الخدمة',store:'الفرع',faq:'مساعدة'}:{product:'Product',brand:'Brand',clinic:'Specialist clinic',service:'Service',store:'Store',faq:'Help'};
   function item(d,i,med){
     const top=med&&i===0&&d.type==='clinic';
     const thumb=d.image?`<a class="sres-th" href="${d.url}" tabindex="-1" aria-hidden="true"><img src="${d.image}" alt="" loading="lazy"></a>`:`<span class="sres-th sres-ic" aria-hidden="true"><svg class="ico l"><use href="#i-${{brand:'star',clinic:'eye',service:'cal',store:'pin',faq:'info'}[d.type]||'search'}"/></svg></span>`;
     let acts='';
-    if(d.cta)acts=`<a class="btn btn-ink btn-sm" href="${d.cta}">${d.type==='store'?'Book here':'Book an assessment'}</a>`;
-    else if(d.type==='service'&&/book\.html/.test(d.url))acts=`<a class="btn btn-ink btn-sm" href="${d.url}">Book</a>`;
-    return `<li class="sres-item${top?' sres-med':''}">${thumb}<div class="sres-b"><span class="mono">${label[d.type]}${d.brand&&d.type==='product'?' · '+esc(d.brand):''}${top?' · in store only':''}</span><h2><a href="${d.url}">${esc(d.title)}</a></h2><p class="small muted">${esc(d.body)}</p></div><div class="sres-acts">${acts}</div></li>`;}
+    if(d.cta)acts=`<a class="btn btn-ink btn-sm" href="${d.cta}">${d.type==='store'?(AR?'احجز هنا':'Book here'):(AR?'احجز تقييماً':'Book an assessment')}</a>`;
+    else if(d.type==='service'&&/book\.html/.test(d.url))acts=`<a class="btn btn-ink btn-sm" href="${d.url}">${T.book}</a>`;
+    return `<li class="sres-item${top?' sres-med':''}">${thumb}<div class="sres-b"><span class="mono">${label[d.type]}${d.brand&&d.type==='product'?' · '+esc(d.brand):''}${top?(AR?' · في الفرع فقط':' · in store only'):''}</span><h2><a href="${d.url}">${esc(d.title)}</a></h2><p class="small muted">${esc(d.body)}</p></div><div class="sres-acts">${acts}</div></li>`;}
   function run(){
     load().then(()=>{const q=inp.value.trim();const {res,med}=search(q);
       const counts={all:res.length};Object.keys(TY).forEach(k=>counts[k]=res.filter(r=>TY[k](r.d)).length);
       $$('[data-sf]').forEach(c=>{c.setAttribute('aria-pressed',c.dataset.sf===ft);$('.n',c).textContent=counts[c.dataset.sf]||0;});
       const shown=ft==='all'?res:res.filter(r=>(TY[ft]||(()=>true))(r.d));
       list.innerHTML=shown.slice(0,40).map((r,i)=>item(r.d,i,med)).join('');
-      cnt.textContent=q?`${shown.length} result${shown.length===1?'':'s'} for “${q}”`:'Type to search';
+      cnt.textContent=q?(AR?`${shown.length} ${T.res} لـ «${q}»`:`${shown.length} result${shown.length===1?'':'s'} for “${q}”`):(AR?'اكتب للبحث':'Type to search');
       empty.hidden=!!(q&&shown.length);
-      var eh=$('[data-sempty-h]');if(eh)eh.textContent=q?`No results for “${q}”.`:'';
+      var eh=$('[data-sempty-h]');if(eh)eh.textContent=q?(AR?`لا توجد نتائج لـ «${q}».`:`No results for “${q}”.`):'';
       const u=new URL(location);u.searchParams.set('q',q);if(ft!=='all')u.searchParams.set('type',ft);else u.searchParams.delete('type');history.replaceState(null,'',u);
-      document.title=(q?`“${q}” · `:'')+'Search · Sight Savers Optics';});}
+      document.title=(q?(AR?`«${q}» · `:`“${q}” · `):'')+(AR?'البحث · Sight Savers Optics':'Search · Sight Savers Optics');});}
   let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,150);});
   $('#sform').addEventListener('submit',e=>{e.preventDefault();run();});
   $$('[data-sf]').forEach(c=>c.addEventListener('click',()=>{ft=c.dataset.sf;run();}));
