@@ -41,3 +41,18 @@
 .info-contact .btn-line { color:#fff; border-color:rgba(255,255,255,.55); }
 .info-contact .btn-line:hover, .info-contact .btn-line:focus-visible { border-color:#fff; background:transparent; }
 .info-brand.is-sun { box-shadow:none; }
+
+/* Search: no shop chrome, 48px taps, 14px type */
+.s-chips { flex-wrap:wrap; overflow:visible; max-width:100%; }
+[data-search-page] .chip,
+.s-empty .chip { min-height:48px; font-size:14px; }
+.result-line { display:flex; align-items:center; gap:12px; min-height:24px; }
+.info-browse { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:8px;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); }
+.info-browse a { display:flex; align-items:center; min-height:48px; padding:0 16px;
+  border:1px solid var(--line, #e8eaed); text-decoration:none; color:inherit;
+  font-size:15px; background:#fff; }
+.info-browse a:hover, .info-browse a:focus-visible { border-color:var(--ink); }
+@media (max-width:800px){
+  .info-browse { grid-template-columns:1fr; }
+}

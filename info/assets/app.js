@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.quer
 const AR=document.documentElement.lang==='ar';
 const D=window.SSO||{lenses:[],search:[]};
 const WA='971567103775';
-const aed=n=>'AED '+Math.round(n).toLocaleString('en-US');
+const aed=n=>''+Math.round(n).toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
 const Q=new URLSearchParams(location.search);
@@ -83,7 +83,7 @@ const lineQty=l=>l.eyes?l.eyes.reduce((a,e)=>a+e.q,0):l.q;
 function updCount(){const n=getCart().reduce((a,l)=>a+lineQty(l),0);$$('[data-count]').forEach(c=>{c.textContent=n||'';c.dataset.n=n;});
   $$('[data-cart-link]').forEach(a=>a.setAttribute('aria-label',(AR?'السلة':'Cart')+(n?` (${n})`:'')));}
 updCount();
-const added=()=>toast(AR?'أُضيفت إلى السلة · <a href="cart.html">عرض السلة</a>':'Added to cart · <a href="cart.html">View cart</a>');
+const added=()=>toast(AR?'أُضيفت إلى السلة · <a href="book.html">عرض السلة</a>':'Added to cart · <a href="book.html">View cart</a>');
 function addSimple(id,q,silent){const p=D.lenses.find(l=>l.id===id);if(!p||p.type!=='Care')return false;
   const c=getCart();const ex=c.find(l=>l.id===p.id&&!l.eyes);if(ex)ex.q+=(q||1);else c.push({id:p.id,name:p.name,brand:p.brand,img:p.img,price:p.price,q:q||1,del:'deliver'});setCart(c);if(!silent)added();return true;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;addSimple(b.dataset.add);});
@@ -120,7 +120,7 @@ if(pdp){
   document.title=p.brand+' '+p.name+' · Sight Savers Optics';
   if(p.example){$('.price-row b').insertAdjacentHTML('afterend','');}
   // related: drop the current product
-  $$('[data-related] .lc').forEach(c=>{if(c.querySelector(`a[href="lens.html?p=${p.id}"]`))c.remove();});
+  $$('[data-related] .lc').forEach(c=>{if(c.querySelector(`a[href="contact-lenses.html?p=${p.id}"]`))c.remove();});
   const form=$('#buyf');
   if(care){$$('[data-rx]',form).forEach(x=>x.classList.add('hide'));$('[data-care]',form).classList.remove('hide');$('[data-delno]').textContent='02';}
   {let n=0;$$('fieldset.blk',form).forEach(f=>{if(f.classList.contains('hide')||f.closest('.hide'))return;const m=f.querySelector('.hd .mono');if(!m)return;const d=m.querySelector('[data-delno]');if(d){d.textContent=String(++n).padStart(2,'0');return;}const t=m.textContent;if(/^\d\d ·/.test(t)){m.textContent=String(++n).padStart(2,'0')+t.slice(2);}});}
@@ -179,7 +179,7 @@ if(pdp){
     const extra=(form.dataset.extra||'').split(',').filter(Boolean);form.dataset.extra='';
     extra.forEach(id=>{const x=D.lenses.find(l=>l.id===id);if(!x)return;const ex=c.find(l=>l.id===id&&!l.eyes);if(ex)ex.q++;else c.push({id:x.id,name:x.name,brand:x.brand,img:x.img,price:x.price,q:1,del:form.del.value,store:form.del.value==='collect'?$('#cstore').value:''});});
     setCart(c);
-    if(extra.length)toast((extra.length===1?'Added both':'Added all '+(extra.length+1))+' to cart · <a href="cart.html">View cart</a>');else added();
+    if(extra.length)toast((extra.length===1?'Added both':'Added all '+(extra.length+1))+' to cart · <a href="book.html">View cart</a>');else added();
   });
   window.SSOpdp={p,care,form,perEye:()=>care?boxes():(diff()?Math.min(qv($('[data-eye="R"]')),qv(rowL)):qv($('[data-eye="R"]'))),
     boxes:()=>care?boxes():(diff()?boxes():qv($('[data-eye="R"]'))*2),
@@ -312,7 +312,7 @@ if(ff){const F=(D.frames||[]),C=D.cols||{};const f=F.find(x=>x.id===Q.get('p'))|
     const o=f.cols.find(x=>x!==c);alt.src=`assets/img/frames/${f.id}-${o}.svg`;const sz=f.sizes.find(s=>s[0]===(ff.size&&ff.size.value))||f.sizes[0];set('lw',sz[1]);
     set('total',aed(f.price));set('addl','Add to cart · '+aed(f.price));set('line','1 frame · '+C[c][0]+' · size '+sz[0]);};
   ff.addEventListener('change',upd);upd();
-  $$('[data-also] .pcard').forEach(c=>{if(c.querySelector(`a[href="frame.html?p=${f.id}"]`))c.remove();});
+  $$('[data-also] .pcard').forEach(c=>{if(c.querySelector(`a[href="eyewear.html?p=${f.id}"]`))c.remove();});
   if(!$$('[data-also] .pcard').length===false&&$$('[data-also] .pcard').length>3)$$('[data-also] .pcard')[3].remove();
   ff.addEventListener('submit',e=>{e.preventDefault();const c=A.getCart();const col=ff.col.value,sz=ff.size.value,ln=ff.lens.value;
     c.push({id:f.id,name:f.name,brand:f.brand,img:`assets/img/frames/${f.id}-${col}.svg`,price:f.price,q:1,del:ff.del.value,frame:true,

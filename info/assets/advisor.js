@@ -32,7 +32,7 @@ function score(a){
     if(b){if(pm>=b[0]&&pm<b[1]){s+=3;why.push('A common option for this kind of wear');}
       else if(pm<b[0]){s+=1;why.push('A common option for this kind of wear');}
       else s-=Math.min(4,(pm-b[1])/50);}
-    else why.push(`About AED ${Math.round(pm)} a month for both eyes`);
+    else why.push('A common option for this kind of wear');
     return {l,s,why:why.slice(0,4),pm};}).sort((x,y)=>y.s-x.s).slice(0,3);
 }
 function show(i,focus){steps.forEach((s,j)=>s.hidden=j!==i);cur=i;back.disabled=i===0;next.textContent=i===steps.length-1?'See recommendations':'Next';
@@ -52,11 +52,11 @@ function results(){const a=ans();const picks=score(a);
   steps.forEach(s=>s.hidden=true);$('.qa-nav',form).hidden=true;$('.qa-prog',root).hidden=true;
   res.innerHTML=`<div class="sh qa-rh"><div><span class="mono">Your suggestions</span><h2 class="d2" tabindex="-1" id="qa-rh">${a.dry==='spec'?'Start with an eye test.':'Lenses that suit your day.'}</h2></div></div>${specMsg}
   ${a.dry==='spec'?'<p class="muted">If your optometrist confirms soft lenses are fine, these would match your other answers:</p>':''}<div class="qa-grid">${picks.map(card).join('')}</div>${unsure}
-  <p class="small muted qa-disc">Needs a valid prescription; your optometrist will confirm fit. You add your power on the product page or at checkout.</p>
+  <p class="small muted qa-disc">Needs a valid prescription; your optometrist will confirm fit. You add your power on the product page in store.</p>
   <div class="ctas"><button class="btn btn-line" type="button" data-qa-restart>Start again</button><a class="btn btn-line" href="contact-lenses.html">See all contact lenses</a></div>`;
   res.hidden=false;$('#qa-rh').focus();}
 res.addEventListener('click',e=>{const ad=e.target.closest('[data-qa-add]');
-  if(ad){const l=D.lenses.find(x=>x.id===ad.dataset.qaAdd);const c=A.getCart();c.push({id:l.id,name:l.name,brand:l.brand,img:l.img,price:l.price,q:2,opt:'Both eyes · 1 box each · power to add before checkout',del:'deliver'});A.setCart(c);A.added();ad.textContent='Added';return;}
+  if(ad){const l=D.lenses.find(x=>x.id===ad.dataset.qaAdd);const c=A.getCart();c.push({id:l.id,name:l.name,brand:l.brand,img:l.img,price:l.price,q:2,opt:'Both eyes · 1 box each · power to add in store',del:'deliver'});A.setCart(c);A.added();ad.textContent='Added';return;}
   if(e.target.closest('[data-qa-restart]')){form.reset();res.hidden=true;res.innerHTML='';$('.qa-nav',form).hidden=false;$('.qa-prog',root).hidden=false;show(0,true);}});
 // picking an option on a single-answer step is enough; keep explicit Next for clarity
 show(0,false);

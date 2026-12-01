@@ -682,7 +682,7 @@ footer .legal a,.legal a{min-width:48px}
 .rec-card{position:relative}
 .rec-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .rec-card .add,.rec-card .rc-row{position:relative;z-index:2}
-/* Prescription / delivery choice radios (.ch, lens.html buy card + frame.html): the native
+/* Prescription / delivery choice radios (.ch, contact-lenses.html buy card + eyewear.html): the native
    radio was rendered at a fixed 20x20 and was itself the smallest focusable target even though
    its wrapping label is the real ~56-64px tap area. Hide the native control the same way the
    existing .subs / .packs / .tog controls already do, and draw a matching dot indicator so the
@@ -692,7 +692,7 @@ footer .legal a,.legal a{min-width:48px}
 .ch:has(input:checked) .chdot{border:5px solid var(--ink)}
 .ch:has(input:focus-visible) .chdot{outline:2px solid var(--focus,#2b6cb0);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.ch .chdot{transition:border-width .15s ease-out}}
-/* Bundle "frequently bought together" checkboxes (lens.html buy flow): same fix, same reasoning,
+/* Bundle "frequently bought together" checkboxes (contact-lenses.html buy flow): same fix, same reasoning,
    for the .bundle-opt checkbox rendered by recs.js. */
 .bundle-opt input.sr{inline-size:1px;block-size:1px}
 .bundle-opt .ckbox{width:18px;height:18px;border-radius:5px;border:2px solid var(--line-2,var(--line));flex:0 0 auto;box-sizing:border-box;position:relative}
@@ -739,7 +739,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 
 /* transition:all -> exact properties (make-interfaces-feel-better #14); .add and .tog label are
    the only two "all" transitions reachable from these four pages (cart "Add" buttons / bundle
-   rail, lens.html's Same-eyes/Different-eyes toggle). */
+   rail, contact-lenses.html's Same-eyes/Different-eyes toggle). */
 .add{transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 .tog label{transition:color var(--dur) var(--ease),background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 

@@ -5,9 +5,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.query
 const AR=document.documentElement.lang==='ar';
 const V=(document.currentScript&&(document.currentScript.src.split('v=')[1]||''))||'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const aed=n=>'AED '+Math.round(n).toLocaleString('en-US');
-const T=AR?{sug:'اقتراحات',prod:'المنتجات',brand:'الماركات',care:'الخدمات والعيادة',store:'الفروع',faq:'مساعدة',all:'عرض كل النتائج',pop:'عمليات بحث شائعة',recent:'شوهدت مؤخراً',popd:'الأكثر طلباً في دبي',none:'لا توجد نتائج مطابقة.',book:'احجز',res:'نتيجة'}
-  :{sug:'Suggestions',prod:'Products',brand:'Brands',care:'Services & clinic',store:'Stores',faq:'Help',all:'See all results',pop:'Popular searches',recent:'Recently viewed',popd:'Popular in Dubai',none:'No matches.',book:'Book',res:'results'};
+const T=AR?{sug:'اقتراحات',prod:'المنتجات',brand:'الماركات',care:'الخدمات والعيادة',store:'الفروع',faq:'مساعدة',all:'عرض كل النتائج',pop:'عمليات بحث شائعة',recent:'شوهدت مؤخراً',popd:'',none:'لا توجد نتائج مطابقة.',book:'احجز',res:'نتيجة'}
+  :{sug:'Suggestions',prod:'Products',brand:'Brands',care:'Services & clinic',store:'Stores',faq:'Help',all:'See all results',pop:'Popular searches',recent:'Recently viewed',popd:'',none:'No matches.',book:'Book',res:'results'};
 
 /* ---------- normalising + matching ---------- */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -63,13 +62,11 @@ const sp=$('#search'),sb=$('[data-search]'),qi=$('#q'),dd=$('#sdd'),st=$('[data-
 let opts=[],act=-1,tmr;
 const recs=()=>window.SSOrecs;
 function opt(href,main,sub,thumb,kind,cls){return {href,html:`${thumb?`<span class="sdd-thumb"><img src="${thumb}" alt=""></span>`:''}<span class="sdd-main"><span class="sdd-t"${AR?' lang="en"':''}>${main}</span>${sub?`<span class="sdd-s">${sub}</span>`:''}</span>${kind?`<span class="sdd-k">${kind}</span>`:''}`,cls:cls||''};}
-const prodOpt=d=>opt(d.url,esc(d.title),`${esc(d.brand)} · ${aed(d.price)}`,d.image,'','sdd-prod');
+const prodOpt=d=>opt(d.url,esc(d.title),esc(d.brand||d.body||''),d.image||'','','');
 function groupsFor(q){
   const g=[];
   if(!q.trim()){
     g.push([T.pop,(IDX?IDX.popular:[]).map(s=>opt('search.html?q='+encodeURIComponent(s),esc(s),'','',''))]);
-    const R=recs();if(R){const r=R.recent().slice(0,4).map(id=>R.BY[id]);if(r.length)g.push([T.recent,r.map(l=>opt('contact-lenses.html',esc(l.name),`${esc(l.brand)}`,l.img,'','sdd-prod'))]);
-      g.push([T.popd,R.popular(3,l=>l.type!=='Care').map(l=>opt('contact-lenses.html',esc(l.name),`${esc(l.brand)}`,l.img,'','sdd-prod'))]);}
     return {g,total:0};
   }
   const {qt,res,med}=search(q);
@@ -121,15 +118,13 @@ const page=$('[data-search-page]');
 if(page){
   const inp=$('#sq'),list=$('[data-sres]'),cnt=$('[data-scount]'),empty=$('[data-sempty]');
   const P=new URLSearchParams(location.search);inp.value=P.get('q')||'';let ft=P.get('type')||'all';
-  const isCare=d=>d.type==='product'&&d.brand==='Lens care';
-  const TY={product:d=>d.type==='product'&&!isCare(d),care:isCare,brand:d=>d.type==='brand',service:d=>d.type==='clinic'||d.type==='service',store:d=>d.type==='store',faq:d=>d.type==='faq'};
+  const TY={brand:d=>d.type==='brand',service:d=>d.type==='clinic'||d.type==='service',store:d=>d.type==='store',faq:d=>d.type==='faq'};
   const label={product:'Product',brand:'Brand',clinic:'Specialist clinic',service:'Service',store:'Store',faq:'Help'};
   function item(d,i,med){
     const top=med&&i===0&&d.type==='clinic';
     const thumb=d.image?`<a class="sres-th" href="${d.url}" tabindex="-1" aria-hidden="true"><img src="${d.image}" alt="" loading="lazy"></a>`:`<span class="sres-th sres-ic" aria-hidden="true"><svg class="ico l"><use href="#i-${{brand:'star',clinic:'eye',service:'cal',store:'pin',faq:'info'}[d.type]||'search'}"/></svg></span>`;
     let acts='';
-    if(d.type==='product')acts=`<b>${aed(d.price)}${d.ex?'':''}</b>`+(d.brand==='Lens care'?`<button class="add" type="button" data-add="${d.id}">Add</button>`:`<a class="add" href="${d.url}">Choose power</a>`);
-    else if(d.cta)acts=`<a class="btn ${top?'btn-book':'btn-ink'} btn-sm" href="${d.cta}">${d.type==='store'?'Book here':'Book an assessment'}</a>`;
+    if(d.cta)acts=`<a class="btn ${top?'btn-book':'btn-ink'} btn-sm" href="${d.cta}">${d.type==='store'?'Book here':'Book an assessment'}</a>`;
     else if(d.type==='service'&&/book\.html/.test(d.url))acts=`<a class="btn btn-ink btn-sm" href="${d.url}">Book</a>`;
     return `<li class="sres-item${top?' sres-med':''}">${thumb}<div class="sres-b"><span class="mono">${label[d.type]}${d.brand&&d.type==='product'?' · '+esc(d.brand):''}${top?' · in store only':''}</span><h2><a href="${d.url}">${esc(d.title)}</a></h2><p class="small muted">${esc(d.body)}</p></div><div class="sres-acts">${acts}</div></li>`;}
   function run(){
@@ -147,8 +142,6 @@ if(page){
   $('#sform').addEventListener('submit',e=>{e.preventDefault();run();});
   $$('[data-sf]').forEach(c=>c.addEventListener('click',()=>{ft=c.dataset.sf;run();}));
   load().then(()=>{$('[data-spop]').innerHTML=IDX.popular.map(s=>`<a class="chip" href="search.html?q=${encodeURIComponent(s)}">${esc(s)}</a>`).join('');
-    const R=recs();if(R){const r=R.recent().slice(0,4).map(id=>R.BY[id]);const rv=$('[data-srecent]');if(r.length){rv.innerHTML=`<p class="mono" style="margin:28px 0 12px">Recently viewed</p>`+R.rail(r,'Recently viewed');}
-      $('[data-spopd]').innerHTML=R.rail(R.popular(4,l=>l.type!=='Care'),'Popular in Dubai');}
     run();});
 }
 })();
