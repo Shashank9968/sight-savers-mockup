@@ -1357,7 +1357,8 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
 .hs-sv,.hs-st{padding-inline:32px;border-inline-start:1px solid var(--hs-line);}
 .hs-sv:first-child,.hs-st:first-child{padding-inline-start:0;border-inline-start:0;}
 .hs-sv:last-child,.hs-st:last-child{padding-inline-end:0;}
-.hs-sv h3,.hs-st h3{font:600 24px/1.2 var(--disp)!important;margin:0 0 10px;color:var(--hs-ink);}
+.hs-st h3{font:600 24px/1.2 var(--disp)!important;margin:0 0 10px;color:var(--hs-ink);}
+.hs-sv h3{margin:0 0 10px;color:var(--hs-ink);}
 .hs-sv p,.hs-st p{font-size:17px;line-height:1.55;color:#1D242B;margin:0 0 12px;max-width:34ch;}
 .hs-st .about-near{font-size:14px;color:var(--hs-mute);}
 .hs-close{background:#F4F6F8;}
@@ -1553,14 +1554,16 @@ h1,h2,.d1,.d2,.d3,.h-disp,.hs-h2,.about-hero-text h1,.about-statement,.ih-t h1{
 .cl-head{border-bottom:0;}
 /* One token between sections: stacked white sections share the gap instead of doubling it. */
 .cl-head + .cl-sec,.cl-sec + .cl-sec{padding-top:0;}
+/* Same full container as the home sections: full-width wrap, viewport gutters, ~1316px content. */
 .cl-head .wrap,.cl-sec .wrap,.cl-close .wrap{
-  max-width:1200px;
-  padding-inline:max(24px,calc((100vw - 1200px)/2));
+  max-width:none;
+  padding-inline:max(24px,calc((100vw - 1316px)/2));
 }
 .cl-hero{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(240px,0.9fr);
-  gap:32px 48px;
+  /* 6/6: text block (64px H1, 52ch lede) fills its half; photo is 4:3 at full column width (~490px tall) */
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px clamp(48px,5vw,96px);
   align-items:start;
 }
 .cl-hero-text{padding-top:clamp(8px,2vw,24px);}
@@ -1571,7 +1574,13 @@ h1,h2,.d1,.d2,.d3,.h-disp,.hs-h2,.about-hero-text h1,.about-statement,.ih-t h1{
 .cl-hero-text .btn,.cl-split-text .btn,.cl-close .btn{
   min-height:48px;height:48px;padding:0 24px;box-sizing:border-box;
 }
-.cl-photo{margin:0;}
+.cl-photo{margin:0;overflow:hidden;}
+@media (min-width:801px){
+  .cl-hero > .cl-photo img{aspect-ratio:4/3;object-position:center 30%;}
+  /* Coloured portrait keeps 4:5 so the whole face stays in frame: ~7/5 with a 448px photo track (~560px tall) */
+  .cl-hero.cl-hero-portrait{grid-template-columns:minmax(0,1fr) minmax(320px,448px);}
+  .cl-hero.cl-hero-portrait > .cl-photo img{aspect-ratio:4/5;object-position:center 35%;}
+}
 .cl-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:0;background:#F4F6F8;}
 
 /* Types we fit: ruled columns, no boxes */
@@ -1599,7 +1608,7 @@ h1,h2,.d1,.d2,.d3,.h-disp,.hs-h2,.about-hero-text h1,.about-statement,.ih-t h1{
 }
 
 /* White flat-lay band */
-.cl-band{margin:0 auto;max-width:1200px;}
+.cl-band{margin:0;}
 .cl-band img{
   display:block;width:100%;height:auto;
   aspect-ratio:21/9;object-fit:cover;object-position:center top;
@@ -1722,3 +1731,75 @@ html[lang=ar] body,html[lang=ar] body *{letter-spacing:0!important;font-style:no
 [dir=rtl] .lnk:not(.lnk-wa):hover .ico{transform:scaleX(-1) translateX(3px);}
 /* Specialist-clinic heroes: three CTAs wrapped raggedly (and differently in EN/AR) on phones; stack them full width like every other hero. */
 @media (max-width:560px){html body main .sp-lhero .ctas>.btn{flex:1 1 100%;}}
+
+/* ===== BD-7: home "What we do" photo cards ===== */
+.hs-svs{gap:32px;}
+.hs-sv,.hs-sv:first-child,.hs-sv:last-child{padding-inline:0;border-inline-start:0;}
+.hs-sv-ph{margin:0 0 20px;aspect-ratio:4/5;overflow:hidden;background:#F1F3F5;}
+.hs-sv-ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;}
+@media (max-width:800px){
+  .hs-svs{gap:0;}
+  .hs-sv,.hs-sv:first-child,.hs-sv:last-child{padding:32px 0;border-top:1px solid var(--hs-line);}
+  .hs-sv:first-child{padding-top:0;border-top:0;}
+  .hs-sv:last-child{padding-bottom:0;}
+  /* 3:2 on phones keeps all three services within a short scroll */
+  .hs-sv-ph{aspect-ratio:3/2;margin-bottom:16px;}
+}
+
+/* ===== BD-7 pass 2: richer, calm home body ===== */
+.home-pg{--hs-pad:clamp(64px,8vw,112px);}
+/* What we do: 4 up, 2×2 on tablets, compact thumbnail rows on phones */
+.hs-svs{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;}
+.hs-sv p{font-size:16px;max-width:30ch;}
+.hs-sv-ph img{outline:1px solid oklch(0 0 0 / .06);outline-offset:-1px;}
+@media (max-width:1200px){.hs-svs{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px;}}
+@media (max-width:800px){
+  .hs-svs{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;}
+  .hs-sv,.hs-sv:first-child,.hs-sv:last-child{padding:0;border-top:0;}
+  .hs-sv-ph{aspect-ratio:4/5;margin-bottom:16px;}
+}
+@media (max-width:640px){
+  .hs-svs{grid-template-columns:1fr;gap:0;}
+  .hs-sv,.hs-sv:first-child,.hs-sv:last-child{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start;padding:20px 0;border-top:1px solid var(--hs-line);}
+  .hs-sv:first-child{padding-top:0;border-top:0;}
+  .hs-sv:last-child{padding-bottom:0;}
+  .hs-sv-ph{margin:0;}
+  .hs-sv h3{margin-bottom:6px;}
+  .hs-sv p{margin-bottom:4px;}
+}
+
+/* Specialist clinic: intro + ruled name / one-line list */
+.hs-sp{background:#F7F8FA;}
+.hs-sp-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start;}
+.hs-sp-h .hs-h2{margin-bottom:16px;}
+.hs-sp-h .lead{font-size:18px;line-height:1.6;color:#1D242B;max-width:36ch;margin:0 0 16px;text-wrap:pretty;}
+.hs-sp-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--hs-line);}
+.hs-sp-l li{border-bottom:1px solid var(--hs-line);}
+.hs-sp-a{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr) 24px;gap:8px 32px;align-items:baseline;min-height:48px;padding:22px 0;color:var(--hs-ink);text-decoration:none;}
+.hs-sp-n{font:600 18px/1.3 var(--body);letter-spacing:-.01em;}
+.hs-sp-d{font-size:16px;line-height:1.5;color:var(--hs-mute);text-wrap:pretty;}
+.hs-sp-ar{justify-self:end;transition:translate .2s cubic-bezier(.2,0,0,1);}
+.hs-sp-a:hover .hs-sp-n{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#B4BBC3;}
+.hs-sp-a:hover .hs-sp-ar{translate:4px 0;}
+.hs-sp-a:focus-visible{outline:2px solid var(--hs-ink);outline-offset:2px;}
+[dir=rtl] .hs-sp-ar{scale:-1 1;}
+[dir=rtl] .hs-sp-a:hover .hs-sp-ar{translate:-4px 0;}
+.ar .hs-sp-n{font-family:var(--ar);letter-spacing:0;}
+@media (prefers-reduced-motion:reduce){.hs-sp-ar{transition:none;}}
+@media (max-width:900px){.hs-sp-g{grid-template-columns:1fr;gap:32px;}}
+@media (max-width:640px){
+  .hs-sp-a{grid-template-columns:minmax(0,1fr) 24px;padding:18px 0;}
+  .hs-sp-n{grid-column:1;}
+  .hs-sp-d{grid-column:1;grid-row:2;}
+  .hs-sp-ar{grid-column:2;grid-row:1 / span 2;align-self:center;}
+}
+
+/* Why Sight Savers: four quiet, ruled facts (text only) */
+.hs-why-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.hs-why-l li{border-top:1px solid var(--hs-ink);padding-top:20px;}
+.hs-why-k{font:400 28px/1.15 var(--disp)!important;font-optical-sizing:auto;color:var(--hs-ink);margin:0 0 10px;}
+.hs-why-l p:not(.hs-why-k){font-size:16px;line-height:1.5;color:var(--hs-mute);margin:0;max-width:30ch;text-wrap:pretty;}
+.ar .hs-why-k{font-family:var(--ar)!important;}
+@media (max-width:1000px){.hs-why-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;}}
+@media (max-width:480px){.hs-why-l{grid-template-columns:1fr;gap:24px;}}
+.hs-sv-ph img[src*="cl-kit"]{filter:saturate(.7);} /* bright blue flat-lay: calm it to sit with the other three */
