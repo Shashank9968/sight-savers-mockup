@@ -175,9 +175,9 @@
   .info-browse { grid-template-columns:1fr; }
 }
 
-/* ——— Type: Fraunces (EN headings, incl. italic accents) + Inter Tight (body). IBM Plex Sans Arabic (AR). ——— */
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;}
+/* ——— Type: Source Serif 4 (EN display, --disp; BD-8 v19) + Inter Tight (body). IBM Plex Sans Arabic (AR). ——— */
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-opsz-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap;}
 
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -189,7 +189,8 @@
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
 :root{
-  --disp:"Fraunces",Georgia,"Times New Roman",serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --disp:var(--serif);
   --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --sans:var(--body);
   --ar:"IBM Plex Sans Arabic","Inter Tight",Tahoma,sans-serif;
@@ -215,7 +216,7 @@ h2,.d3,.hs-h2,.about-statement{
 }
 /* Fraunces is display-only: never below 28px. Card/item titles use the body sans. */
 h3,.tag,.ftr .tag,
-.info-types h3,.info-cap-name,.bf-n,.bf-also-h,
+.info-types h3,.info-cap-name,.bf-n,
 .hs-sv h3,.hs-st h3,
 .about-node .about-node-t,.about-pillar h3,
 .sv2-steps h3,.sv2-trust b,.sv2-faq summary,.gf-out b,
@@ -276,7 +277,8 @@ html body .lhero h1{
   max-width:min(12ch,100%)!important;
 }
 @media (min-width:761px){
-  html body .lhero h1{max-width:min(12ch,calc(100% - 320px))!important;}
+  /* min-content: a single long word ("RevitalVision.") grows the box instead of spilling out of it. */
+  html body .lhero h1{max-width:min(12ch,calc(100% - 320px))!important;min-width:min-content;}
 }
 
 /* Desktop sticky booking bar: hidden until hero CTAs leave view; never on mobile */
@@ -1350,7 +1352,7 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
 .hs{padding-block:var(--hs-pad);border-top:1px solid var(--hs-line);background:#fff;}
 .hs .wrap{max-width:none;padding-inline:max(24px,calc((100vw - 1316px)/2));}
 .hs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:0 0 40px;}
-.hs-h2{font:600 clamp(28px,3.2vw,44px)/1.15 var(--disp)!important;letter-spacing:-.02em!important;color:var(--hs-ink);margin:0 0 40px;text-wrap:balance;}
+.hs-h2{font:600 clamp(28px,3.2vw,44px)/1.15 var(--disp)!important;letter-spacing:-.01em!important;color:var(--hs-ink);margin:0 0 40px;text-wrap:balance;}
 .hs-head .hs-h2{margin:0;}
 .ar .hs-h2{letter-spacing:0!important;line-height:1.3;}
 .hs-svs,.hs-sts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:start;}
@@ -1386,10 +1388,6 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
 .bf-i img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border:0;border-radius:0;box-shadow:none;background:#F1F3F5;}
 .bf-n{display:block;margin:14px 0 2px;font:600 18px/1.3 var(--disp);color:var(--hs-ink);}
 .bf-m{display:block;font-size:14px;line-height:1.4;color:var(--hs-mute);}
-.bf-also-h{font:600 18px/1.3 var(--disp)!important;margin:56px 0 16px;color:var(--hs-ink);}
-.bf-also{list-style:none;margin:0;padding:0;columns:4;column-gap:32px;border-top:1px solid var(--hs-line);}
-.bf-also li{break-inside:avoid;font:400 16px/1.4 var(--body)!important;padding:12px 0;border-bottom:1px solid var(--hs-line);color:var(--ink,#1D242B)!important;}
-@media (max-width:1000px){.bf-also{columns:3;}}
 
 /* reviews slider */
 .rv{max-width:none;}
@@ -1444,7 +1442,6 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
   .bf-scroll{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:thin;}
   .bf-row{display:flex;gap:8px;width:max-content;}
   .bf-i{flex:0 0 72vw;scroll-snap-align:start;}
-  .bf-also{columns:2;column-gap:20px;}
   .rv-s{padding-inline-end:0;}
   .rv-q{font-size:20px!important;}
   .about-reviews{padding:var(--hs-pad) 0;}
@@ -1452,7 +1449,6 @@ html body .irishero h1{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.
   html body .btn,html body a.btn,html body button.btn{min-height:48px;}
   html body img{max-width:100%;}
 }
-@media (max-width:480px){.bf-also{columns:2;}}
 
 /* Light header (no dark hero behind it): ink controls, not white-on-white. */
 html body:not(.hiq):not(.ohero) .hdr .info-lang{border-color:#C9CFD6;color:#0D1B2A;}
@@ -1503,7 +1499,7 @@ html body .mbar{display:none!important;}
 
 /* ===== v14 type: Fraunces only at 28px+. Small titles stay Inter Tight 600. ===== */
 h3,.tag,.ftr .tag,
-.info-types h3,.cl-types h3,.info-cap-name,.bf-n,.bf-also-h,
+.info-types h3,.cl-types h3,.info-cap-name,.bf-n,
 .hs-sv h3,.hs-st h3,
 .about-node .about-node-t,.about-pillar h3,
 .sv2-steps h3,.sv2-trust b,.sv2-faq summary,.sv2-pc2 summary b,.gf-out b,.gf-why b,
@@ -1521,7 +1517,7 @@ h3,.tag,.ftr .tag,
 .ar h3,.ar .tag,.ar .ftr .tag,
 .ar .info-types h3,.ar .hs-sv h3,.ar .hs-st h3,
 .ar .about-node .about-node-t,.ar .about-pillar h3,
-.ar .bf-n,.ar .bf-also-h{
+.ar .bf-n{
   font-family:var(--ar)!important;
   letter-spacing:0!important;
 }
@@ -1794,12 +1790,172 @@ html[lang=ar] body,html[lang=ar] body *{letter-spacing:0!important;font-style:no
   .hs-sp-ar{grid-column:2;grid-row:1 / span 2;align-self:center;}
 }
 
-/* Why Sight Savers: four quiet, ruled facts (text only) */
-.hs-why-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
-.hs-why-l li{border-top:1px solid var(--hs-ink);padding-top:20px;}
-.hs-why-k{font:400 28px/1.15 var(--disp)!important;font-optical-sizing:auto;color:var(--hs-ink);margin:0 0 10px;}
-.hs-why-l p:not(.hs-why-k){font-size:16px;line-height:1.5;color:var(--hs-mute);margin:0;max-width:30ch;text-wrap:pretty;}
-.ar .hs-why-k{font-family:var(--ar)!important;}
-@media (max-width:1000px){.hs-why-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;}}
-@media (max-width:480px){.hs-why-l{grid-template-columns:1fr;gap:24px;}}
 .hs-sv-ph img[src*="cl-kit"]{filter:saturate(.7);} /* bright blue flat-lay: calm it to sit with the other three */
+
+/* =====================================================================
+   BD-8 (preview): Source Serif 4 display, brands link, Why panel, reviews,
+   mobile hero/story images out of overlap, solid header WhatsApp.
+   ===================================================================== */
+
+/* ---- BD-8 type: Source Serif 4 600 via --disp; serif only at 24px+ (smaller titles are Inter Tight 600). ---- */
+h1,h2,.d1,.d2,.d3,.h-disp,.hs-h2,.about-hero-text h1,.about-statement,.ih-t h1,
+html body .irishero h1,html body .lhero h1,html body main .shx-h1,body.hiq .xq1 h1,
+.gf-track,.sv2-steps h3,.sv2-trust b,.sv2-faq summary,.gf-out b,.gf-face h3,.gf-store h3,.gf-why b,.sv2-pc2 summary b{
+  font-weight:600!important;
+  font-optical-sizing:auto;
+  font-variation-settings:normal!important;
+}
+h1,h2,.d1,.d2,.h-disp,.hs-h2,.about-hero-text h1,.about-statement,.ih-t h1,
+html body .irishero h1,html body .lhero h1,html body main .shx-h1{letter-spacing:-.01em!important;}
+/* Source Serif 4 has a wider "0" than Newsreader, so 14ch shrank; 16ch keeps the scleral H1 at 3 lines on phones. */
+html body main .shx-h1{max-width:16ch;}
+.focus-word{font-weight:600!important;font-variation-settings:normal!important;}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .hs-h2{letter-spacing:0!important;}
+
+/* ---- BD-8 brands: one quiet text link under the six photo cards ---- */
+.bf-more{margin-top:16px;}
+
+/* ---- BD-8 Why Sight Savers (isolated: retune here) ---- */
+.hs.hs-why{background:#E8EBEE;border-top:0;}
+/* Columns stretch to one height; the 15px line under each figure is pushed to the bottom so all three end on one baseline. */
+.why-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;}
+.why-c{display:flex;flex-direction:column;min-width:0;padding-inline:clamp(24px,3.2vw,56px);border-inline-start:1px solid #C3CAD2;}
+.why-c:first-child{padding-inline-start:0;border-inline-start:0;}
+.why-c:last-child{padding-inline-end:0;}
+.why-k{font:600 14px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#4A5562;margin:0 0 12px;}
+.why-n{font:600 clamp(56px,7vw,96px)/.95 var(--disp);font-optical-sizing:auto;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--hs-ink);margin:0;}
+.why-s{margin:auto 0 0;padding-top:16px;font-size:15px;line-height:1.5;}
+.why-s span{display:inline-flex;align-items:center;min-height:48px;color:var(--hs-ink);}
+.why-s a{display:inline-flex;align-items:center;min-height:48px;color:var(--hs-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9AA3AD;}
+.why-s a:hover{text-decoration-color:currentColor;}
+.why-c.why-aw{flex-direction:row;gap:20px;align-items:stretch;}
+/* 4:3 trims only the bare wall at the sides; top-aligned with the eyebrows. */
+.why-ph{margin:0;flex:0 0 180px;width:180px;aspect-ratio:4/3;align-self:flex-start;overflow:hidden;background:#fff;}
+.why-aw>div{display:flex;flex-direction:column;}
+/* Bottom padding lines the last sub-line up with the 15px lines centred in their 48px boxes. */
+.why-aw .why-m{margin-top:auto;padding-bottom:13px;}
+.why-ph picture{display:block;height:100%;}
+.why-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;outline:1px solid oklch(0 0 0 / .08);outline-offset:-1px;}
+.why-t{font:600 24px/1.2 var(--disp);font-optical-sizing:auto;letter-spacing:-.01em;color:var(--hs-ink);margin:0 0 8px;text-wrap:balance;}
+.why-m{font-size:14px;line-height:1.45;color:#4A5562;margin:0;text-wrap:pretty;}
+.ar .why-k{font-family:var(--ar);letter-spacing:0;text-transform:none;}
+.ar .why-n,.ar .why-t{font-family:var(--ar);letter-spacing:0;}
+.ar .why-s,.ar .why-m{font-family:var(--ar);}
+@media (max-width:800px){
+  .why-g{grid-template-columns:1fr;}
+  .why-c,.why-c:first-child,.why-c:last-child{padding:24px 0;border-inline-start:0;border-top:1px solid #C3CAD2;}
+  .why-c:first-child{padding-top:0;border-top:0;}
+  .why-c:last-child{padding-bottom:0;}
+  .why-n{font-size:56px;}
+  .why-c.why-aw{align-items:flex-start;}
+  .why-ph{flex-basis:120px;width:120px;aspect-ratio:4/3;}
+  .why-aw .why-m{margin-top:0;padding-bottom:0;}
+}
+
+/* ---- BD-8 Reviews: compact peeking cards (isolated: retune here) ---- */
+.rv-sl{max-width:none;}
+.rv-track{gap:16px;align-items:stretch;}
+.rv-s{flex:0 0 min(560px,100%);display:flex;flex-direction:column;padding:32px;background:#fff;border:1px solid var(--hs-line);border-radius:0;box-shadow:none;}
+.rv-s blockquote{display:flex;flex-direction:column;flex:1;}
+html body .rv-q,html body .about-pg .rv-q{
+  font-family:var(--disp)!important;font-style:italic!important;font-weight:400!important;
+  font-size:24px!important;line-height:1.45!important;letter-spacing:0;font-optical-sizing:auto;font-variation-settings:normal!important;
+  color:var(--hs-ink);margin:0;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden;
+}
+/* English reviews on Arabic pages keep the serif italic (.ar swaps --disp to Plex). */
+html body.ar .rv-q[lang=en],html[lang=ar] body .rv-q[lang=en],.ar .about-review blockquote p[lang=en]{font-family:var(--serif)!important;font-style:italic!important;font-weight:400!important;letter-spacing:0!important;}
+html body .rv-q.is-open{display:block;-webkit-line-clamp:unset;line-clamp:none;}
+.rv-more{align-self:flex-start;min-height:48px;padding:0;margin:0;background:none;border:0;cursor:pointer;font:600 16px/1 var(--body);color:var(--hs-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#B4BBC3;}
+.rv-more:hover{text-decoration-color:currentColor;}
+.rv-more:focus-visible{outline:2px solid var(--hs-ink);outline-offset:2px;}
+.rv-more[hidden]{display:none;}
+.rv-stars{display:flex;gap:2px;margin:auto 0 8px;padding-top:16px;color:var(--hs-ink);line-height:0;}
+.rv-stars svg{fill:currentColor;}
+.rv-s footer{font-size:14px;}
+.rv-fit .rv-ctl{display:none;}
+/* Desktop: trailing space so every card (not just the first and last) can sit at the start edge; dots stay truthful. */
+@media (min-width:801px){.rv-track::after{content:"";flex:0 0 max(0px,calc(100% - 576px));}}
+.ar .rv-more{font-family:var(--ar);}
+html[lang=ar] body .rv-q{font-family:var(--ar)!important;font-style:normal!important;}
+@media (max-width:800px){
+  .rv-track{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;gap:12px;}
+  /* 80vw (not 86vw) so the next card actually peeks ~12% of the screen past the 20px gutter. */
+  .rv-s{flex-basis:80vw;padding:24px;}
+  html body .rv-q,html body .about-pg .rv-q{font-size:20px!important;}
+}
+
+/* ---- BD-8 hero/story images on phones: a normal block above the text, never under it ---- */
+@media (max-width:600px){
+  html body main .sp-lhero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0!important;height:auto!important;padding-top:var(--hdr-h,64px);background:#0D1B2A;}
+  html body main .sp-lhero::after{display:none!important;}
+  html body main .sp-lhero>img,html body main .sp-lhero>picture,html body main .sp-lhero>picture>img{
+    position:static!important;inset:auto!important;display:block;width:100%!important;height:auto!important;
+    aspect-ratio:4/3;max-height:320px;object-fit:cover;animation:none!important;transform:none!important;
+  }
+  html body main .sp-lhero .lwrap{padding:24px 0 40px!important;margin-inline:20px!important;}
+  html body main .pstory{display:block;min-height:0!important;background:#0D1B2A;}
+  html body main .pstory::after{display:none!important;}
+  html body main .pstory>img,html body main .pstory>picture,html body main .pstory>picture img{
+    position:static!important;inset:auto!important;display:block;width:100%!important;height:auto!important;
+    aspect-ratio:4/3;max-height:320px;object-fit:cover;
+  }
+  html body main .pstory .in{padding:24px 20px 28px;}
+}
+/* Desktop/tablet story panel: photo beside the text, not under it (no text over faces). */
+@media (min-width:601px){
+  html body main .pstory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:440px!important;background:#0D1B2A;}
+  html body main .pstory::after{display:none!important;}
+  /* height:0 + min-height:100% lets the text column set the row height; the photo just fills it. */
+  html body main .pstory>img,html body main .pstory>picture{
+    position:relative!important;inset:auto!important;display:block;width:100%!important;height:0!important;min-height:100%;object-fit:cover;object-position:50% 30%;
+  }
+  html body main .pstory>picture img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;}
+  html body main .pstory .in{grid-template-columns:1fr;align-content:center;padding:clamp(32px,4vw,56px);}
+}
+
+/* ---- BD-8 header WhatsApp: solid green, white icon + label (header only; body/hero/footer/drawer stay outline) ---- */
+/* .wa.wa.wa outranks the older (0,4,3) header rules. #11804A, not #25D366: white text needs 4.5:1 (this is 5.0:1; #25D366 is 2.0:1, #128C7E 4.1:1). */
+html:root body header.hdr a.wa.wa.wa{
+  background:#11804A!important;border:1px solid #11804A!important;color:#fff!important;
+  min-height:48px!important;min-width:48px!important;
+}
+html:root body header.hdr a.wa.wa.wa .ico,html:root body header.hdr a.wa.wa.wa svg{color:#fff!important;fill:currentColor;}
+html:root body header.hdr a.wa.wa.wa:hover{background:#0C6A3C!important;border-color:#0C6A3C!important;color:#fff!important;}
+html:root body header.hdr a.wa.wa.wa:focus-visible{outline:2px solid #0D1B2A;outline-offset:2px;}
+
+/* ---- BD-8 v19b scleral hero: owner-supplied 3-scene story loop (Morning, Drive, Family) ----
+   e5 ran 4 x 6.5s = 26s with the plunger photo as scene 4; that scene is gone, so the same
+   per-scene timing (2.05s hold, 1.2s dissolve, 2.05s hold, 1.2s crossfade) now loops over 19.5s.
+   Every e5 keyframe % up to 75% is x4/3; the seam crossfade (Family "with" -> Morning "without")
+   is 18.3s-19.5s = 93.846%-100%. info.css loads after scleral-hero-e5.css, so same selectors win. */
+.shx-e5-scene,.shx-e5-img,.shx-e5-cap,.shx-e5-hair-fill{animation-duration:19.5s}
+.shx-e5-hair-seg{flex-basis:33.333%}
+@keyframes shx-e5-zoom0{0%{transform:scale(1)}33.333%{transform:scale(1.03)}33.334%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes shx-e5-zoom1{0%{transform:scale(1)}33.333%{transform:scale(1)}66.667%{transform:scale(1.03)}66.668%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes shx-e5-zoom2{0%{transform:scale(1)}66.667%{transform:scale(1)}100%{transform:scale(1.03)}}
+@keyframes shx-e5-s0w{0%{opacity:1}10.513%{opacity:1}16.667%{opacity:0}93.846%{opacity:0}100%{opacity:1}}
+@keyframes shx-e5-s0x{0%{opacity:0}10.513%{opacity:0}16.667%{opacity:1}27.18%{opacity:1}33.333%{opacity:0}100%{opacity:0}}
+@keyframes shx-e5-s1w{0%{opacity:0}27.18%{opacity:0}33.333%{opacity:1}43.846%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes shx-e5-s1x{0%{opacity:0}43.846%{opacity:0}50%{opacity:1}60.513%{opacity:1}66.667%{opacity:0}100%{opacity:0}}
+@keyframes shx-e5-s2w{0%{opacity:0}60.513%{opacity:0}66.667%{opacity:1}77.18%{opacity:1}83.333%{opacity:0}100%{opacity:0}}
+@keyframes shx-e5-s2x{0%{opacity:0}77.18%{opacity:0}83.333%{opacity:1}93.846%{opacity:1}100%{opacity:0}}
+@keyframes shx-e5-cap-s1w{0%{opacity:0;transform:translateY(3px)}2.051%{opacity:0;transform:translateY(3px)}4.103%{opacity:1;transform:translateY(0)}8.975%{opacity:1;transform:translateY(0)}10.513%{opacity:0;transform:translateY(3px)}100%{opacity:0}}
+@keyframes shx-e5-cap-s1x{0%{opacity:0}18.717%{opacity:0;transform:translateY(3px)}20.769%{opacity:1;transform:translateY(0)}25.641%{opacity:1;transform:translateY(0)}27.18%{opacity:0;transform:translateY(3px)}100%{opacity:0}}
+@keyframes shx-e5-cap-s2w{0%{opacity:0}35.384%{opacity:0;transform:translateY(3px)}37.436%{opacity:1;transform:translateY(0)}42.308%{opacity:1;transform:translateY(0)}43.846%{opacity:0;transform:translateY(3px)}100%{opacity:0}}
+@keyframes shx-e5-cap-s2x{0%{opacity:0}52.051%{opacity:0;transform:translateY(3px)}54.103%{opacity:1;transform:translateY(0)}58.975%{opacity:1;transform:translateY(0)}60.513%{opacity:0;transform:translateY(3px)}100%{opacity:0}}
+@keyframes shx-e5-cap-s3w{0%{opacity:0}68.717%{opacity:0;transform:translateY(3px)}70.769%{opacity:1;transform:translateY(0)}75.641%{opacity:1;transform:translateY(0)}77.18%{opacity:0;transform:translateY(3px)}100%{opacity:0}}
+@keyframes shx-e5-cap-s3x{0%{opacity:0}85.384%{opacity:0;transform:translateY(3px)}87.436%{opacity:1;transform:translateY(0)}92.308%{opacity:1;transform:translateY(0)}93.846%{opacity:0;transform:translateY(3px)}100%{opacity:0}}
+@keyframes shx-e5-hair0{0%{transform:scaleX(0)}33.333%{transform:scaleX(1)}33.334%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+@keyframes shx-e5-hair1{0%{transform:scaleX(0)}33.333%{transform:scaleX(0)}66.667%{transform:scaleX(1)}66.668%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+@keyframes shx-e5-hair2{0%{transform:scaleX(0)}66.667%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@media (min-width:761px){
+  /* RTL: the woman is on the right half of every still, so Arabic copy keeps the left (white scrim) column instead of following dir=rtl to the right. */
+  html[dir=rtl] body main .shx-wrap{left:0;right:auto;padding:0 0 0 var(--gut,64px);}
+}
+@media (max-width:600px){
+  html body main .shx-media{width:100%;max-height:320px;}
+  html body main .shx-wrap{padding-top:24px;}
+  html body main .shx-eyebrow{display:block;}
+}
+
