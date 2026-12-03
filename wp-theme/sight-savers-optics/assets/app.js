@@ -14,7 +14,7 @@ const page=(location.pathname.split('/').pop()||'index.html');
 /* ---------- mockup strip + look switch ---------- */
 const sw=$('[data-switch]');
 if(sw){
-  const V1MAP={'eyewear.html':'eyeglasses.html','eye-tests.html':'book.html'};
+  const V1MAP={'lens-advisor.html':'contact-lenses.html','eyewear.html':'eyeglasses.html','eye-tests.html':'book.html'};
   const tail=location.search+location.hash;
   const opts=[['p2','P2'],['v1','V1'],['b2','B2'],['c2','C2']];
   sw.innerHTML=(AR?'':'<span class="sr">Look: </span>')+opts.map(([k,l])=>{
@@ -83,7 +83,7 @@ const lineQty=l=>l.eyes?l.eyes.reduce((a,e)=>a+e.q,0):l.q;
 function updCount(){const n=getCart().reduce((a,l)=>a+lineQty(l),0);$$('[data-count]').forEach(c=>{c.textContent=n||'';c.dataset.n=n;});
   $$('[data-cart-link]').forEach(a=>a.setAttribute('aria-label',(AR?'السلة':'Cart')+(n?` (${n})`:'')));}
 updCount();
-const added=()=>toast(AR?'أُضيفت إلى السلة · <a href="book.html">عرض السلة</a>':'Saved · <a href="book.html">View cart</a>');
+const added=()=>toast(AR?'أُضيفت إلى السلة · <a href="cart.html">عرض السلة</a>':'Added to cart · <a href="cart.html">View cart</a>');
 function addSimple(id,q,silent){const p=D.lenses.find(l=>l.id===id);if(!p||p.type!=='Care')return false;
   const c=getCart();const ex=c.find(l=>l.id===p.id&&!l.eyes);if(ex)ex.q+=(q||1);else c.push({id:p.id,name:p.name,brand:p.brand,img:p.img,price:p.price,q:q||1,del:'deliver'});setCart(c);if(!silent)added();return true;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;addSimple(b.dataset.add);});
@@ -120,7 +120,7 @@ if(pdp){
   document.title=p.brand+' '+p.name+' · Sight Savers Optics';
   if(p.example){$('.price-row b').insertAdjacentHTML('afterend','');}
   // related: drop the current product
-  $$('[data-related] .lc').forEach(c=>{if(c.querySelector(`a[href="contact-lenses.html?p=${p.id}"]`))c.remove();});
+  $$('[data-related] .lc').forEach(c=>{if(c.querySelector(`a[href="lens.html?p=${p.id}"]`))c.remove();});
   const form=$('#buyf');
   if(care){$$('[data-rx]',form).forEach(x=>x.classList.add('hide'));$('[data-care]',form).classList.remove('hide');$('[data-delno]').textContent='02';}
   {let n=0;$$('fieldset.blk',form).forEach(f=>{if(f.classList.contains('hide')||f.closest('.hide'))return;const m=f.querySelector('.hd .mono');if(!m)return;const d=m.querySelector('[data-delno]');if(d){d.textContent=String(++n).padStart(2,'0');return;}const t=m.textContent;if(/^\d\d ·/.test(t)){m.textContent=String(++n).padStart(2,'0')+t.slice(2);}});}
@@ -179,7 +179,7 @@ if(pdp){
     const extra=(form.dataset.extra||'').split(',').filter(Boolean);form.dataset.extra='';
     extra.forEach(id=>{const x=D.lenses.find(l=>l.id===id);if(!x)return;const ex=c.find(l=>l.id===id&&!l.eyes);if(ex)ex.q++;else c.push({id:x.id,name:x.name,brand:x.brand,img:x.img,price:x.price,q:1,del:form.del.value,store:form.del.value==='collect'?$('#cstore').value:''});});
     setCart(c);
-    if(extra.length)toast((extra.length===1?'Added both':'Added all '+(extra.length+1))+' to cart · <a href="book.html">View cart</a>');else added();
+    if(extra.length)toast((extra.length===1?'Added both':'Added all '+(extra.length+1))+' to cart · <a href="cart.html">View cart</a>');else added();
   });
   window.SSOpdp={p,care,form,perEye:()=>care?boxes():(diff()?Math.min(qv($('[data-eye="R"]')),qv(rowL)):qv($('[data-eye="R"]'))),
     boxes:()=>care?boxes():(diff()?boxes():qv($('[data-eye="R"]'))*2),
@@ -212,11 +212,11 @@ if(bk){
   const txt=el=>el?strip(el.closest('label').querySelector('h3, b')?el.closest('label').querySelector('h3').innerHTML:el.value):'';
   const dayTxt=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});};
   const pre=(n,v)=>{const r=v&&bk.querySelector(`input[name="${n}"][value="${v}"]`);if(r&&!r.disabled)r.checked=true;};
-  const ALIAS={scleral:'kc',keratoconus:'kc',rv:'vt',revital:'vt',revitalvision:'vt','vision-therapy':'vt',ortho:'ok','ortho-k':'ok',orthok:'ok',myopia:'myo',lowvision:'lv','low-vision':'lv',contacts:'cl',fitting:'cl',frames:'fit',sunglasses:'fit'};pre('svc',ALIAS[(Q.get('s')||'').toLowerCase()]||Q.get('s'));pre('store',Q.get('store'));pre('day',Q.get('d'));
+  pre('svc',Q.get('s'));pre('store',Q.get('store'));pre('day',Q.get('d'));
   function upd(){
     const sv=S('svc'),st=S('store'),dy=S('day'),sl=S('slot');
     const svT=sv?strip(sv.closest('label').querySelector('h3').innerHTML):'';const stT=st?strip(st.closest('label').querySelector('h3').innerHTML):'';
-    $('[data-sum="svc"]').innerHTML=sv?esc(svT)+'<br><span class="small muted">'+esc((()=>{const meta=sv.closest('label').querySelector('.meta');const parts=meta?Array.from(meta.children).map(x=>x.textContent.trim()).filter(Boolean):[];return parts.join(' · ');})())+'</span>':'Not chosen yet';
+    $('[data-sum="svc"]').innerHTML=sv?esc(svT)+'<br><span class="small muted">'+esc((()=>{const m=sv.closest('label').querySelector('.meta').children;return m[0].firstChild.textContent+(m[0].querySelector('.ex')?'':'')+' · '+m[1].textContent;})())+'</span>':'Not chosen yet';
     $('[data-sum="store"]').textContent=st?stT:'Not chosen yet';
     $('[data-sum="time"]').innerHTML=dy?esc(dayTxt(dy.value)+(sl?', '+sl.value:' (pick a time)'))+'':'Not chosen yet';
     const msg='Hello Sight Savers Optics, I’d like to book '+(sv?'a '+svT.replace(/^./,c=>c.toLowerCase()):'an appointment')+(st?' at '+stT:'')+(dy?', preferably '+dayTxt(dy.value)+(sl?', '+sl.value:''):'')+'.';
@@ -231,30 +231,25 @@ if(bk){
   bk.addEventListener('submit',e=>{
     e.preventDefault();let first=null;const E=k=>$(`[data-err="${k}"]`,bk);$$('.ferr').forEach(x=>x.textContent='');
     const need=(cond,el,k,msg)=>{if(!cond){if(!first)first=el;E(k).textContent=msg;}};
-    need(S('svc'),bk.querySelector('input[name=svc]'),'svc',(AR?'اختر خدمة.':'Choose a service.'));
-    need(S('store'),bk.querySelector('input[name=store]'),'store',(AR?'اختر فرعاً.':'Choose a store.'));
-    need(S('day'),bk.querySelector('input[name=day]'),'time',(AR?'اختر يوماً ووقتاً.':'Choose a day and a time.'));
-    if(S('day'))need(S('slot'),bk.querySelector('input[name=slot]:not(:disabled)'),'time',(AR?'اختر وقتاً.':'Choose a time.'));
+    need(S('svc'),bk.querySelector('input[name=svc]'),'svc','Choose a service.');
+    need(S('store'),bk.querySelector('input[name=store]'),'store','Choose a store.');
+    need(S('day'),bk.querySelector('input[name=day]'),'time','Choose a day and a time.');
+    if(S('day'))need(S('slot'),bk.querySelector('input[name=slot]:not(:disabled)'),'time','Choose a time.');
     const msgs=[];
-    if(!nm.value.trim()){mark(nm,true);msgs.push((AR?'أدخل اسمك.':'Enter your name.'));if(!first)first=nm;}else mark(nm,false);
-    if(!telOk(tel.value)){mark(tel,true);msgs.push((AR?'أدخل رقم هاتف متحرك إماراتي، مثل 050 123 4567.':'Enter a UAE mobile number, e.g. 050 123 4567.'));if(!first)first=tel;}else mark(tel,false);
-    if(em.value&&!/^\S+@\S+\.\S+$/.test(em.value)){mark(em,true);msgs.push((AR?'تحقق من البريد الإلكتروني، أو اتركه فارغاً.':'Check the email address, or leave it empty.'));if(!first)first=em;}else mark(em,false);
+    if(!nm.value.trim()){mark(nm,true);msgs.push('Enter your name.');if(!first)first=nm;}else mark(nm,false);
+    if(!telOk(tel.value)){mark(tel,true);msgs.push('Enter a UAE mobile number, e.g. 050 123 4567.');if(!first)first=tel;}else mark(tel,false);
+    if(em.value&&!/^\S+@\S+\.\S+$/.test(em.value)){mark(em,true);msgs.push('Check the email address, or leave it empty.');if(!first)first=em;}else mark(em,false);
     E('details').textContent=msgs.join(' ');
-    if(first){$('[data-err="all"]').textContent=(AR?'يُرجى إكمال الخطوات المحددة.':'Please complete the highlighted steps.');first.focus();return;}
+    if(first){$('[data-err="all"]').textContent='Please complete the highlighted steps.';first.focus();return;}
     const ref='SSO-'+String(Math.floor(1000+Math.random()*9000));
     const sv=strip(S('svc').closest('label').querySelector('h3').innerHTML),st=strip(S('store').closest('label').querySelector('h3').innerHTML);
     const when=dayTxt(S('day').value)+', '+S('slot').value;
-    const cmsg='Hello Sight Savers Optics, I have a question about my appointment request '+ref+' ('+sv+', '+st+', '+when+').';
-    const cf=$('[data-confirm]');
-    const fn=esc(nm.value.trim().split(' ')[0]);
-    cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب · المرجع ${ref}</span><h2>تم إرسال طلب موعدك.</h2>
-      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا عبر واتساب أو الهاتف لتأكيد الموعد معك.</p>
-      <p>يُرجى الاحتفاظ بالرقم المرجعي <b dir="ltr">${ref}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
-      <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">راسلنا عبر واتساب بخصوص هذا الطلب</a><a class="btn btn-line" href="index.html">العودة إلى الصفحة الرئيسية</a></div>`
-    :`<span class="mono">Request sent · ref ${ref}</span><h2>Your appointment request has been sent.</h2>
-      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will contact you on WhatsApp or by phone to confirm the time with you.</p>
-      <p>Please keep your reference <b>${ref}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
-      <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
+    const cmsg='Hello Sight Savers Optics, I need to change or cancel my booking '+ref+' ('+sv+', '+st+', '+when+').';
+    const cf=$('');
+    cf.innerHTML=`<span class="mono">Request sent · ref ${ref}</span><h2>Thank you, ${esc(nm.value.trim().split(' ')[0])}.</h2>
+      <p class="lead">We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. We confirm every booking on WhatsApp.</p>
+      <div class="ctas" style="margin-top:24px"><button class="btn btn-ink" type="button" data-mock="Add to calendar downloads an .ics file on the live site.">Add to calendar</button>
+      <a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">Need to change or cancel? WhatsApp us</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
     bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);
   });
 }
@@ -313,14 +308,14 @@ if(ff){const F=(D.frames||[]),C=D.cols||{};const f=F.find(x=>x.id===Q.get('p'))|
   $('[data-sw]').innerHTML=f.cols.map((c,i)=>`<label class="sw" title="${C[c][0]}"><input class="sr" type="radio" name="col" value="${c}"${i?'':' checked'}><span style="background:${C[c][1]}" aria-hidden="true"></span><span class="sr">${C[c][0]}</span></label>`).join('');
   $('[data-sz]').innerHTML=f.sizes.map(([s,w],i)=>`<label class="chip"><input class="sr" type="radio" name="size" value="${s}"${(s==='M'||f.sizes.length===1)?' checked':''}> ${s} · ${w}</label>`).join('');
   const img=$('[data-ff="img"]'),alt=$('[data-ff="alt"]');
-  const upd=()=>{const c=ff.col.value;img.src=`assets/img/frames/${f.id}-${c}.svg`;img.alt=`${f.brand} ${f.name}, ${C[c][0]}`;set('coln',C[c][0]);
-    const o=f.cols.find(x=>x!==c);alt.src=`assets/img/frames/${f.id}-${o}.svg`;const sz=f.sizes.find(s=>s[0]===(ff.size&&ff.size.value))||f.sizes[0];set('lw',sz[1]);
-    set('total',aed(f.price));set('addl','Book a visit · '+aed(f.price));set('line','1 frame · '+C[c][0]+' · size '+sz[0]);};
+  const upd=()=>{const c=ff.col.value;img.src=`${window.SSO_A||''}assets/img/frames/${f.id}-${c}.svg`;img.alt=`${f.brand} ${f.name}, ${C[c][0]}`;set('coln',C[c][0]);
+    const o=f.cols.find(x=>x!==c);alt.src=`${window.SSO_A||''}assets/img/frames/${f.id}-${o}.svg`;const sz=f.sizes.find(s=>s[0]===(ff.size&&ff.size.value))||f.sizes[0];set('lw',sz[1]);
+    set('total',aed(f.price));set('addl','Add to cart · '+aed(f.price));set('line','1 frame · '+C[c][0]+' · size '+sz[0]);};
   ff.addEventListener('change',upd);upd();
-  $$('[data-also] .pcard').forEach(c=>{if(c.querySelector(`a[href="eyewear.html?p=${f.id}"]`))c.remove();});
+  $$('[data-also] .pcard').forEach(c=>{if(c.querySelector(`a[href="frame.html?p=${f.id}"]`))c.remove();});
   if(!$$('[data-also] .pcard').length===false&&$$('[data-also] .pcard').length>3)$$('[data-also] .pcard')[3].remove();
   ff.addEventListener('submit',e=>{e.preventDefault();const c=A.getCart();const col=ff.col.value,sz=ff.size.value,ln=ff.lens.value;
-    c.push({id:f.id,name:f.name,brand:f.brand,img:`assets/img/frames/${f.id}-${col}.svg`,price:f.price,q:1,del:ff.del.value,frame:true,
+    c.push({id:f.id,name:f.name,brand:f.brand,img:`${window.SSO_A||''}assets/img/frames/${f.id}-${col}.svg`,price:f.price,q:1,del:ff.del.value,frame:true,
       opt:`${C[col][0]} · size ${sz} · ${ln==='store'?'lenses added in store':(f.cat==='sun'?'standard sun lenses':'demo lenses')}`});
     A.setCart(c);A.added();});
 }

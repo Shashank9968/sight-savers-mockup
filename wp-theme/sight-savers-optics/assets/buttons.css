@@ -6,7 +6,7 @@
 
    Variants                     Use
    .btn-book                    primary booking action (Book red)
-   .btn-ink                     non-booking primary (Book a visit, Show times, Search)
+   .btn-ink                     non-booking primary (Add to cart, Show times, Search)
    .btn-line                    secondary outline: light bg -> ink hairline; on .on-photo/.on-dark -> translucent white outline (no blur)
    .btn-white / .btn-on-dark    white filled, for dark photos and dark bands
    .btn-wa                      WhatsApp (soft green tint; solid green on dark)
@@ -16,7 +16,7 @@
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   box-sizing:border-box;min-height:50px;padding:14px 26px;          /* 14 + 20 line + 14 + 2 border = 50 even if min-height is ignored */
-  font:500 16px/20px var(--sans,"Inter Tight",system-ui,sans-serif);letter-spacing:-.006em;
+  font:500 15px/20px var(--sans,"Inter Tight",system-ui,sans-serif);letter-spacing:-.006em;
   border:1px solid transparent;border-radius:999px;
   white-space:nowrap;text-align:center;text-decoration:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;user-select:none;
@@ -28,7 +28,7 @@
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline:2px solid var(--focus,#1D242B);outline-offset:3px}
 .on-photo .btn:focus-visible,.on-dark .btn:focus-visible,.ftr .btn:focus-visible{outline-color:#fff}
-.ar .btn{font-family:var(--ar,"IBM Plex Sans Arabic",sans-serif);font-size:16.5px;letter-spacing:0}
+.ar .btn{font-family:var(--ar,"IBM Plex Sans Arabic",sans-serif);font-size:15.5px;letter-spacing:0}
 
 /* primary · Book */
 .btn-book{background:var(--book,#961C31);color:#fff;
@@ -65,15 +65,15 @@
 .on-photo .btn-wa:hover,.on-dark .btn-wa:hover{background:var(--wa-hover,#185A3A)}
 
 /* sizes */
-.btn-sm{min-height:44px;padding:11px 20px;font-size:15px;line-height:20px;gap:8px}   /* 11+20+11+2 = 44 */
-.btn-lg{min-height:54px;padding:16px 32px;font-size:17px;line-height:20px}
+.btn-sm{min-height:44px;padding:11px 20px;font-size:14px;line-height:20px;gap:8px}   /* 11+20+11+2 = 44 */
+.btn-lg{min-height:54px;padding:16px 32px;font-size:16px;line-height:20px}
 .btn-block{display:flex;width:100%}
 .btn-icon{padding:0;width:50px;min-width:50px}
 .btn[aria-disabled=true],.btn:disabled{opacity:.45;pointer-events:none}
 
 /* tertiary · text link with arrow (keeps Bob's .lnk class) */
 .lnk,.btn-text{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;
-  font:500 15.5px/20px var(--sans,"Inter Tight",system-ui,sans-serif);letter-spacing:-.003em;color:var(--ink,#1D242B);
+  font:500 14.5px/20px var(--sans,"Inter Tight",system-ui,sans-serif);letter-spacing:-.003em;color:var(--ink,#1D242B);
   text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:6px;
   transition:text-decoration-color .2s,color .2s}
 .lnk:hover,.btn-text:hover{text-decoration-color:currentColor}
@@ -82,12 +82,12 @@
 
 /* contexts that used to squash buttons (all now keep vertical padding) */
 /* buttons inside navigation (mega-menu cards, drawer): beat the flat-nav link styles (.nav a / .nav .mega .mc-ctas a) */
-.nav .btn.btn,.nav .mega .mc-ctas .btn,.nav .mega-prod .btn,.mega-panel .btn,.drawer .btn{min-height:44px;padding:11px 20px;border-radius:999px;font-size:15px;line-height:20px;display:inline-flex;justify-content:center;isolation:auto}
+.nav .btn.btn,.nav .mega .mc-ctas .btn,.nav .mega-prod .btn,.mega-panel .btn,.drawer .btn{min-height:44px;padding:11px 20px;border-radius:999px;font-size:14px;line-height:20px;display:inline-flex;justify-content:center;isolation:auto}
 .nav .btn::before,.mega-panel .btn::before{content:none!important}
-.drawer .btns .btn{min-height:50px;padding:14px 22px;font-size:16px}
-.hdr .btn-book{min-height:44px;padding:11px 20px;font-size:15px;line-height:20px;border-radius:999px;gap:0}
-.sp-hero .ctas .btn{min-height:44px;padding:11px 20px;font-size:15px;line-height:20px}
-.buy .btn-block{min-height:54px;padding:16px 28px;border-radius:999px;font-size:16.5px}
+.drawer .btns .btn{min-height:50px;padding:14px 22px;font-size:15px}
+.hdr .btn-book{min-height:44px;padding:11px 20px;font-size:14px;line-height:20px;border-radius:999px;gap:0}
+.sp-hero .ctas .btn{min-height:44px;padding:11px 20px;font-size:14px;line-height:20px}
+.buy .btn-block{min-height:54px;padding:16px 28px;border-radius:999px;font-size:15.5px}
 .qb .go .btn{width:100%}
 .qb .wa{border-radius:999px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -102,6 +102,6 @@
   .btn-sm{padding:11px 16px}
 }
 @media (max-width:380px){
-  .mbar .btn{font-size:15px;padding:14px 10px}
+  .mbar .btn{font-size:14px;padding:14px 10px}
 }
 @media (prefers-reduced-motion:reduce){.btn,.btn .ico,.lnk{transition:none}.btn:hover,.btn:active{transform:none}}

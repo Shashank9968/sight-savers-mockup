@@ -18,12 +18,12 @@
   --lvf-key-shift:18%;--lvf-amt:0}
 .lvf-head{margin:0 0 12px}
 .lvf-head h2{margin:0 0 5px}
-.lvf-eyebrow{margin:0 0 5px;font:700 15px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--moss)}
-.lvf-hint{margin:0;color:var(--ink-2);font-size:15px}
+.lvf-eyebrow{margin:0 0 5px;font:700 14px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--moss)}
+.lvf-hint{margin:0;color:var(--ink-2);font-size:14px}
 
 .lvf-card{margin-top:2px}
 .lvf-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;
-  font-family:var(--mono);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
 .lvf-fignum{color:var(--ink)}
 .lvf-title-lbl{text-align:right}
 
@@ -59,13 +59,13 @@
 
 .lvf-title-html,.lvf-dish-html,.lvf-footnote-html{position:absolute;left:50%;transform:translate(-50%,-50%);
   margin:0;text-align:center;white-space:nowrap}
-.lvf-title-html{font:600 15px/1.2 var(--disp,serif);font-variation-settings:"opsz" 18;letter-spacing:.07em;color:var(--ink)}
-.lvf-dish-html{font:500 15px/1.2 var(--disp,serif);font-variation-settings:"opsz" 18;color:var(--ink)}
+.lvf-title-html{font:600 14px/1.2 var(--disp,serif);font-variation-settings:"opsz" 18;letter-spacing:.07em;color:var(--ink)}
+.lvf-dish-html{font:500 14px/1.2 var(--disp,serif);font-variation-settings:"opsz" 18;color:var(--ink)}
 /* fixed at a flat % of .lvf-scene (its own `top`, set inline from FOOT_Y_PCT) and never scaled by
    --lvf-amt -- stacking four lines plus the blind-spot overlay in a 2:1 card left no --lvf-foot-y
    that could both clear the scaled-up dish line and stay inside the scene's bottom edge at once
    (fix pass 3). Always a true, explicit 14px regardless of slider position (Task 2e). */
-.lvf-footnote-html{font:italic 400 15px/1.15 var(--sans);color:var(--ink);opacity:.62}
+.lvf-footnote-html{font:italic 400 14px/1.15 var(--sans);color:var(--ink);opacity:.62}
 
 /* the key word's own, independent faster scale *and* a sideways shift that grows with --lvf-amt,
    so at full aid "SOUP" has both grown and moved clear of the fixed, centred blind-spot overlay
@@ -78,7 +78,7 @@
 .lvf-key-wrap{position:absolute;top:var(--lvf-key-y, 51.333%);transform:translate(-50%,-50%);pointer-events:none;
   left:calc(50% + var(--lvf-amt,0) * var(--lvf-key-shift))}
 .lvf-card.lvf-animate .lvf-key-wrap{transition:left var(--lvf-scale-dur) var(--lvf-scale-ease)}
-.lvf-key-html{display:block;font:800 17px/1.1 var(--disp,serif);font-variation-settings:"opsz" 30;
+.lvf-key-html{display:block;font:800 16px/1.1 var(--disp,serif);font-variation-settings:"opsz" 30;
   letter-spacing:-.02em;color:var(--ink);white-space:nowrap;
   transform:scale(calc(1 + var(--lvf-amt,0) * (var(--lvf-key-extra) - 1)))}
 .lvf-card.lvf-animate .lvf-key-html{transition:transform var(--lvf-scale-dur) var(--lvf-scale-ease)}
@@ -112,7 +112,7 @@
 
 /* ---- legend chips under the scene: plain-English labels, never floating over the art ---- */
 .lvf-legend{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.lvf-chip{display:inline-flex;align-items:center;gap:7px;font:500 15px/1.3 var(--sans);color:var(--ink-2);
+.lvf-chip{display:inline-flex;align-items:center;gap:7px;font:500 14px/1.3 var(--sans);color:var(--ink-2);
   background:var(--bone-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 12px 5px 9px}
 .lvf-chip-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 .lvf-chip-dot--spot{background:var(--ink)}
@@ -122,7 +122,7 @@
    48px jump buttons at either end ---- */
 .lvf-sliderrow{display:flex;align-items:center;gap:10px;margin-top:12px}
 .lvf-endbtn{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--bone-2);
-  color:var(--ink-2);font:500 15px/1.2 var(--sans);min-height:48px;padding:0 14px;border-radius:var(--r-pill);
+  color:var(--ink-2);font:500 14px/1.2 var(--sans);min-height:48px;padding:0 14px;border-radius:var(--r-pill);
   cursor:pointer;display:inline-flex;align-items:center;flex:none;-webkit-tap-highlight-color:transparent;
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .lvf-endbtn:hover{border-color:var(--moss-line)}
@@ -150,7 +150,7 @@
 .lvf-slider:focus-visible::-moz-range-thumb{outline:2px solid var(--moss);outline-offset:2px}
 
 .lvf-card-bottom{display:flex;justify-content:flex-end;margin-top:10px}
-.lvf-readout{font-family:var(--mono);font-size:15px;color:var(--ink-2);background:var(--bone-2);
+.lvf-readout{font-family:var(--mono);font-size:14px;color:var(--ink-2);background:var(--bone-2);
   border-radius:var(--r-pill);padding:6px 13px;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 .lvf-card[data-lvf-state="mid"] .lvf-readout{background:var(--sky-2);color:var(--ink)}
 .lvf-card[data-lvf-state="with"] .lvf-readout{background:var(--moss-2);color:var(--moss);
@@ -158,7 +158,7 @@
 
 /* two classes beats the site-wide ".sp-art p{margin:0 0 14px}" typography reset, which otherwise
    zeroes this margin-top and lets the readout pill touch the caption */
-.lvf-fig .lvf-caption{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.lvf-fig .lvf-caption{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
 
 @media (max-width:640px){
   .lvf-fig{padding:16px 16px 16px;border-radius:var(--r-lg,16px)}
@@ -188,7 +188,7 @@
      bottom edge at this width, so no override is needed here. */
   .lvf-footnote-html{white-space:normal;width:52%}
   .lvf-legend{margin-top:6px;gap:5px}
-  .lvf-chip{padding:4px 10px 4px 8px;font-size:15px}
+  .lvf-chip{padding:4px 10px 4px 8px;font-size:14px}
   /* buttons share a row; the slider gets its own full-width row below so its track isn't
      squeezed to a sliver between two 48px buttons */
   .lvf-sliderrow{flex-wrap:wrap;row-gap:10px;margin-top:10px}

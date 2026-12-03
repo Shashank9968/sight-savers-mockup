@@ -42,17 +42,17 @@ var back=d.querySelector('[data-qa-back],.qa-nav button[type=button]');
 if(back)back.addEventListener('click',function(){$$('.qa-step').forEach(function(s){s.classList.add('m-back')});setTimeout(function(){$$('.qa-step').forEach(function(s){s.classList.remove('m-back')})},500)},true);
 /* shop filter crossfade */
 d.addEventListener('change',function(e){if(!e.target.closest('.filters,[data-filters],form.flt,.shop-f,aside'))return;var g=d.querySelector('main .pgrid');if(g){g.classList.remove('m-fade');void g.offsetWidth;g.classList.add('m-fade')}});
-/* number tween for Amt prices */
-function num(t){var m=/Amt\s?([\d,]+)/.exec(t||'');return m?+m[1].replace(/,/g,''):null}
+/* number tween for AED prices */
+function num(t){var m=/AED\s?([\d,]+)/.exec(t||'');return m?+m[1].replace(/,/g,''):null}
 var busy=new WeakSet();
 function tween(el,from,to,tpl){busy.add(el);var t0=performance.now(),dur=450;
-  (function f(t){var k=Math.min(1,(t-t0)/dur),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=tpl.replace(/Amt\s?[\d,]+/,'Amt '+Math.round(v).toLocaleString('en-US'));
+  (function f(t){var k=Math.min(1,(t-t0)/dur),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=tpl.replace(/AED\s?[\d,]+/,'AED '+Math.round(v).toLocaleString('en-US'));
     if(k<1)requestAnimationFrame(f);else{el.textContent=tpl;setTimeout(function(){busy.delete(el)},0)}})(t0)}
 var last=new WeakMap();
 $$('[data-f],[data-ff]').forEach(function(el){last.set(el,el.textContent)});
 if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target.nodeType===3?m.target.parentNode:m.target;if(!el||busy.has(el)||!(el.matches&&el.matches('[data-f],[data-ff]')))return;
   var nt=el.textContent,a=num(last.get(el)),b=num(nt);last.set(el,nt);if(a!=null&&b!=null&&a!==b)tween(el,a,b,nt)})}).observe(d.body,{subtree:true,childList:true,characterData:true});
-/* tasteful counters: count up Amt/number figures in price bands when they enter view */
+/* tasteful counters: count up AED/number figures in price bands when they enter view */
 if('IntersectionObserver' in window){var co=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,t=el.textContent,n=num(t);if(n&&n>20)tween(el,Math.round(n*.6),n,t)})},{threshold:.6});
   $$('main .saveband .pr, main .price-band .pr, main [data-count]').forEach(function(e){co.observe(e)})}
 /* add to cart: flying dot + badge bump */

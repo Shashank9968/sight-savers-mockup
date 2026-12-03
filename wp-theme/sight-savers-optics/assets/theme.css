@@ -31,7 +31,7 @@
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ar:"IBM Plex Sans Arabic","Inter Tight",Tahoma,sans-serif;
-  --fs-min:13px; --fs-body:16px; --fs-body-ar:18.5px; --fs-lead:19px; --fs-lead-ar:21px;
+  --fs-min:12px; --fs-body:15px; --fs-body-ar:16.5px; --fs-lead:17px; --fs-lead-ar:19px;
   --fs-d1:112px; --fs-d1-m:50px; --fs-d2:64px; --fs-d2-m:38px; --fs-d3:34px;
   /* shape (CHANGED + NEW) */
   --r:12px; --r-bubble:14px; --r-round:50%;
