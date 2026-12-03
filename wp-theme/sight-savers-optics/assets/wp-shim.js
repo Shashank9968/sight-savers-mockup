@@ -7,6 +7,8 @@
   'use strict';
   var W = window.SSO_WP;
   if (!W) return;
+  /* Scripts build image and data URLs as SSO_A + 'assets/…' (see build_theme.py). */
+  window.SSO_A = String(W.theme).replace(/\/?$/, '/');
   var RE = /^(\.\.\/|ar\/)?([a-z0-9-]+)\.html(\?[^#]*)?(#.*)?$/;
 
   /* 'book.html?s=eye' as written on the current page -> WordPress URL (or null if not a site page). */
@@ -14,7 +16,10 @@
     var m = RE.exec(u || '');
     if (!m) return null;
     var lang = m[1] === '../' ? 'en' : m[1] === 'ar/' ? 'ar' : W.lang;
-    var base = (W.urls[lang] || {})[m[2]];
+    var key = m[2];
+    if (key === 'ar' && !m[1]) { lang = 'ar'; key = 'index'; }      // ar.html = Arabic home
+    if (!(W.urls[lang] || {})[key]) lang = 'en';                     // no Arabic copy of this page yet
+    var base = (W.urls[lang] || {})[key];
     if (!base) return null;
     var q = m[3] || '';
     return base + (q ? (base.indexOf('?') < 0 ? q : '&' + q.slice(1)) : '') + (m[4] || '');
@@ -43,7 +48,7 @@
      visitors to the same page in their language. */
   var KEY = 'sso-lang';
   var isAr = W.lang === 'ar';
-  document.querySelectorAll('.info-lang-btn').forEach(function (a) {
+  document.querySelectorAll('.info-lang-btn, a.lang, a[hreflang]').forEach(function (a) {
     a.addEventListener('click', function () {
       try { localStorage.setItem(KEY, a.getAttribute('lang') === 'ar' ? 'ar' : 'en'); } catch (e) {}
     });
