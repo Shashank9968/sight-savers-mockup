@@ -1,0 +1,41 @@
+/* ===== clinic/ · oct17 design for the information site (no online store). Loaded last on every page. ===== */
+
+/* 1 · oct17 typefaces: Fraunces for headings, Instrument Sans for text */
+:root{--serif:"Fraunces",Georgia,"Times New Roman",serif;--disp:"Fraunces",Georgia,serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:var(--body)}
+
+/* 2 · one hero for every inner page (the scleral-lenses hero) */
+.shx-std .shx-media img{object-position:var(--shx-pos,62% 40%)}
+@media (min-width:761px){.shx-std .shx-media img{object-position:var(--shx-pos,62% 40%)}}
+.shx-wrap .cz-only{align-self:flex-start;margin:12px 0 0}
+/* the badge was made for text on a dark photo; this hero is light, so use the solid pill */
+.shx-wrap .cz-only.od{background:var(--ink,#1D242B);border:0;color:#fff;backdrop-filter:none}
+.shx-chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}
+.shx-chips span{font-size:14px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+
+/* 3 · home rail: service cards use photos, not product packshots */
+.h17 .hq-svc .hq-pi{overflow:hidden;padding:0}
+.h17 .hq-svc .hq-pi img{width:100%;height:100%;object-fit:cover}
+.h17 .hq-np{font-weight:500}
+
+/* 4 · stores without a real photo yet */
+.store-np{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;
+  min-height:220px;background:var(--mist,#EEF2F6);color:var(--ink-2);font-size:15px;border-radius:inherit}
+.store-np .ico{width:26px;height:26px}
+@media (min-width:1101px){.h17 .hq-row[data-k=tests]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 5 · side-menu pages flattened into full-width sections, like the scleral page */
+.cl-flat .cl-body{margin-top:8px}
+.cl-flat .cl-body>p:not(.lead),.cl-flat .cl-body>.muted{max-width:72ch}
+.cl-flat .cl-body>.sp-fig,.cl-flat .cl-body>figure.sp-fig{max-width:760px}
+.cl-flat .sh .lead{max-width:56ch}
+
+/* 6 · Arabic home: mirror the hero so the text sits on the empty side of the photo */
+@media (min-width:761px){
+  html[dir=rtl] body.h17 .xq1 picture{left:21%;transform:translateX(-52.5%) scaleX(-1)}
+  html[dir=rtl] body.h17 .xq1::after{background:linear-gradient(270deg,rgba(13,27,42,.84) 0%,rgba(13,27,42,.66) 34%,rgba(13,27,42,.3) 52%,rgba(13,27,42,0) 70%),linear-gradient(0deg,rgba(13,27,42,.5) 0%,rgba(13,27,42,0) 35%)}
+  html[dir=rtl] body.h17 .xq-iris{left:21%}
+  html[dir=rtl] body.h17 .xq-leak{background:radial-gradient(600px at 15% 10%,rgba(234,244,255,.25),transparent 60%)}
+}
+html[dir=rtl] body.h17 .xq-rib li{border-left:0;border-right:1px solid rgba(255,255,255,.35)}
+html[dir=rtl] body.h17 .xq-rib li:first-child{padding-right:0;border-right:0}

@@ -1,0 +1,12 @@
+Stock photos used in the theme. Source: Pexels (https://www.pexels.com/license/ : free for commercial use, attribution not required).
+
+about-consultation-*.jpg  <-  supplied by the site owner (About page hero)
+optician-fitting-*.jpg  <-  https://www.pexels.com/photo/crop-oculist-adjusting-eyeglasses-on-face-of-woman-5752308/
+slit-lamp-exam-*.jpg  <-  https://www.pexels.com/photo/woman-checking-a-patient-6749710/
+patient-slit-lamp-*.jpg  <-  https://www.pexels.com/photo/a-man-having-eye-examination-6749706/
+frames-glass-shelves-*.jpg  <-  https://www.pexels.com/photo/collection-of-eyeglasses-on-shelves-in-store-5766609/
+mirror-try-on-*.jpg  <-  https://www.pexels.com/photo/woman-looking-at-a-mirror-5201931/
+choosing-frames-*.jpg  <-  https://www.pexels.com/photo/person-holding-black-framed-eyeglasses-5201992/
+try-on-frames-*.jpg  <-  https://www.pexels.com/photo/selective-focus-photography-of-pink-and-black-framed-eyeglasses-975668/
+tree-field-1600.jpg  <-  https://www.pexels.com/photo/a-green-tree-on-green-grass-field-11996445/ (low vision animation)
+home-training-1600.jpg  <-  https://www.pexels.com/photo/an-elderly-woman-using-a-laptop-5257246/ (RevitalVision, training at home)

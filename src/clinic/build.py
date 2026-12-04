@@ -1,0 +1,150 @@
+"""Build clinic/: the information site (no online store) in the oct17 design.
+
+Content comes from the v1.3.0-1 theme zip, rendered to static HTML with render.py. The home page follows oct17/index.html.
+Every inner page gets the scleral-lenses page hero (text on the left, photo on the right, no text on the photo).
+
+Usage: python build.py <rendered_site_dir> <zip_theme_assets_dir> <repo_dir>
+"""
+import os
+import re
+import shutil
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import home_en  # noqa: E402
+import home_ar  # noqa: E402
+import heroes  # noqa: E402
+import port_hero  # noqa: E402
+import flatten  # noqa: E402
+
+SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
+O17 = os.path.join(REPO, 'oct17')
+OUT = os.path.join(REPO, 'clinic')
+HERE = os.path.dirname(os.path.abspath(__file__))
+SKIP_ASSETS = {'wp-shim.js'}
+# oct17 photos used on the new home page (not in the zip)
+O17_IMAGES = ['man-studio.jpg', 'man-studio.webp', 'clinic-exam-wide.jpg', 'kid.jpg', 'phoropter.jpg', 'lens-hand.jpg',
+              'framewall.jpg', 'tryon.jpg', 'contacts.jpg', 'colour-eye-blue.jpg', 'lens-essentials.jpg',
+              'lens-flatlay.jpg', 'colour-portrait.jpg', 'redframes.jpg', 'sunglasses-wall.jpg', 'lens-solution.jpg']
+FONT_SWAP = [('"Source Serif 4"', '"Fraunces"'), ('"Inter Tight"', '"Instrument Sans"')]
+
+
+def copy_assets():
+    dst = os.path.join(OUT, 'assets')
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    shutil.copytree(ZASSETS, dst, ignore=lambda d, names: [n for n in names if n in SKIP_ASSETS])
+    for name in O17_IMAGES:
+        src = os.path.join(O17, 'assets', 'img', name)
+        if not os.path.isfile(src):
+            raise FileNotFoundError(src)
+        shutil.copy2(src, os.path.join(dst, 'img', name))
+    for f in os.listdir(dst):
+        if f.endswith('.css') and f != 'fonts.css':
+            swap_fonts(os.path.join(dst, f))
+    hero_css = port_hero.port(open(os.path.join(O17, 'assets', 'cosmos.css'), encoding='utf-8').read())
+    own_css = open(os.path.join(HERE, 'clinic.css'), encoding='utf-8').read()
+    header = '/* oct17 home hero, from oct17/assets/cosmos.css (body.hiq -> body.h17) */\n'
+    with open(os.path.join(dst, 'clinic.css'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(header + hero_css + '\n\n' + own_css)
+    shutil.copy2(os.path.join(O17, 'IMAGE-CREDITS.md'), os.path.join(OUT, 'IMAGE-CREDITS.md'))
+
+
+def swap_fonts(path):
+    """Use the oct17 typefaces (Fraunces, Instrument Sans) everywhere, except inside @font-face blocks."""
+    css = open(path, encoding='utf-8').read()
+    parts = re.split(r'(@font-face\s*\{[^}]*\})', css)
+    for i in range(0, len(parts), 2):
+        for old, new in FONT_SWAP:
+            parts[i] = parts[i].replace(old, new)
+    open(path, 'w', encoding='utf-8', newline='\n').write(''.join(parts))
+
+
+def relink(html, depth):
+    """Root-relative theme URLs -> paths relative to the page (depth 0 = clinic/, 1 = clinic/ar/)."""
+    up = '../' * depth
+    html = html.replace('/theme/assets/', up + 'assets/')
+    html = re.sub(r'((?:href|action|src)=")/(?!/)', lambda m: m.group(1) + up, html)
+    if depth:
+        html = html.replace('href="../ar/', 'href="')
+        html = html.replace('action="../ar/', 'action="')
+    html = html.replace(' data-root="/theme/"', ' data-root="' + up + '"')
+    return html
+
+
+def clean(html):
+    html = re.sub(r'<script>window\.SSO_WP=.*?</script>\n?', '', html, flags=re.S)
+    html = re.sub(r'<script src="[^"]*wp-shim\.js"></script>\n?', '', html)
+    html = html.replace('."" target=', '." target=')           # stray quote in two data-wa attributes
+    html = html.replace('?"" target=', '?" target=')
+    return html
+
+
+# store-760.jpg and store1.jpg are stock photos. Where they stand for "our stores" (menu card, "Our story" link),
+# show the real storefront. The stores page itself is handled in heroes.fix_store_photos.
+STOCK_STORE = re.compile(r'/theme/assets/img/store(?:-760|1)\.jpg')
+
+
+def real_store_photos(html):
+    return STOCK_STORE.sub('/theme/assets/about/storefront-800.jpg', html)
+
+
+def add_css(html, depth):
+    """Same stylesheets on every page: the scleral hero styles go in after quiz.css, clinic.css goes last."""
+    up = '../' * depth
+    if 'scleral-hero.css' not in html:
+        html = html.replace(f'<link rel="stylesheet" href="{up}assets/quiz.css">\n',
+                            f'<link rel="stylesheet" href="{up}assets/quiz.css">\n'
+                            f'<link rel="stylesheet" href="{up}assets/scleral-hero.css">\n', 1)
+    return html.replace('</head>', f'<link rel="stylesheet" href="{up}assets/clinic.css">\n</head>', 1)
+
+
+def set_body(html, cls):
+    return re.sub(r'<body class="[^"]*">', f'<body class="{cls}">', html, count=1)
+
+
+def replace_main(html, main):
+    a, b = html.index('<main'), html.index('</main>') + len('</main>')
+    return html[:a] + main + html[b:]
+
+
+def o17_main(name):
+    s = open(os.path.join(O17, name), encoding='utf-8').read()
+    return s[s.index('<main'):s.index('</main>') + 7]
+
+
+def page(rel):
+    src = os.path.join(SITE, rel)
+    depth = rel.count('/')
+    html = clean(open(src, encoding='utf-8').read())
+    key = os.path.basename(rel)[:-5]
+    body = [c for c in re.search(r'<body class="([^"]*)">', html).group(1).split() if c != 'ohero']
+    if key == 'index':
+        if depth == 0:
+            html = replace_main(html, home_en.build(o17_main('index.html'), html))
+        else:
+            en_zip = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
+            html = replace_main(html, home_ar.build(home_en.build(o17_main('index.html'), en_zip), html))
+        body += ['ohero', 'h17']
+    else:
+        html = flatten.flatten(heroes.convert(html, key, depth))
+    html = set_body(real_store_photos(html), ' '.join(body))
+    html = add_css(relink(html, depth), depth)
+    dst = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, 'w', encoding='utf-8', newline='\n').write(html)
+    return rel
+
+
+def main():
+    copy_assets()
+    done = []
+    for root, _, files in os.walk(SITE):
+        for f in sorted(files):
+            if f.endswith('.html'):
+                done.append(page(os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')))
+    print('built', len(done), 'pages into', OUT)
+
+
+if __name__ == '__main__':
+    main()
