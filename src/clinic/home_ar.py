@@ -131,6 +131,8 @@ AR = {
     'Sunglasses': 'النظارات الشمسية',
     'UV protection': 'حماية من الأشعة فوق البنفسجية',
     'Lens care': 'العناية بالعدسات',
+    'Ray-Ban': '<span class="info-nb" dir="ltr">Ray-Ban</span>',
+    'Sunglasses &amp; frames': 'نظارات شمسية وإطارات',
     'Solutions, cases, drops': 'محاليل وعلب وقطرات',
     'Frame-shape guide': 'دليل أشكال الإطارات',
     'Frames that': 'إطارات',

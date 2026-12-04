@@ -17,7 +17,6 @@ import heroes  # noqa: E402
 import port_hero  # noqa: E402
 import flatten  # noqa: E402
 import eaglet  # noqa: E402
-import bands  # noqa: E402
 import brands  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
@@ -143,9 +142,8 @@ def page(rel):
         body += ['ohero', 'h17']
     else:
         html = flatten.flatten(heroes.convert(html, key, depth))
-        if key == 'keratoconus':
-            html = eaglet.apply(html, depth > 0)
-        html = bands.add(html, key, bands.why_band(home_main(depth)))
+        if key in ('keratoconus', 'scleral-lenses'):
+            html = eaglet.apply(html, depth > 0, key)
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = add_css(relink(html, depth), depth)
     dst = os.path.join(OUT, rel)

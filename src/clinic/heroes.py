@@ -105,14 +105,14 @@ def coloured(html):
     eb, h1, lead, img = m.groups()
     img = re.sub(r'\s(sizes|srcset)="[^"]*"', '', img).replace('cl-colour-800', 'cl-colour-1200')
     wa = re.search(r'<a class="btn btn-wa".*?</a>', html, re.S).group(0)
-    html = html[:m.start()] + shx(img, eb, h1, lead, wa, pos='50% 24%') + html[m.end():]
+    html = html[:m.start()] + shx(img, eb, h1, lead, wa, pos='50% 22%') + html[m.end():]
     return move_crumb_after(html)
 
 
 # Where the subject sits in each hero photo, so the text column does not cover it.
-POS = {'eye-tests': '60% 45%', 'eyewear': '60% 50%', 'about': '62% 40%', 'contact-lenses': '50% 50%',
-       'keratoconus': '62% 40%', 'low-vision': '70% 30%', 'revitalvision': '58% 40%', 'myopia-control': '62% 35%',
-       'ortho-k': '60% 50%', 'vision-therapy': '60% 50%'}
+POS = {'eye-tests': '55% 45%', 'eyewear': '60% 50%', 'about': '62% 40%', 'contact-lenses': '50% 40%',
+       'keratoconus': '55% 50%', 'low-vision': '50% 25%', 'revitalvision': '60% 50%', 'myopia-control': '50% 30%',
+       'ortho-k': '50% 30%', 'vision-therapy': '50% 50%'}
 
 
 def convert(html, key, depth):

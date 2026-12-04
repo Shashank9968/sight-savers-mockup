@@ -7,5 +7,6 @@
 | assets/img/brand-tom-ford-640.jpg / .webp | Tom Ford Eyewear 2018 campaign, via fashiongonerogue.com/tom-ford-eyewear-2018-campaign (brand campaign image) |
 | assets/img/brand-prada-640.jpg / .webp | Prada Journal eyewear 2015 campaign, via fashiongonerogue.com/gemma-ward-fronts-prada-journal-eyewear-campaign (brand campaign image, logo cropped off) |
 | assets/img/brand-blackfin-640.jpg / .webp | Blackfin Pacific "Big Sur" campaign, via eyestylist.com/2023/03/blackfin-an-enduring-style (brand campaign image) |
+| assets/img/rayban.jpg | Pexels, https://www.pexels.com/photo/7858515/ (free licence; Ray-Ban round sunglasses with case) |
 
 Brand campaign images belong to the brands. Confirm with each brand (or its distributor) that the store may use them before going live.

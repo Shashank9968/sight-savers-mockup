@@ -117,16 +117,17 @@ def steps():
 
 def services(m):
     s = section(m, '<section class="sec tight cz-svsec"')
-    trust = ('<div class="trust" role="list" aria-label="Why visit us"><div class="wrap">'
-             '<span role="listitem">Eye tests by licensed optometrists</span><span role="listitem">Genuine brands</span>'
-             '<span role="listitem">Free frame fitting</span><span role="listitem">In Dubai since 2000</span></div></div>'
-             '<div class="ring-div" aria-hidden="true"></div>')
+    check = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>'
+    items = ('Eye tests by licensed optometrists', 'Genuine brands', 'Free frame fitting', 'In Dubai since 2000')
+    trust = ('<div class="trust cl-trust" role="list" aria-label="Why visit us"><div class="wrap">'
+             + ''.join(f'<span role="listitem">{check}{t}</span>' for t in items) + '</div></div>')
     return s + trust
 
 
 def collections():
     tiles = [('lens-flatlay.jpg', 'contact-lenses.html', 'Contact lenses', 'Daily, monthly &amp; toric'),
              ('colour-portrait.jpg', 'coloured.html', 'Coloured lenses', 'With or without power'),
+             ('rayban.jpg', 'eyewear.html#brands', 'Ray-Ban', 'Sunglasses &amp; frames'),
              ('redframes.jpg', 'eyewear.html', 'Optical frames', 'Brands'),
              ('sunglasses-wall.jpg', 'eyewear.html#brands', 'Sunglasses', 'UV protection'),
              ('lens-solution.jpg', 'contact-lenses.html#care', 'Lens care', 'Solutions, cases, drops')]
@@ -136,13 +137,6 @@ def collections():
     return ('<section class="sec tight" aria-labelledby="h-cat"><div class="wrap"><div class="sh"><div><span class="mono">In our stores</span>'
             '<h2 class="d2" id="h-cat">Try it on in person.</h2></div><a class="btn btn-line btn-sm" href="stores.html">Visit a store</a></div>'
             f'<div class="cols">{t}</div></div></section>')
-
-
-def shape(m):
-    s = section(m, '<section class="gf-sec gf-shape"')
-    return re.sub(r'<div class="gf-row">.*?</div>',
-                  '<div class="gf-row"><a class="btn btn-ink" href="eyewear.html">See frames</a>'
-                  '<a class="btn btn-line" href="book.html?s=fit">Book a frame fitting</a></div>', s, count=1, flags=re.S)
 
 
 STORES = [('karama', 'Al Karama', 'Near ADCB Metro', '7A Dubai Pyramids Building, Al Karama'),
@@ -182,7 +176,6 @@ def build(o17_main, zip_main):
         section(m, '<section class="sv2 sv2-home"'),
         services(m),
         collections(),
-        shape(m),
         zip_sections(zip_main).split('<section class="hs hs-rv"')[0],   # brands in store, in place of the shop lookbook
         section(m, '<section class="gf-why"'),
         stores(m),
