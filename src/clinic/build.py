@@ -16,6 +16,10 @@ import home_ar  # noqa: E402
 import heroes  # noqa: E402
 import port_hero  # noqa: E402
 import flatten  # noqa: E402
+import eaglet  # noqa: E402
+import bands  # noqa: E402
+import brands  # noqa: E402
+from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
 O17 = os.path.join(REPO, 'oct17')
@@ -47,7 +51,12 @@ def copy_assets():
     header = '/* oct17 home hero, from oct17/assets/cosmos.css (body.hiq -> body.h17) */\n'
     with open(os.path.join(dst, 'clinic.css'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(header + hero_css + '\n\n' + own_css)
-    shutil.copy2(os.path.join(O17, 'IMAGE-CREDITS.md'), os.path.join(OUT, 'IMAGE-CREDITS.md'))
+    credits = open(os.path.join(O17, 'IMAGE-CREDITS.md'), encoding='utf-8').read()
+    credits += open(os.path.join(HERE, 'IMAGE-CREDITS-clinic.md'), encoding='utf-8').read()
+    with open(os.path.join(OUT, 'IMAGE-CREDITS.md'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(credits)
+    for name in os.listdir(os.path.join(HERE, 'img')):               # our own images (Eaglet cut-out, brand photos)
+        shutil.copy2(os.path.join(HERE, 'img', name), os.path.join(dst, 'img', name))
 
 
 def swap_fonts(path):
@@ -113,6 +122,16 @@ def o17_main(name):
     return s[s.index('<main'):s.index('</main>') + 7]
 
 
+@lru_cache(maxsize=None)
+def home_main(depth):
+    """The new home page <main> (0 = English, 1 = Arabic)."""
+    en_zip = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
+    en = home_en.build(o17_main('index.html'), en_zip)
+    if depth == 0:
+        return en
+    return home_ar.build(en, open(os.path.join(SITE, 'ar', 'index.html'), encoding='utf-8').read())
+
+
 def page(rel):
     src = os.path.join(SITE, rel)
     depth = rel.count('/')
@@ -120,15 +139,14 @@ def page(rel):
     key = os.path.basename(rel)[:-5]
     body = [c for c in re.search(r'<body class="([^"]*)">', html).group(1).split() if c != 'ohero']
     if key == 'index':
-        if depth == 0:
-            html = replace_main(html, home_en.build(o17_main('index.html'), html))
-        else:
-            en_zip = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
-            html = replace_main(html, home_ar.build(home_en.build(o17_main('index.html'), en_zip), html))
+        html = replace_main(html, home_main(depth))
         body += ['ohero', 'h17']
     else:
         html = flatten.flatten(heroes.convert(html, key, depth))
-    html = set_body(real_store_photos(html), ' '.join(body))
+        if key == 'keratoconus':
+            html = eaglet.apply(html, depth > 0)
+        html = bands.add(html, key, bands.why_band(home_main(depth)))
+    html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = add_css(relink(html, depth), depth)
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
