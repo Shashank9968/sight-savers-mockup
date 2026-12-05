@@ -24,6 +24,7 @@ import trim_stores  # noqa: E402
 import cl_page  # noqa: E402
 import polish  # noqa: E402
 import perf  # noqa: E402
+import fonts  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -36,7 +37,6 @@ O17_IMAGES = ['man-studio.jpg', 'man-studio.webp', 'clinic-exam-wide.jpg', 'kid.
               'framewall.jpg', 'tryon.jpg', 'contacts.jpg', 'colour-eye-blue.jpg', 'lens-essentials.jpg',
               'lens-flatlay.jpg', 'colour-portrait.jpg', 'redframes.jpg', 'sunglasses-wall.jpg', 'lens-solution.jpg']
 CSS_V = ''
-FONT_SWAP = [('"Source Serif 4"', '"Fraunces"'), ('"Inter Tight"', '"Instrument Sans"')]
 
 
 def copy_assets():
@@ -50,15 +50,18 @@ def copy_assets():
             raise FileNotFoundError(src)
         shutil.copy2(src, os.path.join(dst, 'img', name))
     for f in os.listdir(dst):
-        if f.endswith('.css') and f != 'fonts.css':
-            swap_fonts(os.path.join(dst, f))
-    hero_css = port_hero.port(open(os.path.join(O17, 'assets', 'cosmos.css'), encoding='utf-8').read())
-    own_css = open(os.path.join(HERE, 'clinic.css'), encoding='utf-8').read()
+        if f.endswith('.css'):
+            use_tokens(os.path.join(dst, f))
+    tokens = read(os.path.join(HERE, 'tokens.css'))              # fonts and colours: the one place to change them
+    hero_css = fonts.tokenise(port_hero.port(read(os.path.join(O17, 'assets', 'cosmos.css'))))
+    own_css = read(os.path.join(HERE, 'clinic.css'))
+    fonts.check(hero_css, 'oct17 hero CSS')
+    fonts.check(own_css, 'src/clinic/clinic.css')
     header = '/* oct17 home hero, from oct17/assets/cosmos.css (body.hiq -> body.h17) */\n'
     with open(os.path.join(dst, 'clinic.css'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(header + hero_css + '\n\n' + own_css)
+        f.write(tokens + '\n\n' + header + hero_css + '\n\n' + own_css)
     global CSS_V
-    CSS_V = hashlib.md5((hero_css + own_css).encode('utf-8')).hexdigest()[:8]
+    CSS_V = hashlib.md5((tokens + hero_css + own_css).encode('utf-8')).hexdigest()[:8]
     credits = open(os.path.join(O17, 'IMAGE-CREDITS.md'), encoding='utf-8').read()
     credits += open(os.path.join(HERE, 'IMAGE-CREDITS-clinic.md'), encoding='utf-8').read()
     with open(os.path.join(OUT, 'IMAGE-CREDITS.md'), 'w', encoding='utf-8', newline='\n') as f:
@@ -67,14 +70,17 @@ def copy_assets():
         shutil.copy2(os.path.join(HERE, 'img', name), os.path.join(dst, 'img', name))
 
 
-def swap_fonts(path):
-    """Use the oct17 typefaces (Fraunces, Instrument Sans) everywhere, except inside @font-face blocks."""
-    css = open(path, encoding='utf-8').read()
-    parts = re.split(r'(@font-face\s*\{[^}]*\})', css)
-    for i in range(0, len(parts), 2):
-        for old, new in FONT_SWAP:
-            parts[i] = parts[i].replace(old, new)
-    open(path, 'w', encoding='utf-8', newline='\n').write(''.join(parts))
+def read(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def use_tokens(path):
+    """Theme stylesheet: fonts only through the tokens.css variables (see fonts.py)."""
+    css = fonts.tokenise(read(path))
+    fonts.check(css, os.path.relpath(path, OUT))
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(css)
 
 
 def relink(html, depth):

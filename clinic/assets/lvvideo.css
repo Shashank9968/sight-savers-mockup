@@ -11,7 +11,7 @@
 .lvz-tag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:15px;line-height:1.2;font-weight:600;color:#fff;
   background:rgba(23,32,44,.72);padding:6px 10px;border-radius:999px}
 .lvz-x{position:absolute;bottom:10px;inset-inline-start:10px;z-index:2;min-width:3.2em;text-align:center;
-  font:700 20px/1 var(--sans,system-ui);font-variant-numeric:tabular-nums;color:#fff;background:rgba(23,32,44,.72);
+  font:700 20px/1 var(--sans);font-variant-numeric:tabular-nums;color:#fff;background:rgba(23,32,44,.72);
   padding:7px 10px;border-radius:999px}
 .lvz-toggle{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;
   background:rgba(23,32,44,.78);color:#fff;cursor:pointer;display:grid;place-items:center}

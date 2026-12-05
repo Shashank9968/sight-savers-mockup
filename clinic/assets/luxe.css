@@ -3,14 +3,12 @@
    closing call-to-action bands, the "How it affects vision" figure, option tables, team cards,
    timelines, option lists, and the simplified myopia page. Uses the existing palette only. */
 
-:root{
-  --lx-navy:#0D1B2A;
+:root{--lx-navy:#0D1B2A;
   --lx-navy-2:#16222E;
   --lx-gold:#C9A46A;
   --lx-rose:#E7A9B5;
   --lx-sky:#D9E8F6;
-  --lx-ease:cubic-bezier(.2,.7,.1,1);
-}
+  --lx-ease:cubic-bezier(.2,.7,.1,1);}
 
 /* ---------- Closing call-to-action bands (home, about, contact + coloured lenses): light, site palette ---------- */
 html body .hs-close,
@@ -105,13 +103,13 @@ html body .sp-svg polyline{stroke:var(--lx-sky);stroke-width:1.6;stroke-linecap:
 html body .sp-svg ellipse,
 html body .sp-svg circle{fill:rgba(217,232,246,.06)}
 html body .sp-svg [stroke-dasharray]{stroke:var(--lx-rose);stroke-dasharray:3 5}
-html body .sp-svg text{fill:#fff;font-family:var(--disp,Georgia,serif);font-size:14px;letter-spacing:.01em}
+html body .sp-svg text{fill:#fff;font-family:var(--disp);font-size:14px;letter-spacing:.01em}
 html body .sp-fig figcaption{color:rgba(255,255,255,.66);letter-spacing:.08em;max-width:60ch;margin:6px auto 0;line-height:1.7}
 
 /* ---------- Option tables ---------- */
 html body .sp-tw{overflow:hidden}
 html body .sp-tbl thead th{background:linear-gradient(180deg,#F7F9FB,#F1F4F7);color:var(--ink-2)}
-html body .sp-tbl tbody th{font-family:var(--disp,Georgia,serif);font-weight:500;font-size:17px;color:var(--ink)}
+html body .sp-tbl tbody th{font-family:var(--disp);font-weight:500;font-size:17px;color:var(--ink)}
 html body .sp-tbl tbody tr{transition:background-color .2s var(--lx-ease)}
 html body .sp-tbl tbody tr:hover{background:#FAFBFC}
 
@@ -122,13 +120,13 @@ html body .sp-doc::before{
   background:linear-gradient(90deg,var(--book),rgba(150,28,49,.15));
 }
 html[dir=rtl] body .sp-doc::before{background:linear-gradient(270deg,var(--book),rgba(150,28,49,.15))}
-html body .sp-doc h3{font-family:var(--disp,Georgia,serif);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0 0 8px}
+html body .sp-doc h3{font-family:var(--disp);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0 0 8px}
 html body .sp-doc:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
 
 /* Serif for the card headings on English pages (Arabic keeps its own face) */
 html[dir=ltr] body .sp-doc h3,
 html[dir=ltr] body .cz-dg:not(.wf) .cz-db h3,
-html[dir=ltr] body .mx-opt-b h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important;font-variation-settings:"opsz" 36}
+html[dir=ltr] body .mx-opt-b h3{font-family:var(--disp)!important;font-weight:400!important;font-variation-settings:"opsz" 36}
 html body main .sp-doc h3{font-size:23px!important;line-height:1.25!important}
 html body main .mx-opt-b h3{font-size:25px!important;line-height:1.2!important}
 html body main .cz-dg:not(.wf) .cz-db h3{font-size:24px!important}
@@ -176,7 +174,7 @@ html body .sp-tl li::before{
 .mx-opt:hover .mx-opt-ph img{transform:scale(1.04)}
 .mx-opt-b{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px;flex:1}
 .mx-opt-b .mono{color:var(--book);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.mx-opt-b h3{font-family:var(--disp,Georgia,serif);font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:0}
+.mx-opt-b h3{font-family:var(--disp);font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:0}
 .mx-opt-b p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
 .mx-opt-b .lnk{display:inline-block;margin-top:6px}
 .mx-steps .mx-when{display:block;color:var(--book);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
@@ -287,7 +285,7 @@ html body .hs-why .why-m{color:var(--ink-2);padding-bottom:0;margin:0!important;
 .lx-types li:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
 .lx-types .mono{display:block;color:var(--book);font-size:12px;letter-spacing:.14em;margin:0 0 12px}
 .lx-types h3{margin:0 0 6px;font-size:22px!important;line-height:1.2}
-html[dir=ltr] body .lx-types h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important}
+html[dir=ltr] body .lx-types h3{font-family:var(--disp)!important;font-weight:400!important}
 .lx-types p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
 .lx-figure{margin:22px 0 0;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-2);background:var(--bone-2)}
 .lx-figure img{display:block;width:100%;height:auto}
@@ -298,7 +296,7 @@ html[dir=ltr] body .lx-types h3{font-family:var(--disp,Georgia,serif)!important;
   border:1px solid var(--hair-2);background:#fff;box-shadow:var(--sh-1);
   font:500 16px/1 var(--sans);color:var(--ink);letter-spacing:.01em;
 }
-html[dir=ltr] body .lx-chips li{font-family:var(--disp,Georgia,serif);font-size:19px}
+html[dir=ltr] body .lx-chips li{font-family:var(--disp);font-size:19px}
 .lx-chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lx-gold)}
 .lx-chips .cl-brand-note{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .lx-callout{
@@ -324,7 +322,7 @@ html body .bf-n{bottom:44px;margin:0;color:#fff;font-size:clamp(20px,1.8vw,26px)
 html body .bf-n::before{content:"";display:block;width:26px;height:1px;margin:0 0 12px;background:var(--lx-gold);transition:width .5s var(--lx-ease)}
 html body .bf-m{bottom:20px;color:rgba(255,255,255,.72);font:500 12px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 html[dir=rtl] body .bf-m{letter-spacing:0;font-family:var(--ar)}
-html[dir=ltr] body .bf-n{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important}
+html[dir=ltr] body .bf-n{font-family:var(--disp)!important;font-weight:400!important}
 html body .bf-i:hover img{transform:scale(1.06)}
 html body .bf-i:hover .bf-n::before{width:52px}
 @media (min-width:901px){
@@ -375,7 +373,7 @@ html body .bf-more{margin-top:28px}
     background:var(--lx-gold);transition:width .5s var(--lx-ease);
   }
   html body .hs-sv h3{color:#fff!important;font-size:clamp(22px,1.9vw,28px)!important;line-height:1.15;margin:0 0 8px!important}
-  html[dir=ltr] body .hs-sv h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important;letter-spacing:-.01em}
+  html[dir=ltr] body .hs-sv h3{font-family:var(--disp)!important;font-weight:400!important;letter-spacing:-.01em}
   html body .hs-sv p{color:rgba(255,255,255,.78)!important;font-size:15.5px!important;line-height:1.55;margin:0 0 10px!important}
   html body main .hs-sv .about-link{color:#fff;text-decoration:none;min-height:40px;font-size:15px;letter-spacing:.02em}
   html body main .hs-sv .about-link span{transition:transform .4s var(--lx-ease);display:inline-block}
@@ -458,7 +456,7 @@ html body .about-award-fig figcaption{margin-top:14px;font:500 12px/1.5 var(--mo
 html[dir=rtl] body .about-award-fig figcaption{text-transform:none;letter-spacing:0;font-family:var(--ar)}
 html body .about-award-head .about-eyebrow{color:var(--book)!important}
 html body .about-award-facts > div{border-color:var(--line)!important}
-html body .about-award-facts dd{font-family:var(--disp,Georgia,serif);font-size:20px}
+html body .about-award-facts dd{font-family:var(--disp);font-size:20px}
 html[dir=rtl] body .about-award-facts dd{font-family:var(--ar)}
 
 @media (prefers-reduced-motion:reduce){
@@ -466,7 +464,7 @@ html[dir=rtl] body .about-award-facts dd{font-family:var(--ar)}
   html body .about-pillar:hover{transform:none}
 }
 html[dir=ltr] body .about-pillar h3,
-html[dir=ltr] body .about-node .about-node-t{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important}
+html[dir=ltr] body .about-node .about-node-t{font-family:var(--disp)!important;font-weight:400!important}
 html body .about-pillar h3{font-size:24px!important;margin-bottom:8px!important}
 
 /* ==========================================================================
@@ -572,7 +570,7 @@ html body .hs-st h3::before{
   font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--book);
 }
 html body .hs-st h3{font-size:26px!important;margin:0 0 8px!important}
-html[dir=ltr] body .hs-st h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important}
+html[dir=ltr] body .hs-st h3{font-family:var(--disp)!important;font-weight:400!important}
 html body .hs-st > p:not(.about-near){color:var(--ink-2)!important;font-size:16px!important;margin:0 0 12px!important}
 html body .hs-st .about-near{
   align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:0 0 18px!important;
@@ -628,10 +626,10 @@ html body .cz-dg:not(.wf) .cz-db:has(.sp-ticks):hover{transform:none!important}
 /* The hero "focus word" animated letter-spacing, which re-wrapped the headline mid-load (layout shift ~0.25).
    Same blur fade-in, without changing the text width. */
 @keyframes fw{from{filter:blur(8px);opacity:.35}to{filter:none;opacity:1}}
-/* Metric-matched fallback for the heading serif: while Source Serif 4 loads, Georgia is drawn at the same
+/* Metric-matched fallback for the heading serif: while var(--serif) loads, Georgia is drawn at the same
    width, so headlines don't re-wrap when the real font swaps in (removes the hero layout shift). */
-@font-face{font-family:"Source Serif 4 Fallback";src:local("Georgia");size-adjust:90.6%}
-:root{--serif:"Fraunces","Source Serif 4 Fallback",Georgia,"Times New Roman",serif;--disp:var(--serif)}
+
+
 
 /* "What we do": text back under the photo (no overlay on the image) */
 @media (min-width:641px){
@@ -787,8 +785,7 @@ html body .lx-pano-ph::after{content:"";position:absolute;inset:0;border-radius:
    site reads crisp and cool to the naked eye. Burgundy, ink and photos are unchanged.
    Remove this block to return to the neutral palette.
    ========================================================================== */
-:root{
-  --lx-cool:#F7FAFE;          /* page white with a blue undertone */
+:root{--lx-cool:#F7FAFE;          /* page white with a blue undertone */
   --lx-cool-2:#EEF4FB;        /* soft tinted band */
   --white:#F7FAFE; --band:#F3F7FC; --bone-2:#E4EDF7;
   --line:#D5DFEA; --line-2:#ABBACB;
@@ -797,8 +794,7 @@ html body .lx-pano-ph::after{content:"";position:absolute;inset:0;border-radius:
   --bone:radial-gradient(1400px 820px at 86% -6%,rgba(205,225,247,.65) 0%,rgba(205,225,247,0) 62%),linear-gradient(180deg,#F6F9FD 0%,#F0F5FB 40%,#E9F0F8 100%) #F0F5FB;
   --sh-1:0 1px 2px rgba(20,48,86,.05),0 1px 1px rgba(20,48,86,.03);
   --sh-2:0 1px 2px rgba(20,48,86,.05),0 10px 28px -10px rgba(20,48,86,.14);
-  --sh-3:0 2px 6px rgba(20,48,86,.06),0 22px 44px -16px rgba(20,48,86,.22);
-}
+  --sh-3:0 2px 6px rgba(20,48,86,.06),0 22px 44px -16px rgba(20,48,86,.22);}
 html body{background:var(--lx-cool)!important}
 /* plain white bands take the cool white */
 html body .hs:not(.hs-why):not(.hs-close),
@@ -876,7 +872,7 @@ html body .info-contact .info-stores a{
   transition:transform .3s var(--lx-ease),box-shadow .3s var(--lx-ease);
 }
 html body .info-contact .info-stores a:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
-html body .info-contact .info-stores strong{color:var(--ink)!important;font-family:var(--disp,Georgia,serif);font-weight:400;font-size:20px}
+html body .info-contact .info-stores strong{color:var(--ink)!important;font-family:var(--disp);font-weight:400;font-size:20px}
 html[dir=rtl] body .info-contact .info-stores strong{font-family:var(--ar)}
 html body .info-contact .info-stores span{color:var(--ink-2)!important;font-size:15px}
 html body .info-contact .info-mail{color:var(--ink-2)!important}
@@ -911,7 +907,7 @@ html body .lx-tel a{grid-column:2;justify-self:start}
 .lx-cc:hover,.lx-cc:focus-visible{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:var(--hair-2)}
 .lx-cc .ico{width:26px;height:26px;margin-bottom:10px;color:var(--book);fill:none;stroke:currentColor;stroke-width:1.6}
 .lx-cc:first-child .ico{color:var(--wa)}
-.lx-cc b{font-family:var(--disp,Georgia,serif);font-weight:400;font-size:23px}
+.lx-cc b{font-family:var(--disp);font-weight:400;font-size:23px}
 html[dir=rtl] .lx-cc b{font-family:var(--ar)}
 .lx-cc span{color:var(--ink-2);font-size:15px}
 .lx-cc em{font-style:normal;font-weight:500;font-size:15.5px;margin-top:6px;font-variant-numeric:tabular-nums;word-break:break-all}
@@ -932,7 +928,7 @@ html[dir=rtl] .lx-cc em{text-align:end}
 .oks-step{margin:0 0 6px!important;font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--book)}
 html[dir=rtl] .oks-step{letter-spacing:0;font-family:var(--ar);font-size:14px}
 .oks-title{margin:0 0 6px!important;font-size:23px!important;line-height:1.25;color:var(--ink)}
-html[dir=ltr] .oks-title{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important}
+html[dir=ltr] .oks-title{font-family:var(--disp)!important;font-weight:400!important}
 .oks-sub{margin:0 0 18px!important;color:var(--ink-2);font-size:16px;line-height:1.6;min-height:3.2em}
 .oks-track{position:relative;height:28px;margin-bottom:4px}
 .oks-bg{position:absolute;top:13px;left:0;right:0;height:3px;border-radius:3px;background:var(--line)}
@@ -952,8 +948,8 @@ html body main .lx-brands .sh{margin-bottom:28px}
 .lx-bcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:30px 30px 26px;border-radius:var(--r-card);
   background:linear-gradient(180deg,#fff,var(--lx-cool,#F7FAFE));border:1px solid var(--hair);box-shadow:var(--sh-1)}
 .lx-bcard::before{content:"";position:absolute;inset:0 30px auto;height:2px;background:var(--book);opacity:.7;border-radius:0 0 2px 2px}
-html body main .lx-bcard h3{font-family:var(--disp,Georgia,serif);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1;margin:4px 0 0}
-html[dir=rtl] body main .lx-bcard h3{font-family:var(--disp,Georgia,serif)}
+html body main .lx-bcard h3{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1;margin:4px 0 0}
+html[dir=rtl] body main .lx-bcard h3{font-family:var(--disp)}
 .lx-borigin{font-size:12px;letter-spacing:.12em;color:var(--ink-2)}
 html body main .lx-bcard .lx-bline{font-weight:600;color:var(--ink);margin:0}
 html body main .lx-bcard p{margin:0;color:var(--ink-2);max-width:52ch}
@@ -965,21 +961,21 @@ html body main .lx-bcard .lx-blinks{margin-top:auto;padding-top:14px;display:fle
 .lx-bext-2{font-weight:500;color:var(--ink-2)!important}
 .lx-bask{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:24px 40px;align-items:center;
   padding:30px 32px;border-radius:var(--r-card);background:#EEF4FB;border:1px solid var(--hair)}
-html body main .lx-bask h3{font-family:var(--disp,Georgia,serif);font-weight:400;font-size:clamp(22px,2.2vw,26px);margin:0 0 8px}
+html body main .lx-bask h3{font-family:var(--disp);font-weight:400;font-size:clamp(22px,2.2vw,26px);margin:0 0 8px}
 html body main .lx-bask p{margin:0;color:var(--ink-2);max-width:60ch}
 html body main .lx-bask .ctas{margin:0;display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:860px){.lx-bcards,.lx-bask{grid-template-columns:1fr}.lx-bcard,.lx-bask{padding:24px 22px}}
 /* brand chips on the contact lens page link to the partners section */
 .lx-chips .lx-chip-a{display:inline-flex;align-items:center;gap:8px;color:inherit!important;text-decoration:none!important}
 .lx-chips li:has(.lx-chip-a):hover{border-color:var(--book)}
-html body main section.lx-brands .lx-bcard h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important;font-size:clamp(30px,3vw,38px)!important;line-height:1.1!important;letter-spacing:-.01em!important;margin:2px 0 0!important}
-html body main section.lx-brands .lx-bask h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important;font-size:clamp(22px,2.2vw,27px)!important}
+html body main section.lx-brands .lx-bcard h3{font-family:var(--disp)!important;font-weight:400!important;font-size:clamp(30px,3vw,38px)!important;line-height:1.1!important;letter-spacing:-.01em!important;margin:2px 0 0!important}
+html body main section.lx-brands .lx-bask h3{font-family:var(--disp)!important;font-weight:400!important;font-size:clamp(22px,2.2vw,27px)!important}
 
 /* ---------- Low vision: Ocutech range as readable cards ---------- */
 .lx-aids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lx-aid{display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;border-radius:var(--r-card);background:#fff;border:1px solid var(--hair);box-shadow:var(--sh-1)}
 .lx-aid-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-html body main .lx-aid h3{font-family:var(--disp,Georgia,serif)!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;margin:0!important}
+html body main .lx-aid h3{font-family:var(--disp)!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;margin:0!important}
 .lx-aid-pow{flex:none;padding:6px 12px;border-radius:999px;background:#EEF4FB;color:var(--ink);font:600 15px/1.2 var(--sans);white-space:nowrap}
 html body main .lx-aid .lx-aid-type{margin:0;font-size:17px;font-weight:600;color:var(--ink);line-height:1.45}
 html body main .lx-aid .lx-aid-best{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:17px;line-height:1.55;color:var(--ink-2)}

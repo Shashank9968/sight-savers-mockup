@@ -107,7 +107,7 @@ main p{line-height:1.6}
 .mono{font-size:14px}
 .crumb,.crumb a,.crumb span{font-size:14px;text-transform:none;letter-spacing:.01em}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline:-8px}
-.lq-eb,.pt-info .lq-eb,.badges span{font:600 13px/1.2 var(--sans,inherit)!important;letter-spacing:.04em}
+.lq-eb,.pt-info .lq-eb,.badges span{font:600 13px/1.2 var(--sans)!important;letter-spacing:.04em}
 .cz-sv em{font-size:13px!important}
 .cz-bt small{font-size:13px!important}
 .tx span,.tx small{font-size:14px!important}
@@ -264,13 +264,13 @@ main:has(.cart-grid) > section.sec:has(.cart-grid){background:var(--g-sky)!impor
 :root{--bone-2:var(--sky)}
 
 /* ===== Signature: Iris ring (Oct 16, Baymax hero B) ===== */
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-:root{--disp:"Fraunces",Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,sans-serif;--sans:var(--body)}
+
+
+
+
 body,button,input,select,textarea{font-family:var(--body)}
 h1,h2,.d1,.d2,.d3,.h-disp,.tag,.ftr .tag{font-family:var(--disp)!important;font-weight:400!important;font-variation-settings:"opsz" 144;letter-spacing:-.02em!important}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] .d2,[dir=rtl] .d3{font-family:var(--ar,inherit)!important}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] .d2,[dir=rtl] .d3{font-family:var(--ar)!important}
 .pcard h3,.cz-ex-t h3,.rec-card h3,.sp-rel b{font-family:var(--body)}
 small,.small,.mono,.lq-eb,.badges span,.cz-pill,figcaption,.crumb,.crumb a{font-size:max(15px,1em)}
 .mono{font-family:var(--body);letter-spacing:.1em;font-weight:600}
@@ -332,7 +332,7 @@ small,.small,.mono,.lq-eb,.badges span,.cz-pill,figcaption,.crumb,.crumb a{font-
   .btn-line:hover,.btn-white:hover,.btn-wa:hover{box-shadow:0 0 0 6px rgba(29,36,43,.08)!important;border-color:var(--ink)!important}
 }
 @media (prefers-reduced-motion:reduce){.iris .rings,.focus-word{animation:none!important}.btn,.pcard,.cz-ex{transition:none!important}.btn:active{transform:none!important}}
-/* 14px floor (Instrument Sans) */
+/* 14px floor (var(--sans)) */
 th,dt,dd,.lq-br,.lq-ft,.lq-z,.lq-eb,.choice .ch,.choice .ch b,.tog label,.add,.mono,.crumb,.crumb a,.crumb span,.save,.badges span,.word,.r,.wa .t,small,.small,figcaption,.bot,.bot span,.bot a,.legal,.legal a,.n,.cz-bt small,.pdp2 .r b,.ftr li a,.ftr a,.sum span,.sum b{font-size:max(15px,1em)!important}
 .mono,.lq-eb,.crumb,.crumb a,.crumb span,figcaption.mono,.save,.badges span,.cz-bt small,th,dt{font-size:15px!important}
 svg text{font-size:15px}
@@ -460,8 +460,8 @@ body.hiq .xq-noise{position:absolute;inset:0;z-index:-1;pointer-events:none;opac
 body.hiq .xq-iris{position:absolute;width:520px;height:520px;left:54%;top:4%;z-index:-1;pointer-events:none}
 body.hiq .xq-iris .arc{transform-origin:260px 260px;animation:hiqSpin 60s linear infinite}
 body.hiq .xq1 .in{position:absolute;left:0;right:0;bottom:120px;display:block;max-width:1360px;margin:0 auto;padding:0 40px}
-body.hiq .xq-eb{font:500 15px/1.3 'Instrument Sans',var(--body);text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.8);margin:0 0 14px}
-body.hiq .xq1 h1{font-family:Fraunces,serif!important;font-size:clamp(48px,6.2vw,96px)!important;line-height:1!important;font-weight:400!important;font-variation-settings:"opsz" 144;letter-spacing:-.02em!important;max-width:13ch!important;color:#fff;margin:0 0 26px;text-shadow:0 2px 24px rgba(13,27,42,.35)}
+body.hiq .xq-eb{font:500 15px/1.3 var(--body);text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.8);margin:0 0 14px}
+body.hiq .xq1 h1{font-family:var(--serif)!important;font-size:clamp(48px,6.2vw,96px)!important;line-height:1!important;font-weight:400!important;font-variation-settings:"opsz" 144;letter-spacing:-.02em!important;max-width:13ch!important;color:#fff;margin:0 0 26px;text-shadow:0 2px 24px rgba(13,27,42,.35)}
 body.hiq .xq1 h1 em{font-style:italic}
 body.hiq .xq-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.28);border-radius:28px;padding:20px;max-width:560px;box-sizing:border-box}
 body.hiq .xq-glass .xq-s{height:56px;box-sizing:border-box;max-width:none;padding:4px 4px 4px 18px;box-shadow:none}
@@ -553,7 +553,7 @@ body.hiq .xq-iris{top:33%;transform:translate(-50%,-50%);width:min(68vh,660px);h
 .mxd-eye{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px 18px;display:flex;flex-direction:column}
 .mxd-art{position:relative;width:100%;aspect-ratio:534/300}
 .mxd-svg{width:100%;height:100%;display:block;overflow:visible}
-.mxd-lbl{position:absolute;transform:translate(-50%,-100%);font:600 15px/1.2 var(--body,sans-serif);color:var(--ink);background:rgba(255,255,255,.92);padding:2px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 2px rgba(29,36,43,.08);z-index:1}
+.mxd-lbl{position:absolute;transform:translate(-50%,-100%);font:600 15px/1.2 var(--body);color:var(--ink);background:rgba(255,255,255,.92);padding:2px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 2px rgba(29,36,43,.08);z-index:1}
 .mxd-eye-h{margin:14px 0 4px;font-size:19px;font-weight:600;color:var(--ink)}
 .mxd-focus{margin:0 0 14px;font-size:15px;color:var(--ink-2)}
 .mxd-focus b{color:var(--ink);font-weight:600}
@@ -801,7 +801,7 @@ body.ohero .hdr:not(.m-scrolled):not(:hover):not(:focus-within):not(.search-open
    sits at its bottom so the label looks and lines up exactly as before */
 .mxd-art{cursor:pointer}
 .mxd-lbl{background:none;padding:0;border:0;box-shadow:none;border-radius:0;min-height:48px;min-width:48px;
-  display:flex;align-items:flex-end;justify-content:center;cursor:pointer;font:600 15px/1.2 var(--body,sans-serif);
+  display:flex;align-items:flex-end;justify-content:center;cursor:pointer;font:600 15px/1.2 var(--body);
   color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .mxd-pill{display:block;background:rgba(255,255,255,.92);padding:2px 7px;border-radius:6px;white-space:nowrap;
   box-shadow:0 1px 2px rgba(29,36,43,.08),0 0 0 1px var(--line,#E3E8EF);transition:background .18s ease-out,color .18s ease-out,transform .16s ease-out}

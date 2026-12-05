@@ -59,8 +59,8 @@
 
 .lvf-title-html,.lvf-dish-html,.lvf-footnote-html{position:absolute;left:50%;transform:translate(-50%,-50%);
   margin:0;text-align:center;white-space:nowrap}
-.lvf-title-html{font:600 15px/1.2 var(--disp,serif);font-variation-settings:"opsz" 18;letter-spacing:.07em;color:var(--ink)}
-.lvf-dish-html{font:500 15px/1.2 var(--disp,serif);font-variation-settings:"opsz" 18;color:var(--ink)}
+.lvf-title-html{font:600 15px/1.2 var(--disp);font-variation-settings:"opsz" 18;letter-spacing:.07em;color:var(--ink)}
+.lvf-dish-html{font:500 15px/1.2 var(--disp);font-variation-settings:"opsz" 18;color:var(--ink)}
 /* fixed at a flat % of .lvf-scene (its own `top`, set inline from FOOT_Y_PCT) and never scaled by
    --lvf-amt -- stacking four lines plus the blind-spot overlay in a 2:1 card left no --lvf-foot-y
    that could both clear the scaled-up dish line and stay inside the scene's bottom edge at once
@@ -78,7 +78,7 @@
 .lvf-key-wrap{position:absolute;top:var(--lvf-key-y, 51.333%);transform:translate(-50%,-50%);pointer-events:none;
   left:calc(50% + var(--lvf-amt,0) * var(--lvf-key-shift))}
 .lvf-card.lvf-animate .lvf-key-wrap{transition:left var(--lvf-scale-dur) var(--lvf-scale-ease)}
-.lvf-key-html{display:block;font:800 17px/1.1 var(--disp,serif);font-variation-settings:"opsz" 30;
+.lvf-key-html{display:block;font:800 17px/1.1 var(--disp);font-variation-settings:"opsz" 30;
   letter-spacing:-.02em;color:var(--ink);white-space:nowrap;
   transform:scale(calc(1 + var(--lvf-amt,0) * (var(--lvf-key-extra) - 1)))}
 .lvf-card.lvf-animate .lvf-key-html{transition:transform var(--lvf-scale-dur) var(--lvf-scale-ease)}

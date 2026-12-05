@@ -118,7 +118,7 @@
 .sp-glance-sec{position:relative;z-index:3;margin-top:-56px}
 .sp-glance{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pure);border:1px solid var(--hair);border-radius:var(--r-card);box-shadow:var(--sh-2)}
 .sp-glance>div{padding:22px 24px;border-inline-start:1px solid var(--hair)}.sp-glance>div:first-child{border:0}
-.sp-glance dt{font:500 12px/1.4 var(--mono,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.sp-glance dt{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
 .sp-glance dd{margin:0;font-size:16px;line-height:1.45}
 .sp-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;align-items:start}
 .sp-toc{position:sticky;top:110px}
@@ -140,7 +140,7 @@
 .sp-tw{overflow-x:auto;margin-bottom:14px}
 .sp-tbl{width:100%;border-collapse:collapse;min-width:560px;font-size:16px}
 .sp-tbl th,.sp-tbl td{padding:16px 18px;text-align:start;vertical-align:top;border-top:1px solid var(--hair)}
-.sp-tbl thead th{border-top:0;font:500 12px/1.4 var(--mono,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);background:var(--band)}
+.sp-tbl thead th{border-top:0;font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);background:var(--band)}
 .sp-tbl tbody th{font-weight:600}
 .sp-steps{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
 .sp-steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px}
