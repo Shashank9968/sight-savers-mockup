@@ -21,6 +21,7 @@ import flatten  # noqa: E402
 import eaglet  # noqa: E402
 import brands  # noqa: E402
 import trim_stores  # noqa: E402
+import cl_page  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -159,6 +160,8 @@ def page(rel):
         if 'class="shx-hero' in html:
             body.append('ohero')                      # header sits on the photo, as on the home page
     html = GLANCE.sub('', CRUMB.sub('', trim_stores.apply(html, key, depth > 0)))
+    if key == 'contact-lenses':
+        html = cl_page.apply(html, depth > 0)              # redesigned page body
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = add_css(relink(html, depth), depth)
     dst = os.path.join(OUT, rel)

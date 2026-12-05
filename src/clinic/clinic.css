@@ -200,3 +200,69 @@ html body:not(.h17) main :is(.mono,.sv2-eb,.gf-eb,.eyebrow){font-size:14px!impor
 }
 /* Arabic tick lists: the space for the bullet goes on the right, where the bullet is */
 html[dir=rtl] body main .sp-ticks li{padding-left:18px!important;padding-right:46px!important}
+
+/* 16 · contact lenses page (cl_page.py): photo beside the types, daily vs monthly, coloured feature, brands by use,
+   three fitting steps, lens care. Sections keep the site's white / soft-grey alternation; no solid bands. */
+.clp .sh.clp-sh{grid-template-columns:1fr;gap:16px;margin-bottom:28px}
+.clp .sh .lead{max-width:56ch;color:var(--ink-2)}
+.clp .ico{width:22px;height:22px;flex:none}
+.clp-split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,88px);align-items:start}
+.clp-ph{margin:0;position:sticky;top:110px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#EDF1F5}
+.clp-ph img,.clp-feat-ph img{display:block;width:100%;height:100%;object-fit:cover}
+/* she faces the text: mirrored in English (photo on the left), as shot in Arabic (photo on the right) */
+.clp-ph img{transform:scaleX(-1)}
+html[dir=rtl] .clp-ph img{transform:none}
+.clp-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+html body main .clp-list li:not(#_){display:grid;grid-template-columns:64px 1fr;gap:12px;padding:26px 0;border-top:1px solid var(--line)}
+.clp-n{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;color:#8A96A3;padding-top:2px}
+.clp-list h3,.clp-steps h3,.clp-care h3,.clp-cmp-c h3{margin:0 0 8px}
+.clp-list p,.clp-steps p,.clp-care p{margin:0;color:var(--ink-2)}
+.clp-cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.clp-cmp-c{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,40px);box-shadow:0 18px 40px -28px rgba(13,27,42,.25)}
+.clp-cmp-c h3{padding-bottom:18px;margin-bottom:4px!important;border-bottom:1px solid var(--line)}
+.clp-cmp-c dl{margin:0}
+.clp-cmp-c dl>div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.clp-cmp-c dl>div:last-child{border-bottom:0;padding-bottom:0}
+html body main .clp-cmp-c dt{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:4px}
+html body main .clp-cmp-c dd:not(#_){margin:0;font-size:17px!important;color:var(--ink)}
+.clp-note{display:flex;gap:12px;align-items:flex-start;margin:28px 0 0;color:var(--ink-2)}
+.clp-note .ico{margin-top:4px;color:var(--ink)}
+.clp-warn{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.clp-feat{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;
+  background:linear-gradient(135deg,#F4F6F9 0%,#E6ECF2 100%);border:1px solid var(--line)}
+.clp-feat-ph{margin:0;aspect-ratio:4/5;max-height:620px;width:100%}
+.clp-feat-ph img{object-position:50% 30%}
+.clp-feat-b{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(32px,5vw,80px)}
+.clp-feat-b h2{margin:14px 0 18px}
+.clp-feat-b p{margin:0 0 28px;max-width:44ch;color:var(--ink-2)}
+.clp-btn{display:inline-flex;align-items:center;gap:10px}
+.clp-btn .ico{width:18px;height:18px}
+html[dir=rtl] .clp-btn .ico{transform:scaleX(-1)}
+.clp-brs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.clp-br{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.clp-br ul{list-style:none;margin:0;padding:0;flex:1}
+html body main .clp-br li:not(#_){font-family:var(--serif);font-size:24px!important;line-height:1.3!important;color:var(--ink);padding:6px 0}
+.clp-br .lnk{align-self:flex-start}
+.clp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+html body main .clp-steps li:not(#_){display:flex;flex-direction:column;gap:6px;padding:28px 0 0;border-top:2px solid var(--ink)}
+.clp-step-n{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;color:#C3CCD6;margin-bottom:14px}
+.clp-care{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+html body main .clp-care li:not(#_){background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.clp-care li>.ico{width:24px;height:24px;padding:13px;box-sizing:content-box;border-radius:50%;background:#EDF1F5;color:var(--ink);margin-bottom:18px}
+@media (max-width:1000px){
+  .clp-brs,.clp-care{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .clp-split,.clp-cmp,.clp-feat,.clp-steps{grid-template-columns:1fr}
+  .clp-ph{position:static;aspect-ratio:4/3}
+  .clp-ph img{object-position:50% 35%}
+  .clp-feat-ph{aspect-ratio:4/3}
+}
+@media (max-width:560px){
+  .clp-care{grid-template-columns:1fr}
+  .clp-brs{grid-template-columns:1fr 1fr;gap:12px}
+  .clp-br{padding:20px}
+  html body main .clp-br li:not(#_){font-size:20px!important}
+  .clp-cmp-c dl>div{grid-template-columns:1fr;gap:4px}
+  html body main .clp-list li:not(#_){grid-template-columns:44px 1fr}
+}

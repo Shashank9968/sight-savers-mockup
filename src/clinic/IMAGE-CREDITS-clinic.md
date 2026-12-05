@@ -9,5 +9,6 @@
 | assets/img/brand-blackfin-640.jpg / .webp | Blackfin Pacific "Big Sur" campaign, via eyestylist.com/2023/03/blackfin-an-enduring-style (brand campaign image) |
 | assets/img/rayban.jpg | Pexels, https://www.pexels.com/photo/7858515/ (free licence; Ray-Ban round sunglasses with case) |
 | assets/img/rayban.webp | WebP copy of the same Pexels photo 7858515 (Ray-Ban card in "Brands in store") |
+| assets/img/cl-apply-800/1200.jpg / .webp | 4:5 crop of oct17 contacts.jpg (Pexels, https://www.pexels.com/photo/5843363/), contact lenses page "Types we fit" |
 
 Brand campaign images belong to the brands. Confirm with each brand (or its distributor) that the store may use them before going live.
