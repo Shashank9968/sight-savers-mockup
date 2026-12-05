@@ -19,8 +19,8 @@ def fill(html, ar):
     f = '/theme/assets/img/rayban'
     name = '<span class="info-nb" dir="ltr">Ray-Ban</span>' if ar else 'Ray-Ban'
     sub = 'نظارات شمسية وإطارات' if ar else 'Sunglasses &amp; frames'
-    alt = 'نظارة شمسية Ray-Ban مستديرة بعدسات وردية.' if ar else 'Ray-Ban round sunglasses with rose-tinted lenses.'
-    rayban = (f'<li class="bf-i"><picture><source type="image/webp" srcset="{f}.webp"><img src="{f}.jpg" width="1200" '
-              f'height="801" alt="{alt}" loading="lazy" decoding="async"></picture><b class="bf-n">{name}</b>'
+    alt = 'امرأة ترتدي نظارة شمسية Ray-Ban Wayfarer سوداء.' if ar else 'A woman wearing black Ray-Ban Wayfarer sunglasses.'
+    rayban = (f'<li class="bf-i"><picture><source type="image/webp" srcset="{f}.webp"><img src="{f}.jpg" width="1280" '
+              f'height="1600" alt="{alt}" loading="lazy" decoding="async"></picture><b class="bf-n">{name}</b>'
               f'<span class="bf-m">{sub}</span></li>')
     return html.replace('<ul class="bf-row">', '<ul class="bf-row">' + rayban)

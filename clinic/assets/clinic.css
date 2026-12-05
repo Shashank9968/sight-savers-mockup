@@ -313,8 +313,8 @@ html[dir=rtl] body.h17 .gf-why .gf-why-g>div{border-right-color:var(--line)}
 /* About page keeps its sections inside div.about-pg: same white / soft-grey rhythm */
 html body main>.about-pg>section:not(#_){background:#fff!important}
 html body main>.about-pg>section:nth-of-type(even):not(#_){background:linear-gradient(180deg,#F2F3F5 0%,#E6ECF2 100%)!important}
-/* 14 · Ray-Ban card in "Brands in store": keep the logo lens and the case in view */
-.bf-i img[src*="img/rayban."]{object-position:40% 62%}
+/* 14 · Ray-Ban photo (home tile and "Brands in store" card): keep the frame and its logo in view */
+img[src*="rayban"]{object-position:60% 22%}   /* the sunglasses, in every slot */
 
 /* 15 · one layout for every inner page, as on cosmosenterprises.in: one content width (1200px), the same
    section spacing, one heading scale and 18px body text. The home page (.h17) keeps its own layout. */

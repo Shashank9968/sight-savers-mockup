@@ -56,8 +56,8 @@ Award badge is a drawn laurel (no official You & Eye logo was published on eithe
 | assets/img/brand-tom-ford-640.jpg / .webp | Tom Ford Eyewear 2018 campaign, via fashiongonerogue.com/tom-ford-eyewear-2018-campaign (brand campaign image) |
 | assets/img/brand-prada-640.jpg / .webp | Prada Journal eyewear 2015 campaign, via fashiongonerogue.com/gemma-ward-fronts-prada-journal-eyewear-campaign (brand campaign image, logo cropped off) |
 | assets/img/brand-blackfin-640.jpg / .webp | Blackfin Pacific "Big Sur" campaign, via eyestylist.com/2023/03/blackfin-an-enduring-style (brand campaign image) |
-| assets/img/rayban.jpg | Pexels, https://www.pexels.com/photo/7858515/ (free licence; Ray-Ban round sunglasses with case) |
-| assets/img/rayban.webp | WebP copy of the same Pexels photo 7858515 (Ray-Ban card in "Brands in store") |
+| assets/img/rayban.jpg | Pexels, https://www.pexels.com/photo/40032363/ (free licence; woman wearing black Ray-Ban Wayfarer sunglasses, cropped to 4:5) |
+| assets/img/rayban.webp | WebP copy of the same Pexels photo 40032363 (Ray-Ban tile on the home page and card in "Brands in store") |
 | assets/img/cl-apply-800/1200.jpg / .webp | 4:5 crop of oct17 contacts.jpg (Pexels, https://www.pexels.com/photo/5843363/), contact lenses page "Types we fit" |
 
 Brand campaign images belong to the brands. Confirm with each brand (or its distributor) that the store may use them before going live.
