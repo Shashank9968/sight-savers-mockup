@@ -6,6 +6,7 @@ No breadcrumb trail; the three stores are named only where they matter (trim_sto
 
 Usage: python build.py <rendered_site_dir> <zip_theme_assets_dir> <repo_dir>
 """
+import hashlib
 import os
 import re
 import shutil
@@ -31,6 +32,7 @@ SKIP_ASSETS = {'wp-shim.js'}
 O17_IMAGES = ['man-studio.jpg', 'man-studio.webp', 'clinic-exam-wide.jpg', 'kid.jpg', 'phoropter.jpg', 'lens-hand.jpg',
               'framewall.jpg', 'tryon.jpg', 'contacts.jpg', 'colour-eye-blue.jpg', 'lens-essentials.jpg',
               'lens-flatlay.jpg', 'colour-portrait.jpg', 'redframes.jpg', 'sunglasses-wall.jpg', 'lens-solution.jpg']
+CSS_V = ''
 FONT_SWAP = [('"Source Serif 4"', '"Fraunces"'), ('"Inter Tight"', '"Instrument Sans"')]
 
 
@@ -52,6 +54,8 @@ def copy_assets():
     header = '/* oct17 home hero, from oct17/assets/cosmos.css (body.hiq -> body.h17) */\n'
     with open(os.path.join(dst, 'clinic.css'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(header + hero_css + '\n\n' + own_css)
+    global CSS_V
+    CSS_V = hashlib.md5((hero_css + own_css).encode('utf-8')).hexdigest()[:8]
     credits = open(os.path.join(O17, 'IMAGE-CREDITS.md'), encoding='utf-8').read()
     credits += open(os.path.join(HERE, 'IMAGE-CREDITS-clinic.md'), encoding='utf-8').read()
     with open(os.path.join(OUT, 'IMAGE-CREDITS.md'), 'w', encoding='utf-8', newline='\n') as f:
@@ -100,6 +104,8 @@ def real_store_photos(html):
 
 
 CRUMB = re.compile(r'<nav class="crumb[^"]*"[^>]*>.*?</nav>\s?', re.S)
+# the small "Who it's for / Where" strip under the hero is dropped; its points are covered in the page sections
+GLANCE = re.compile(r'<section class="sp-glance-sec"[^>]*>.*?</section>\s?', re.S)
 
 
 def add_css(html, depth):
@@ -109,7 +115,8 @@ def add_css(html, depth):
         html = html.replace(f'<link rel="stylesheet" href="{up}assets/quiz.css">\n',
                             f'<link rel="stylesheet" href="{up}assets/quiz.css">\n'
                             f'<link rel="stylesheet" href="{up}assets/scleral-hero.css">\n', 1)
-    return html.replace('</head>', f'<link rel="stylesheet" href="{up}assets/clinic.css">\n</head>', 1)
+    # ?v= changes whenever clinic.css changes, so browsers do not keep using an old copy
+    return html.replace('</head>', f'<link rel="stylesheet" href="{up}assets/clinic.css?v={CSS_V}">\n</head>', 1)
 
 
 def set_body(html, cls):
@@ -151,7 +158,7 @@ def page(rel):
             html = eaglet.apply(html, depth > 0, key)
         if 'class="shx-hero' in html:
             body.append('ohero')                      # header sits on the photo, as on the home page
-    html = CRUMB.sub('', trim_stores.apply(html, key, depth > 0))
+    html = GLANCE.sub('', CRUMB.sub('', trim_stores.apply(html, key, depth > 0)))
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = add_css(relink(html, depth), depth)
     dst = os.path.join(OUT, rel)

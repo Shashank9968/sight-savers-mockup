@@ -284,3 +284,35 @@ html body main>.about-pg>section:not(#_){background:#fff!important}
 html body main>.about-pg>section:nth-of-type(even):not(#_){background:linear-gradient(180deg,#F2F3F5 0%,#E6ECF2 100%)!important}
 /* 14 · Ray-Ban card in "Brands in store": keep the logo lens and the case in view */
 .bf-i img[src*="img/rayban."]{object-position:40% 62%}
+
+/* 15 · one layout for every inner page, as on cosmosenterprises.in: one content width (1200px), the same
+   section spacing, one heading scale and 18px body text. The home page (.h17) keeps its own layout. */
+html body:not(.h17) main .wrap{max-width:1280px!important;padding-inline:40px!important;margin-inline:auto!important}
+@media (max-width:760px){html body:not(.h17) main .wrap{padding-inline:20px!important}}
+/* hero text starts on the same line as the content below */
+@media (min-width:761px){
+  html body .shx-hero.shx-dark .shx-wrap{padding-left:max(40px,calc((100vw - 1200px) / 2))}
+  html[dir=rtl] body .shx-hero.shx-dark .shx-wrap{padding-left:40px;padding-right:max(40px,calc((100vw - 1200px) / 2))}
+}
+/* section spacing */
+html body:not(.h17) main :is(main>section:not(.shx-hero),main>div.sec,.about-pg>section,.sv2>section){padding-block:96px!important}
+@media (max-width:760px){
+  html body:not(.h17) main :is(main>section:not(.shx-hero),main>div.sec,.about-pg>section,.sv2>section){padding-block:64px!important}
+}
+/* headings: one size for every section title, one for card titles */
+html body:not(.h17) main h2:not(.eg-sub){font-family:var(--serif)!important;font-weight:500!important;
+  font-size:clamp(32px,3.4vw,46px)!important;line-height:1.12!important;letter-spacing:-.01em!important}
+html body:not(.h17) main h3:not(.eg-h):not(.eg-sub){font-family:var(--serif)!important;font-weight:500!important;
+  font-size:clamp(21px,1.8vw,24px)!important;line-height:1.25!important}
+/* text: 18px for paragraphs, 17px in lists and cards, 20px for the lead line under a section title */
+html body:not(.h17) main :is(p,dd):not(.lead):not(.shx-sub){font-size:18px!important;line-height:1.7!important}
+html body:not(.h17) main li:not(.eg-tags li){font-size:17px!important;line-height:1.6!important}
+html body:not(.h17) main p.lead{font-size:20px!important;line-height:1.6!important}
+/* small labels above titles: one style */
+html body:not(.h17) main :is(.mono,.sv2-eb,.gf-eb,.eyebrow){font-size:14px!important;letter-spacing:.12em!important}
+@media (max-width:760px){
+  html body:not(.h17) main :is(p,dd):not(.lead):not(.shx-sub){font-size:17px!important}
+  html body:not(.h17) main p.lead{font-size:18px!important}
+}
+/* Arabic tick lists: the space for the bullet goes on the right, where the bullet is */
+html[dir=rtl] body main .sp-ticks li{padding-left:18px!important;padding-right:46px!important}
