@@ -1,7 +1,7 @@
 """Turn the 'On this page' side menu + article layout into full-width sections, like the scleral-lenses page.
 
-Each article sub-section becomes <section class="sec tight cz-det cl-flat"> with the scleral section head: a small
-label, a large heading and, when the section opens with a lead paragraph, that paragraph on the right.
+Each article sub-section becomes <section class="sec tight cz-det cl-flat"> with the scleral section head: a large
+heading and, when the section opens with a lead paragraph, that paragraph on the right (no "Topic · 01/05" counter).
 """
 import re
 
@@ -35,7 +35,7 @@ def split_nested(rest):
     return ''.join(inner), ''.join(moved)
 
 
-def convert_child(child, n, total, topic):
+def convert_child(child):
     m = re.match(r'<section id="([^"]+)" aria-labelledby="([^"]+)"><h2 class="d3 sp-h" id="[^"]+">(.*?)</h2>(.*)</section>$',
                  child, re.S)
     if not m:
@@ -48,16 +48,13 @@ def convert_child(child, n, total, topic):
     rest, moved = split_nested(rest)
     body = f'<div class="cl-body">{rest}</div>' if rest.strip() else ''
     return (f'<section class="sec tight cz-det cl-flat" id="{sid}" aria-labelledby="{lab}"><div class="wrap">'
-            f'<div class="sh"><div><span class="mono">{topic} · {n:02d}/{total:02d}</span>'
-            f'<h2 class="d2" id="{lab}">{title}</h2></div>{lead}</div>{body}</div></section>{moved}')
+            f'<div class="sh"><div><h2 class="d2" id="{lab}">{title}</h2></div>{lead}</div>{body}</div></section>{moved}')
 
 
 def flatten(html):
     m = OPEN.search(html)
     if not m:
         return html
-    crumb = re.search(r'<span aria-current="page">(.*?)</span>', html)
-    topic = crumb.group(1) if crumb else ''
     children, i = [], m.end()
     end = html.index(CLOSE, i)
     while i < end:
@@ -72,10 +69,5 @@ def flatten(html):
         children.append(html[i:j])
         i = j
         end = html.index(CLOSE, i)
-    total = sum(1 for c in children if c.startswith('<section id='))
-    out, n = [], 0
-    for c in children:
-        if c.startswith('<section id='):
-            n += 1
-        out.append(convert_child(c, n, total, topic))
+    out = [convert_child(c) for c in children]
     return html[:m.start()] + ''.join(out) + html[i + len(CLOSE):]

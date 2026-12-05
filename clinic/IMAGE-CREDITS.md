@@ -57,5 +57,6 @@ Award badge is a drawn laurel (no official You & Eye logo was published on eithe
 | assets/img/brand-prada-640.jpg / .webp | Prada Journal eyewear 2015 campaign, via fashiongonerogue.com/gemma-ward-fronts-prada-journal-eyewear-campaign (brand campaign image, logo cropped off) |
 | assets/img/brand-blackfin-640.jpg / .webp | Blackfin Pacific "Big Sur" campaign, via eyestylist.com/2023/03/blackfin-an-enduring-style (brand campaign image) |
 | assets/img/rayban.jpg | Pexels, https://www.pexels.com/photo/7858515/ (free licence; Ray-Ban round sunglasses with case) |
+| assets/img/rayban.webp | WebP copy of the same Pexels photo 7858515 (Ray-Ban card in "Brands in store") |
 
 Brand campaign images belong to the brands. Confirm with each brand (or its distributor) that the store may use them before going live.

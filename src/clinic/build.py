@@ -1,7 +1,8 @@
 """Build clinic/: the information site (no online store) in the oct17 design.
 
 Content comes from the v1.3.0-1 theme zip, rendered to static HTML with render.py. The home page follows oct17/index.html.
-Every inner page gets the scleral-lenses page hero (text on the left, photo on the right, no text on the photo).
+Every inner page with a photo gets the home page's hero (full-width photo, dark on the text side, white text).
+No breadcrumb trail; the three stores are named only where they matter (trim_stores.py).
 
 Usage: python build.py <rendered_site_dir> <zip_theme_assets_dir> <repo_dir>
 """
@@ -18,6 +19,7 @@ import port_hero  # noqa: E402
 import flatten  # noqa: E402
 import eaglet  # noqa: E402
 import brands  # noqa: E402
+import trim_stores  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -97,6 +99,9 @@ def real_store_photos(html):
     return STOCK_STORE.sub('/theme/assets/about/storefront-800.jpg', html)
 
 
+CRUMB = re.compile(r'<nav class="crumb[^"]*"[^>]*>.*?</nav>\s?', re.S)
+
+
 def add_css(html, depth):
     """Same stylesheets on every page: the scleral hero styles go in after quiz.css, clinic.css goes last."""
     up = '../' * depth
@@ -144,6 +149,9 @@ def page(rel):
         html = flatten.flatten(heroes.convert(html, key, depth))
         if key in ('keratoconus', 'scleral-lenses'):
             html = eaglet.apply(html, depth > 0, key)
+        if 'class="shx-hero' in html:
+            body.append('ohero')                      # header sits on the photo, as on the home page
+    html = CRUMB.sub('', trim_stores.apply(html, key, depth > 0))
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = add_css(relink(html, depth), depth)
     dst = os.path.join(OUT, rel)

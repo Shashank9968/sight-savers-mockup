@@ -1,4 +1,4 @@
-"""Give every inner page the scleral-lenses hero: text on the left, photo on the right, no text on the photo.
+"""Give every inner page the home page's hero: a full-width photo, dark on the text side, white text, one italic word.
 
 The scleral page itself already has it (class shx-hero). Other pages use lhero (text over a dark photo), sv2-hero
 (specialty), ph-head (stores, coloured) or none (book, search, page: those are forms and stay as they are).
@@ -47,17 +47,6 @@ def from_sv2(html):
     return html[:m.start()] + new + html[m.end():]
 
 
-def move_crumb_after(html):
-    """Put the breadcrumb under the hero, as on the scleral page."""
-    m = re.search(r'<nav class="crumb mono wrap"[^>]*>.*?</nav>', html, re.S)
-    if not m:
-        return html
-    crumb = m.group(0).replace('class="crumb mono wrap"', 'class="crumb mono wrap crumb-after"')
-    html = html[:m.start()] + html[m.end():]
-    end = html.index('</section>', html.index('<section class="shx-hero')) + len('</section>')
-    return html[:end] + crumb + html[end:]
-
-
 def stores(html, ar):
     m = re.search(r'<section class="ph-head"><div class="wrap"><div class="grid"><div><span class="mono">(.*?)</span>'
                   r'<h1 class="d2">(.*?)</h1></div><p class="lead">(.*?)</p></div></div></section>', html, re.S)
@@ -71,7 +60,7 @@ def stores(html, ar):
             f'<use href="#i-cal"/></svg> {book}</a>')
     html = html[:m.start()] + shx(img, eb, h1, lead, ctas) + html[m.end():]
     html = fix_store_photos(html, ar)
-    return move_crumb_after(html)
+    return html
 
 
 def fix_store_photos(html, ar):
@@ -106,7 +95,7 @@ def coloured(html):
     img = re.sub(r'\s(sizes|srcset)="[^"]*"', '', img).replace('cl-colour-800', 'cl-colour-1200')
     wa = re.search(r'<a class="btn btn-wa".*?</a>', html, re.S).group(0)
     html = html[:m.start()] + shx(img, eb, h1, lead, wa, pos='50% 22%') + html[m.end():]
-    return move_crumb_after(html)
+    return html
 
 
 # Where the subject sits in each hero photo, so the text column does not cover it.
@@ -115,7 +104,7 @@ POS = {'eye-tests': '55% 45%', 'eyewear': '60% 50%', 'about': '62% 40%', 'contac
        'ortho-k': '50% 30%', 'vision-therapy': '50% 50%'}
 
 
-def convert(html, key, depth):
+def _convert(html, key, depth):
     ar = depth > 0
     if 'class="shx-hero"' in html:
         return html                                   # scleral lenses: already the reference hero
@@ -128,3 +117,41 @@ def convert(html, key, depth):
     if key == 'coloured':
         return coloured(html)
     return html                                       # book, search, page: forms and notices, no photo hero
+
+
+# The word or phrase set in italics in each page title, like "Every eye deserves a *specialist*." on the home page.
+ACCENT = {
+    'about': ('since 2000', 'منذ عام 2000'),
+    'coloured': ('your eye', 'على عينك'),
+    'contact-lenses': ('fitted properly', 'بشكل صحيح'),
+    'eye-tests': ('optometrist', 'أخصائي'),
+    'eyewear': ('tried in person', 'شخصياً'),
+    'keratoconus': ('keratoconus', 'للقرنية المخروطية'),
+    'low-vision': ('aids', 'معينات'),
+    'myopia-control': ('children', 'لدى الأطفال'),
+    'ortho-k': ('overnight', 'الليلية'),
+    'scleral-lenses': ('blurry', 'ضبابياً'),
+    'stores': ('One standard.', 'معيار واحد.'),
+    'vision-therapy': ('therapy', 'العلاج'),
+}
+H1 = re.compile(r'(<h1 id="h1" class="shx-h1">)(.*?)(</h1>)', re.S)
+
+
+def accent(html, key, ar):
+    if key not in ACCENT:
+        return html
+    word = ACCENT[key][1 if ar else 0]
+    m = H1.search(html)
+    if not m or word not in m.group(2):
+        raise ValueError(f'{key}: accent "{word}" not in the page title')
+    title = m.group(2).replace(word, f'<em>{word}</em>', 1)
+    return html[:m.start(2)] + title + html[m.end(2):]
+
+
+def convert(html, key, depth):
+    html = _convert(html, key, depth)
+    if 'class="shx-hero' not in html:
+        return html
+    html = html.replace('<section class="shx-hero shx-std"', '<section class="shx-hero shx-std shx-dark"', 1)
+    html = html.replace('<section class="shx-hero"', '<section class="shx-hero shx-dark"', 1)   # scleral lenses
+    return accent(html, key, depth > 0)
