@@ -22,6 +22,8 @@ import eaglet  # noqa: E402
 import brands  # noqa: E402
 import trim_stores  # noqa: E402
 import cl_page  # noqa: E402
+import polish  # noqa: E402
+import perf  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -162,8 +164,9 @@ def page(rel):
     html = GLANCE.sub('', CRUMB.sub('', trim_stores.apply(html, key, depth > 0)))
     if key == 'contact-lenses':
         html = cl_page.apply(html, depth > 0)              # redesigned page body
+    html = polish.apply(html, key, depth > 0)                # design-review fixes (hero buttons, meta, ARIA)
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
-    html = add_css(relink(html, depth), depth)
+    html = perf.apply(add_css(relink(html, depth), depth), OUT)   # smaller images, one stylesheet, lazy images
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, 'w', encoding='utf-8', newline='\n').write(html)

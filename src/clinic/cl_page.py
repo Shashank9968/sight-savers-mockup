@@ -46,12 +46,11 @@ TEXT = {
         'br_h': 'Brands we offer',
         'br_lead': 'Lenses from leading makers, plus lens care and scleral lenses.',
         'brands': [
-            ('Everyday lenses', ['Acuvue', 'Alcon', 'Bausch + Lomb', 'CooperVision'], ''),
-            ('Coloured lenses', ['Alcon', 'Rosa Belle', 'Sama Lenses'], 'coloured.html'),
-            ('Lens care', ['Menicon'], ''),
-            ('Scleral lenses', ['EyePal'], 'scleral-lenses.html#brands'),
+            ('Everyday lenses', ['Acuvue', 'Alcon', 'Bausch + Lomb', 'CooperVision'], '', ''),
+            ('Coloured lenses', ['Alcon', 'Rosa Belle', 'Sama Lenses'], 'coloured.html', 'See coloured lenses'),
+            ('Lens care', ['Menicon'], '', ''),
+            ('Scleral lenses', ['EyePal'], 'scleral-lenses.html#brands', 'About EyePal lenses'),
         ],
-        'more': 'More',
         'fit_h': 'Your fitting',
         'fit_lead': 'An exam, trial lenses and a how-to lesson.',
         'steps': [('First visit', 'Eye exam', 'A contact lens exam with your optometrist, to check your eyes and prescription.'),
@@ -97,12 +96,11 @@ TEXT = {
         'br_h': 'العلامات التي نوفرها',
         'br_lead': 'عدسات من أبرز الشركات المصنّعة، إلى جانب منتجات العناية والعدسات السكليرالية.',
         'brands': [
-            ('عدسات الاستخدام المعتاد', ['Acuvue', 'Alcon', 'Bausch + Lomb', 'CooperVision'], ''),
-            ('العدسات الملونة', ['Alcon', 'Rosa Belle', 'Sama Lenses'], 'coloured.html'),
-            ('العناية بالعدسات', ['Menicon'], ''),
-            ('العدسات السكليرالية', ['EyePal'], 'scleral-lenses.html#brands'),
+            ('عدسات الاستخدام المعتاد', ['Acuvue', 'Alcon', 'Bausch + Lomb', 'CooperVision'], '', ''),
+            ('العدسات الملونة', ['Alcon', 'Rosa Belle', 'Sama Lenses'], 'coloured.html', 'اطّلع على العدسات الملونة'),
+            ('العناية بالعدسات', ['Menicon'], '', ''),
+            ('العدسات السكليرالية', ['EyePal'], 'scleral-lenses.html#brands', 'عن عدسات ' + LTR('EyePal')),
         ],
-        'more': 'المزيد',
         'fit_h': 'جلسة التركيب',
         'fit_lead': 'فحص وعدسات تجريبية ودرس عملي.',
         'steps': [('الزيارة الأولى', 'الفحص', 'فحص للعدسات اللاصقة مع أخصائي البصريات للتحقق من عينيك ووصفتك.'),
@@ -173,9 +171,9 @@ def coloured(t):
 
 def brands(t, ar):
     cards = ''
-    for label, names, link in t['brands']:
+    for label, names, link, link_text in t['brands']:
         ul = ''.join(f'<li>{LTR(n) if ar else n}</li>' for n in names)
-        more = f'<a class="lnk" href="{t["root"]}{link}">{t["more"]}</a>' if link else ''
+        more = f'<a class="lnk" href="{t["root"]}{link}">{link_text}</a>' if link else ''
         cards += f'<article class="clp-br"><span class="mono">{label}</span><ul>{ul}</ul>{more}</article>'
     return section('brands', 'clp-alt', head('brands', t['br_h'], t['br_lead']) + f'<div class="clp-brs">{cards}</div>')
 

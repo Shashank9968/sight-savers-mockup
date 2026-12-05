@@ -334,3 +334,24 @@ html body main .clp-steps li:not(#_){border-top-color:var(--pal-a)}
 html body main :is(.clp-br,.clp-cmp-c,.clp-care li,.clp-feat):not(#_){border-color:var(--pal-line)}
 .clp-br,.clp-care li{transition:border-color .2s}
 .clp-br:hover,.clp-care li:hover{border-color:var(--pal-a)!important}
+
+/* 18 · design review fixes */
+/* small labels use the darker blue: 4.5:1 or better on the sky-blue sections (the lighter blue was 4.4:1) */
+html:root{--vv-wine:var(--pal-a2)}
+html body main :is(.clp,.cz-det,.sec) .mono:not(.n){color:var(--pal-a2)}
+/* header tagline: the site blue instead of pale gold (gold was 2.2:1 and off-palette) */
+html body .brand-tag:not(#_){color:var(--pal-a2)!important}
+/* section titles: the intro line sits under the heading, as on Cosmos, instead of far right */
+html body:not(.h17) main .sh:not(#_){display:block}
+html body:not(.h17) main .sh>.lead:not(#_){margin:16px 0 0;max-width:62ch}
+/* phone header: show the name, and one language button (the other language) instead of two */
+@media (max-width:760px){
+  html body .hdr .info-lang .is-active:not(#_){display:none!important}
+  html body .hdr .brand .word:not(#_){display:block!important;font-size:12px!important;line-height:1.2!important;
+    letter-spacing:.08em!important;max-width:104px!important;white-space:normal!important;text-transform:uppercase}
+  html body .hdr .brand .brand-tag:not(#_){display:none!important}
+  html body .hdr .brand .brand-txt:not(#_){flex:none;width:104px}
+  html body .hdr .brand .word .info-nb:not(#_){white-space:normal!important}
+}
+/* closing sections had an old decorative line on .wrap as well as the title line: keep only the title line */
+html body .cl-close .wrap::before{display:none!important}
