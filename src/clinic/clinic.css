@@ -266,3 +266,71 @@ html body main .clp-care li:not(#_){background:#fff;border:1px solid var(--line)
   .clp-cmp-c dl>div{grid-template-columns:1fr;gap:4px}
   html body main .clp-list li:not(#_){grid-template-columns:44px 1fr}
 }
+
+/* 17 · colour, as on the Cosmos inner pages (cosmos/product-ishape.html): every section has its own soft sky-blue
+   gradient (white -> #F6FAFF -> #EDF5FF) with two pale blue glows; the glow corners change from section to section,
+   so the page never goes flat (glow strengths as on Cosmos). One solid accent blue. Burgundy stays on the Book buttons only.
+   Change the colours here (--pal-*) to re-tint the whole site. */
+html:root{
+  --pal-a:#2E78D2;--pal-a2:#2564B8;                     /* Cosmos --blue / --blue-hover */
+  --pal-g1:rgba(127,179,238,.12);--pal-g2:rgba(207,230,255,.16);   /* Cosmos --sky / --sky-lt glows */
+  --pal-off:#F6FAFF;--pal-light:#EDF5FF;                 /* Cosmos --off / --light */
+  --pal-soft:#EDF5FF;--pal-line:#D7E6F7;                 /* Cosmos --light / --border */
+  --pal-hi:#A9CDF7;                                      /* italic hero word, on the dark photo heroes */
+  --book:var(--pal-a2);--book-hover:var(--pal-a);--vv-wine:var(--pal-a)}
+html body :is(.btn-book,.cindex .btn-ink,.notice .btn-ink,.sdd-cta){--book:#961C31;--book-hover:#7A1627}
+
+/* every section after the hero: Cosmos's six section gradients, in turn (main:not(._z) outranks section 9's grey) */
+html body main:not(._z)>:is(section:not(.shx-hero):not(.xq1),div.sec):not(#_),
+html body main:not(._z)>.about-pg>section:not(.shx-hero):not(#_){background:
+  radial-gradient(ellipse 900px 560px at 95% 10%,rgba(127,179,238,.12) 0%,transparent 60%),
+  radial-gradient(ellipse 600px 400px at 5% 90%,rgba(207,230,255,.16) 0%,transparent 55%),
+  linear-gradient(160deg,#fff 0%,var(--pal-off) 60%,var(--pal-light) 100%)!important}
+html body main:not(._z)>:is(section,div.sec):nth-of-type(6n+3):not(.shx-hero):not(#_),
+html body main:not(._z)>.about-pg>section:nth-of-type(6n+3):not(.shx-hero):not(#_){background:
+  radial-gradient(ellipse 860px 560px at 92% 8%,rgba(127,179,238,.12) 0%,transparent 65%),
+  radial-gradient(ellipse 600px 400px at 8% 92%,rgba(207,230,255,.16) 0%,transparent 60%),
+  linear-gradient(180deg,var(--pal-off) 0%,#fff 100%)!important}
+html body main:not(._z)>:is(section,div.sec):nth-of-type(6n+4):not(.shx-hero):not(#_),
+html body main:not(._z)>.about-pg>section:nth-of-type(6n+4):not(.shx-hero):not(#_){background:
+  radial-gradient(ellipse 800px 500px at 8% 40%,rgba(127,179,238,.10) 0%,transparent 60%),
+  radial-gradient(ellipse 600px 400px at 92% 70%,rgba(207,230,255,.14) 0%,transparent 55%),
+  linear-gradient(180deg,var(--pal-off) 0%,#fff 50%,var(--pal-off) 100%)!important}
+html body main:not(._z)>:is(section,div.sec):nth-of-type(6n+5):not(.shx-hero):not(#_),
+html body main:not(._z)>.about-pg>section:nth-of-type(6n+5):not(.shx-hero):not(#_){background:
+  radial-gradient(ellipse 860px 500px at 8% 10%,rgba(127,179,238,.13) 0%,transparent 60%),
+  radial-gradient(ellipse 600px 400px at 92% 90%,rgba(207,230,255,.16) 0%,transparent 55%),
+  linear-gradient(180deg,#fff 0%,var(--pal-off) 100%)!important}
+html body main:not(._z)>:is(section,div.sec):nth-of-type(6n+6):not(.shx-hero):not(#_),
+html body main:not(._z)>.about-pg>section:nth-of-type(6n+6):not(.shx-hero):not(#_){background:
+  radial-gradient(ellipse 700px 480px at 96% 50%,rgba(127,179,238,.10) 0%,transparent 60%),
+  radial-gradient(ellipse 500px 360px at 4% 50%,rgba(207,230,255,.14) 0%,transparent 55%),
+  linear-gradient(160deg,var(--pal-light) 0%,#fff 40%,var(--pal-off) 100%)!important}
+html body main:not(._z)>:is(section,div.sec):nth-of-type(6n+7):not(.shx-hero):not(#_),
+html body main:not(._z)>.about-pg>section:nth-of-type(6n+7):not(.shx-hero):not(#_){background:
+  radial-gradient(ellipse 900px 500px at 50% 0%,rgba(127,179,238,.13) 0%,transparent 55%),
+  radial-gradient(ellipse 600px 400px at 10% 100%,rgba(207,230,255,.18) 0%,transparent 55%),
+  linear-gradient(180deg,var(--pal-off) 0%,var(--pal-light) 100%)!important}
+html body main .about-pg>section.shx-dark:not(#_){background:#0D1B2A!important}   /* photo heroes stay dark under the photo */
+/* the home page's light hero: Cosmos's hero gradient (stronger glows) */
+html body main>section.xq1:not(#_){background:
+  radial-gradient(1100px 520px at 20% 50%,rgba(127,179,238,.35) 0%,transparent 65%),
+  radial-gradient(700px 400px at 85% 20%,rgba(207,230,255,.4) 0%,transparent 60%),
+  linear-gradient(135deg,#fff 0%,var(--pal-off) 50%,var(--pal-light) 100%)!important}
+html body .ftr:not(#_){background:linear-gradient(180deg,#fff 0%,var(--pal-off) 100%)!important}
+html body main .pstory.sp-story:not(#_){background:radial-gradient(70% 90% at 100% 0%,var(--pal-g2),transparent 60%),
+  linear-gradient(145deg,#fff 0%,var(--pal-off) 100%)!important}
+
+/* accents: one solid blue */
+html body main .hs-h2::before,html body main .sh h2.d2::before{background:var(--pal-a)!important}
+html body main :is(.clp,.cz-det,.sec) .mono:not(.n){color:var(--pal-a)}
+html body :is(.shx-dark .shx-h1 em,.xq1 h1 em):not(#_){color:var(--pal-hi)!important}
+.clp-n,.clp-step-n{color:var(--pal-a)!important}
+html body main .clp-steps li:not(#_){border-top-color:var(--pal-a)}
+.clp-care li>.ico{background:var(--pal-soft)!important;color:var(--pal-a)!important}
+.clp-note .ico,.eg-feats .ico{color:var(--pal-a)!important}
+.clp-feat{background:radial-gradient(600px 400px at 100% 100%,var(--pal-g1),transparent 70%),
+  linear-gradient(145deg,#fff 0%,var(--pal-off) 50%,var(--pal-light) 100%)!important}
+html body main :is(.clp-br,.clp-cmp-c,.clp-care li,.clp-feat):not(#_){border-color:var(--pal-line)}
+.clp-br,.clp-care li{transition:border-color .2s}
+.clp-br:hover,.clp-care li:hover{border-color:var(--pal-a)!important}
