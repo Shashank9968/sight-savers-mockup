@@ -11,6 +11,7 @@ apply() runs on every page; check() stops the build if any of it comes back. Men
 eye doctors and clinics") and research ("clinical studies") are fine and stay.
 """
 import json
+from urllib.parse import quote
 import os
 import re
 
@@ -65,6 +66,9 @@ PAIRS = [
     ('Book a specialist assessment', 'Book an assessment'),
     ('Book a specialist consultation', 'Book a consultation'),
     ('Book an eye test or a specialist visit', 'Book an eye test or an assessment'),
+    # WhatsApp message prefilled by the "Ask us on WhatsApp" buttons (URL-encoded in the link)
+    ('I%20have%20a%20question%20for%20the%20specialist%20clinic.', 'I%20have%20a%20question%20about%20specialty%20care.'),
+    (quote('العيادة التخصصية.'), quote('الرعاية التخصصية.')),
     # products: specialty lenses
     ('plus specialist lenses', 'plus specialty lenses'),
     ('Mapping and specialist lenses', 'Mapping and specialty lenses'),

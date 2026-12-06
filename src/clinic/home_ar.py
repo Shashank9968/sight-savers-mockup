@@ -177,7 +177,7 @@ AR = {
     'Book: Children’s eye test': 'احجز: فحص نظر للأطفال',
     'Book: RTA driving licence test': 'احجز: فحص نظر رخصة القيادة',
     'Book: Contact lens exam and fitting': 'احجز: فحص وتركيب العدسات اللاصقة',
-    'Low vision aid being used for reading': 'استخدام معين ضعف البصر للقراءة',
+    'Ocutech telescope glasses, a low vision aid': 'نظارات Ocutech التلسكوبية، أحد معينات ضعف البصر',
     'Woman reading with a low vision aid': 'امرأة تقرأ بمساعدة معين ضعف البصر',
     'Why visit us': 'لماذا تزورنا',
     'Why Sight Savers': 'لماذا Sight Savers',
