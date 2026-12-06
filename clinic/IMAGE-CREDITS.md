@@ -59,5 +59,6 @@ Award badge is a drawn laurel (no official You & Eye logo was published on eithe
 | assets/img/rayban.jpg | Pexels, https://www.pexels.com/photo/40032363/ (free licence; woman wearing black Ray-Ban Wayfarer sunglasses, cropped to 4:5) |
 | assets/img/rayban.webp | WebP copy of the same Pexels photo 40032363 (Ray-Ban tile on the home page and card in "Brands in store") |
 | assets/img/cl-apply-800/1200.jpg / .webp | 4:5 crop of oct17 contacts.jpg (Pexels, https://www.pexels.com/photo/5843363/), contact lenses page "Types we fit" |
+| assets/img/ocutech-falcon.jpg | Ocutech VES Falcon on glasses with its battery case, from the Cosmos theme (cosmos-v2.0.zip, Falcon-w-battery.png; Ocutech product photo), low vision page hero; assets/img/ocutech-falcon-760.jpg is a 4:3 crop for the related-page card |
 
 Brand campaign images belong to the brands. Confirm with each brand (or its distributor) that the store may use them before going live.

@@ -18,7 +18,9 @@ def shx(img, eyebrow, h1, sub, ctas, extra='', pos=None):
 
 # Better hero photos where the zip's photo crops badly at full width or repeats another page's hero.
 IMG = {'eye-tests': ('img/clinic-exam-wide.jpg', 'An optometrist checking a child’s eyes with a phoropter.',
-                     'أخصائية بصريات تفحص عيني طفلة بجهاز فحص النظر.')}
+                     'أخصائية بصريات تفحص عيني طفلة بجهاز فحص النظر.'),
+       'low-vision': ('img/ocutech-falcon.jpg', 'Ocutech VES Falcon telescope mounted on glasses, with its battery case.',
+                      'منظار Ocutech VES Falcon مثبّت على نظارة، مع علبة البطارية.')}
 
 
 def from_lhero(html, pos, swap=None, ar=False):
@@ -100,7 +102,7 @@ def coloured(html):
 
 # Where the subject sits in each hero photo, so the text column does not cover it.
 POS = {'eye-tests': '55% 45%', 'eyewear': '60% 50%', 'about': '62% 40%', 'contact-lenses': '50% 40%',
-       'keratoconus': '55% 50%', 'low-vision': '50% 25%', 'revitalvision': '60% 50%', 'myopia-control': '50% 30%',
+       'keratoconus': '55% 50%', 'low-vision': '50% 55%', 'revitalvision': '60% 50%', 'myopia-control': '50% 30%',
        'ortho-k': '50% 30%', 'vision-therapy': '50% 50%'}
 
 

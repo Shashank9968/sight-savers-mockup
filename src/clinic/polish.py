@@ -7,6 +7,7 @@
 - Reviews carousel: <ol>/<li> with region/group roles is not allowed by ARIA, so it becomes <div>s.
 - Menu: the "Prescription lenses are added in store after a fitting" note is dropped (desktop menu and phone drawer).
 - Eye tests page: the ET—01 / ET—02 / ET—03 codes above each test are dropped.
+- Low vision: the related-row card uses the Ocutech device photo instead of a stock portrait.
 - Contact lenses: the "(fitted) in store" labels are dropped (menu card, Contact lenses and Coloured hero labels);
   the home lens card says "Including toric and multifocal" instead.
 """
@@ -150,6 +151,14 @@ def lens_labels(html):
     return html
 
 
+# "Low-vision aids" card in the related row: the Ocutech device photo (as on the low vision hero), not a stock portrait
+LV_CARD = re.compile(r'(<a class="sp-rel" href="[^"]*low-vision\.html"><img [^>]*src=")[^"]*senior-760\.jpg(")')
+
+
+def lv_card(html):
+    return LV_CARD.sub(lambda m: m.group(1) + '/theme/assets/img/ocutech-falcon-760.jpg' + m.group(2), html)
+
+
 def apply(html, key, ar):
     html = hero_sub(hero_ctas(html, key, ar), key, ar)
-    return lens_labels(test_codes(menu_note(reviews(meta_description(html, key, ar))), key))
+    return lv_card(lens_labels(test_codes(menu_note(reviews(meta_description(html, key, ar))), key)))
