@@ -260,6 +260,16 @@ html body main .sp-glance-sec{background:#fff!important}
 /* 9 · home: services list rows all flat (the "Only in the UAE" rows were raised white cards) */
 .h17 .cz-svs .cz-sv.cz-ex{background:transparent;border-radius:0;box-shadow:none;overflow:visible;transform:none}
 .h17 .cz-svs .cz-sv.cz-ex::before{display:none}
+/* "Only in the UAE": a small light-blue pill beside the service name (home_en.py moves it into the title) */
+html body.h17 .cz-svs .cz-sv b em:not(#_){display:inline-block;vertical-align:middle;margin:0 0 3px;margin-inline-start:8px;
+  padding:4px 9px;border-radius:999px;background:var(--pal-soft);border:1px solid var(--pal-line);color:var(--pal-a2);
+  font:600 11px/1.2 var(--body)!important;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+/* phone: even space above and below each service, a little between title and description */
+@media (max-width:820px){
+  html body.h17 .cz-svs a.cz-sv:not(#_){padding-block:18px}
+  html body.h17 .cz-svs .cz-sv b:not(#_){line-height:1.25}
+  html body.h17 .cz-svs .cz-sv small:not(#_){margin-top:6px}
+}
 
 /* 10 · home: trust line as a quiet row with ticks, not a white strip */
 .h17 .trust.cl-trust{background:transparent!important;border:0!important}

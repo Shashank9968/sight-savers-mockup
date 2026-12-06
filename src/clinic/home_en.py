@@ -115,8 +115,15 @@ def steps():
             f'<ol class="gf-ol">{li}</ol></div></section>')
 
 
+# "Only in the UAE" badge: moved from under the description into the title line, beside the service name
+UAE_BADGE = re.compile(r'(<b>[^<]*)</b>(<small>[^<]*</small></span>)<em>([^<]*)</em>')
+
+
 def services(m):
     s = section(m, '<section class="sec tight cz-svsec"')
+    s, n = UAE_BADGE.subn(r'\1 <em>\3</em></b>\2', s)
+    if not n:
+        raise ValueError('home_en: "Only in the UAE" service badges not found')
     check = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>'
     items = ('Eye tests by licensed optometrists', 'Genuine brands', 'Free frame fitting', 'In Dubai since 2000')
     trust = ('<div class="trust cl-trust" role="list" aria-label="Why visit us"><div class="wrap">'
