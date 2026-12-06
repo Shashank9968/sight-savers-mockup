@@ -67,7 +67,7 @@ def rail():
     frames = ''.join([
         tile('framewall.jpg', 'eyewear.html', 'Optical frames', STORES3),
         tile('frame-round.jpg', 'eyewear.html#brands', 'Brands we stock', 'Tom Ford · Prada · Giorgio Armani'),
-        tile('tryon.jpg', 'book.html?s=fit', 'Book a frame fitting', 'Free with your frames'),
+        tile('tryon.jpg', 'book.html?s=fit', 'Book a frame fitting', 'With our opticians'),
     ])
     lenses = ''.join([
         tile('contacts.jpg', 'contact-lenses.html', 'Daily &amp; monthly lenses', 'Fitted in store'),
@@ -118,7 +118,7 @@ def steps():
 def services(m):
     s = section(m, '<section class="sec tight cz-svsec"')
     check = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>'
-    items = ('Eye tests by licensed optometrists', 'Genuine brands', 'Free frame fitting', 'In Dubai since 2000')
+    items = ('Licensed optometrists', 'Genuine brands', 'In Dubai since 2000')
     trust = ('<div class="trust cl-trust" role="list" aria-label="Why visit us"><div class="wrap">'
              + ''.join(f'<span role="listitem">{check}{t}</span>' for t in items) + '</div></div>')
     return s + trust
