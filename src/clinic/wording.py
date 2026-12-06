@@ -126,11 +126,95 @@ PAIRS = [
     ('وتُركَّب لعينيك في الفرع.', 'وتُركَّب لعينيك.'),
 ]
 
+_MARKS = re.compile('[ً-ْ]+')
+
+
+def _ar(text):
+    """Arabic text as a regex that ignores the order of vowel marks (the theme stores them in either order)."""
+    parts = _MARKS.split(text)
+    return re.compile('[ً-ْ]*'.join(re.escape(p) for p in parts))
+
+
+# specialist pages: plain section headings, as on leading optician sites ("Frequently asked questions",
+# "Treatment options", "How it works") instead of slogans ("Three calm steps", "Mapped precisely, fitted precisely.")
+PAIRS += [
+    ('>Frequently asked.<', '>Frequently asked questions<'),
+    (_ar('>الأسئلة المتكررة.<'), '>الأسئلة الشائعة<'),
+    ('>Signs worth checking<', '>Common symptoms<'),
+    (_ar('>علامات تستحق الفحص<'), '>الأعراض الشائعة<'),
+    ('>When not to wait for an appointment<', '>When to seek urgent care<'),
+    (_ar('>متى لا تنتظر موعداً<'), '>متى تحتاج إلى رعاية عاجلة<'),
+    ('>Start with an assessment.<', '>Book a specialist assessment<'),
+    (_ar('>ابدأ بتقييم.<'), '>احجز تقييماً تخصصياً<'),
+    # scleral lenses
+    ('Clear, comfortable vision can be possible with EyePal scleral lenses and fully custom freeform scleral lenses, '
+     'fitted by our specialists.',
+     'EyePal and fully custom freeform scleral lenses for irregular corneas, fitted by our specialist optometrists.'),
+    (_ar('يمكن أن تصبح الرؤية الواضحة والمريحة ممكنة بعدسات '), 'عدسات '),
+    (_ar(' السكليرالية والعدسات السكليرالية الحرة المفصّلة بالكامل، يركّبها أخصائيونا.'),
+     ' السكليرالية والعدسات السكليرالية الحرة المفصّلة بالكامل للقرنيات غير المنتظمة، يركّبها أخصائيو البصريات لدينا.'),
+    ('>A new, smooth optical surface.<', '>What are scleral lenses?<'),
+    (_ar('>سطح بصري جديد وأملس.<'), '>ما هي العدسات السكليرالية؟<'),
+    ('>When ordinary lenses have failed.<', '>Who scleral lenses can help<'),
+    (_ar('>عندما لا تكفي العدسات العادية.<'), '>من تساعدهم العدسات السكليرالية<'),
+    ('>From first scan to perfect fit.<', '>Your fitting, step by step<'),
+    (_ar('>من أول مسح إلى الملاءمة الدقيقة.<'), '>التركيب، خطوة بخطوة<'),
+    ('>Built on precise measurements.<', '>Corneal mapping technology<'),
+    (_ar('>مبني على قياسات دقيقة.<'), '>تقنية مسح القرنية<'),
+    ('>The scleral lenses we fit.<', '>Our scleral lenses<'),
+    (_ar('>العدسات السكليرالية التي نركّبها.<'), '>عدساتنا السكليرالية<'),
+    # keratoconus
+    ('>Mapped precisely, fitted precisely.<', '>Corneal mapping technology<'),
+    (_ar('>تُمسح بدقة، وتُركَّب بدقة.<'), '>تقنية مسح القرنية<'),
+    # low vision
+    ('If your sight stays weak even with glasses, special magnifying and telescope glasses help you read, see faces and '
+     'get around.',
+     'For sight that glasses alone cannot correct: magnifiers and telescopic glasses that help with reading, recognising '
+     'faces and getting around.'),
+    ('>Telescopic glasses that restore everyday tasks.<', '>Ocutech telescopic glasses<'),
+    (_ar('>نظارات تلسكوبية تعيد المهام اليومية.<'), '>النظارات التلسكوبية<'),
+    ('>Which telescope glasses suit which need.<', '>Compare the range<'),
+    (_ar('>أي نظارات تلسكوبية تناسب أي حاجة.<'), '>قارن بين الطرازات<'),
+    # myopia control
+    ('Slow down how fast your child’s short-sightedness gets worse, not just correct it.',
+     'Treatments that slow the progression of short-sightedness in children.'),
+    (_ar('أبطئ سرعة ازدياد قصر نظر طفلك، لا تصحّحه فحسب.'), 'علاجات تبطئ تطوّر قصر النظر لدى الأطفال.'),
+    ('>Three ways to slow it<', '>Treatment options<'),
+    (_ar('>ثلاث طرق لإبطائه<'), '>خيارات العلاج<'),
+    ('>Your visit, and what follows<', '>Your visit, step by step<'),
+    (_ar('>زيارتك، وما يليها<'), '>زيارتك، خطوة بخطوة<'),
+    # ortho-k
+    ('Wear them while you sleep and see clearly all day, without glasses or daytime lenses.',
+     'Lenses worn overnight for clear vision through the day, without glasses or daytime lenses.'),
+    (_ar('ارتدها أثناء النوم وانظر بوضوح طوال اليوم، من دون نظارات أو عدسات نهارية.'),
+     'عدسات تُرتدى ليلاً لتمنحك رؤية واضحة طوال اليوم، من دون نظارات أو عدسات نهارية.'),
+    ('>Clear days, without surgery.<', '>Clear vision without surgery<'),
+    (_ar('>أيام واضحة، من دون جراحة.<'), '>رؤية واضحة من دون جراحة<'),
+    ('Get rid of your glasses and daytime contact lenses without surgery.',
+     'Ortho-K can free you from glasses and daytime contact lenses, without surgery.'),
+    # revitalvision, vision therapy
+    ('A tested sight-training programme you do on a computer at home.',
+     'A clinically tested vision-training programme, completed on a computer at home.'),
+    ('>What patients can gain.<', '>Clinical results<'),
+    (_ar('>ما يمكن أن يكتسبه المرضى.<'), '>النتائج السريرية<'),
+    ('complete the a full course', 'complete a full course'),
+    ('>Therapy for lazy eye, plus prisms.<', '>Lazy eye therapy and prisms<'),
+    (_ar('>علاج للعين الكسولة، إضافة إلى المنشورات.<'), '>علاج العين الكسولة والمنشورات<'),
+    # specialties overview
+    ('>Which sounds like <span class="focus-word">you</span>?<', '>Find the right <span class="focus-word">care</span><'),
+    (_ar('>أيّها يشبه حالتك؟<'), '>اختر الرعاية المناسبة<'),
+    ('>Three calm <span class="focus-word">steps</span><', '>How it <span class="focus-word">works</span><'),
+    (_ar('>ثلاث خطوات هادئة<'), '>كيف تتم العملية<'),
+    ('>Let’s see what’s <span class="focus-word">possible</span>.<', '>Book a specialist <span class="focus-word">assessment</span><'),
+    (_ar('>لنرَ ما هو ممكن.<'), '>احجز تقييماً تخصصياً<'),
+]
+
 _used = set()
 
 # tags that must not come back (visible text only is checked: scripts and styles are skipped)
 LEFT = re.compile(r'· (?:Assessed )?in store|fitted properly|Clinic-grade|in person\b|>In store<|Try them on in store'
-                  r'|· [^<]*في الفرع<|بشكل صحيح</em>|شخصياً</em>|بمستوى عيادي|>في الفرع<', re.I)
+                  r'|· [^<]*في الفرع<|بشكل صحيح</em>|شخصياً</em>|بمستوى عيادي|>في الفرع<'
+                  r'|>Frequently asked\.<|Signs worth checking|Three calm|Mapped precisely|What patients can gain', re.I)
 
 
 def apply(html):
