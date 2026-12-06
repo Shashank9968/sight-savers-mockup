@@ -27,6 +27,7 @@ import perf  # noqa: E402
 import fonts  # noqa: E402
 import no_uae  # noqa: E402
 import wording  # noqa: E402
+import no_clinic  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -176,6 +177,8 @@ def page(rel):
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = wording.apply(html)                               # professional wording, no "in store" tags
     wording.check(html, rel)
+    html = no_clinic.apply(html)                             # no "clinic" / "specialist" claims (DHA)
+    no_clinic.check(html, rel)
     html = perf.apply(add_css(relink(html, depth), depth), OUT)   # smaller images, one stylesheet, lazy images
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -185,12 +188,13 @@ def page(rel):
 
 def main():
     copy_assets()
+    no_clinic.patch_assets(os.path.join(OUT, 'assets'))
     done = []
     for root, _, files in os.walk(SITE):
         for f in sorted(files):
             if f.endswith('.html'):
                 done.append(page(os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')))
-    missing = wording.unused()
+    missing = wording.unused() + no_clinic.unused()
     if missing:
         raise ValueError(f'wording: not found on any page: {missing}')
     print('built', len(done), 'pages into', OUT)

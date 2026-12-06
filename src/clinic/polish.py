@@ -35,9 +35,9 @@ SUBS = {
 
 HOME_DESC = {
     False: 'Sight Savers Optics, Dubai opticians since 2000: eye tests by licensed optometrists, contact lenses, '
-           'frames and sunglasses, and a specialist clinic for keratoconus, low vision and myopia.',
-    True: 'سايت سيفرز للبصريات، أخصائيو بصريات في دبي منذ عام 2000: فحوصات نظر يجريها أخصائيون مرخّصون، وعدسات لاصقة، '
-          'وإطارات ونظارات شمسية، وعيادة تخصصية للقرنية المخروطية وضعف البصر وقصر النظر.',
+           'frames and sunglasses, and specialty care for keratoconus, low vision and myopia.',
+    True: 'سايت سيفرز للبصريات، أخصائيو بصريات في دبي منذ عام 2000: فحوصات نظر يجريها أخصائيو بصريات مرخّصون، وعدسات لاصقة، '
+          'وإطارات ونظارات شمسية، ورعاية تخصصية للقرنية المخروطية وضعف البصر وقصر النظر.',
 }
 
 HERO = re.compile(r'<section class="shx-hero.*?</section>', re.S)

@@ -35,7 +35,7 @@ PAIRS = [
     # ---- menu cards
     ('>Clinic-grade eye tests.<', '>Comprehensive eye tests.<'),
     ('>فحوصات نظر بمستوى عيادي.<', '>فحوصات نظر شاملة.<'),
-    ('>Specialty lenses, fitted in person.<', '>Specialist contact lenses.<'),
+    ('>Specialty lenses, fitted in person.<', '>Specialty contact lenses.<'),
     ('>عدسات تخصصية، تُركَّب شخصياً.<', '>عدسات لاصقة تخصصية.<'),
     ('>Try them on in store.<', '>Premium eyewear brands.<'),
     ('>جرّبها في الفرع.<', '>علامات نظارات فاخرة.<'),
@@ -122,7 +122,7 @@ PAIRS = [
     # ---- specialist pages
     ('for misshapen or very dry eyes, fitted and checked in person.', 'for misshapen or very dry eyes.'),
     (re.compile(r'والصلبة، \S+ \S+ شخصياً\.'), 'والصلبة.'),
-    ('>Fitted and followed up in store<', '>Fitted and followed up by our specialists<'),
+    ('>Fitted and followed up in store<', '>Fitted and followed up by our optometrists<'),
     (re.compile(r'>ت\S+ وت\S+ في الفرع<'), '>تُركَّب وتُتابَع على يد أخصائيينا<'),
     ('fitted and followed up in store by our own optometrists', 'fitted and followed up by our own optometrists'),
     ('وتُتابَع في الفرع على يد', 'وتُتابَع على يد'),
@@ -149,12 +149,12 @@ PAIRS += [
     (_ar('>علامات تستحق الفحص<'), '>الأعراض الشائعة<'),
     ('>When not to wait for an appointment<', '>When to seek urgent care<'),
     (_ar('>متى لا تنتظر موعداً<'), '>متى تحتاج إلى رعاية عاجلة<'),
-    ('>Start with an assessment.<', '>Book a specialist assessment<'),
+    ('>Start with an assessment.<', '>Book an assessment<'),
     (_ar('>ابدأ بتقييم.<'), '>احجز تقييماً تخصصياً<'),
     # scleral lenses
     ('Clear, comfortable vision can be possible with EyePal scleral lenses and fully custom freeform scleral lenses, '
      'fitted by our specialists.',
-     'EyePal and fully custom freeform scleral lenses for irregular corneas, fitted by our specialist optometrists.'),
+     'EyePal and fully custom freeform scleral lenses for irregular corneas, fitted by our optometrists.'),
     (_ar('يمكن أن تصبح الرؤية الواضحة والمريحة ممكنة بعدسات '), 'عدسات '),
     (_ar(' السكليرالية والعدسات السكليرالية الحرة المفصّلة بالكامل، يركّبها أخصائيونا.'),
      ' السكليرالية والعدسات السكليرالية الحرة المفصّلة بالكامل للقرنيات غير المنتظمة، يركّبها أخصائيو البصريات لدينا.'),
@@ -210,7 +210,7 @@ PAIRS += [
     (_ar('>أيّها يشبه حالتك؟<'), '>اختر الرعاية المناسبة<'),
     ('>Three calm <span class="focus-word">steps</span><', '>How it <span class="focus-word">works</span><'),
     (_ar('>ثلاث خطوات هادئة<'), '>كيف تتم العملية<'),
-    ('>Let’s see what’s <span class="focus-word">possible</span>.<', '>Book a specialist <span class="focus-word">assessment</span><'),
+    ('>Let’s see what’s <span class="focus-word">possible</span>.<', '>Book an <span class="focus-word">assessment</span><'),
     (_ar('>لنرَ ما هو ممكن.<'), '>احجز تقييماً تخصصياً<'),
 ]
 

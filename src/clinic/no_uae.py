@@ -23,12 +23,20 @@ PATTERNS = [
     re.compile(r'<section class="sec tight"><div class="wrap"><div class="cz-onlyband"><div><p class="muted">[^<]*</p>'
                r'</div></div></div></section>'),
 ]
-CLAIM = re.compile(ONLY + r'|only optical store in the UAE|الوحيد في الإمارات', re.I)
+CLAIM = re.compile(ONLY + r'|only optical store in the UAE|الوحيد في الإمارات|only ones in the UAE|الوحيدون في الإمارات', re.I)
+
+# home "When glasses aren't enough" box: "Our specialists are the only ones in the UAE offering ..." -> "We offer ..."
+REWRITES = [
+    (re.compile(r'Our specialists are the only ones in the UAE offering '), 'We offer '),
+    (re.compile(r'أخصائيونا هم الوحيدون في الإمارات الذين \S+ '), 'نقدّم '),
+]
 
 
 def apply(html):
     for pattern in PATTERNS:
         html = pattern.sub('', html)
+    for pattern, new in REWRITES:
+        html = pattern.sub(new, html)
     return html
 
 

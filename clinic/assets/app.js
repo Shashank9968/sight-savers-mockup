@@ -192,7 +192,7 @@ const linesEl=$('[data-lines]');
 const STN={karama:'Al Karama',burjuman:'BurJuman',dip:'Dubai Investment Park'};
 function renderCart(){
   const c=getCart();
-  if(!c.length){linesEl.innerHTML=`<div class="empty" style="text-align:start"><h2 class="d3">Your cart is empty.</h2><p class="muted" style="margin:10px 0 20px">We sell soft and coloured contact lenses and lens care online. Frames and specialist lenses are fitted in store.</p><div class="ctas"><a class="btn btn-ink" href="contact-lenses.html">Shop contact lenses</a><a class="btn btn-line" href="eyewear.html">Shop frames &amp; sunglasses</a></div></div>`;}
+  if(!c.length){linesEl.innerHTML=`<div class="empty" style="text-align:start"><h2 class="d3">Your cart is empty.</h2><p class="muted" style="margin:10px 0 20px">We sell soft and coloured contact lenses and lens care online. Frames and specialty lenses are available at our stores.</p><div class="ctas"><a class="btn btn-ink" href="contact-lenses.html">Shop contact lenses</a><a class="btn btn-line" href="eyewear.html">Shop frames &amp; sunglasses</a></div></div>`;}
   else linesEl.innerHTML=c.map((l,i)=>{
     const q=lineQty(l);
     const eyes=l.opt?esc(l.opt):l.eyes?l.eyes.map(e=>`${e.eye==='B'?'Both eyes':e.eye==='R'?'Right (OD)':'Left (OS)'}: ${e.p}${e.cyl?' / '+e.cyl+' × '+e.ax:''} · ${e.q} box${e.q>1?'es':''}`).join('<br>'):`Qty ${l.q}`;
