@@ -7,8 +7,8 @@
 - Reviews carousel: <ol>/<li> with region/group roles is not allowed by ARIA, so it becomes <div>s.
 - Menu: the "Prescription lenses are added in store after a fitting" note is dropped (desktop menu and phone drawer).
 - Eye tests page: the ET—01 / ET—02 / ET—03 codes above each test are dropped.
-- Low vision: the related-row cards, menu card and home Glasses-not-enough photo use the Ocutech device photo
-  instead of photos of people.
+- Low vision: the related-row cards and menu card use the Ocutech device photo; the home “Glasses not enough?”
+  section uses an eye examination photo (every option there starts with an exam).
 - Contact lenses: the "(fitted) in store" labels are dropped (menu card, Contact lenses and Coloured hero labels);
   the home lens card says "Including toric and multifocal" instead.
 """
@@ -157,14 +157,14 @@ LV_CARD = re.compile(r'(<a class="sp-rel" href="[^"]*low-vision\.html"><img [^>]
 
 
 LVA_HOME = re.compile(r'(<div class="sv2-ph"><img [^>]*src="[^"]*/)own-lva-reading\.jpg')
-LVA_ALT = [('alt="Woman reading with a low vision aid"', 'alt="Ocutech telescope glasses, a low vision aid"'),
-           ('alt="امرأة تقرأ بمساعدة معين ضعف البصر"', 'alt="نظارات Ocutech التلسكوبية، أحد معينات ضعف البصر"')]
+LVA_ALT = [('alt="Woman reading with a low vision aid"', 'alt="A patient having an eye examination at a slit lamp"'),
+           ('alt="امرأة تقرأ بمساعدة معين ضعف البصر"', 'alt="مريض يخضع لفحص العين بالمصباح الشقي"')]
 
 
 def lv_card(html):
     html = LV_CARD.sub(lambda m: m.group(1) + '/theme/assets/img/ocutech-falcon-760.jpg' + m.group(2), html)
     # the photo of a woman reading with a low vision aid (home "Glasses not enough?" section, menu card, related cards)
-    html = LVA_HOME.sub(lambda m: m.group(1) + 'ocutech-falcon.jpg', html)
+    html = LVA_HOME.sub(lambda m: m.group(1) + 'stock/patient-slit-lamp-1600.jpg', html)   # every option starts with an eye exam
     html = html.replace('own-lva-reading.jpg', 'ocutech-falcon-760.jpg')
     for old, new in LVA_ALT:
         html = html.replace(old, new)

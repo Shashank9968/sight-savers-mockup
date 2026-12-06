@@ -556,3 +556,6 @@ html body .cl-close .wrap::before{display:none!important}
 
 /* 22 · Specialties page "Why Sight Savers": two cards (award, since 2000) share the row */
 @media (min-width:761px){html body .sv2-trust:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 23 · home "Glasses not enough?": eye examination photo, keep the eye in frame when the phone crop is landscape */
+html body .sv2-home .sv2-ph img:not(#_){object-position:50% 36%}
