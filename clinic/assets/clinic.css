@@ -559,3 +559,5 @@ html body .cl-close .wrap::before{display:none!important}
 
 /* 23 · home "Glasses not enough?": eye examination photo, keep the eye in frame when the phone crop is landscape */
 html body .sv2-home .sv2-ph img:not(#_){object-position:50% 36%}
+/* no decorative rings drawn over the photo */
+html body .sv2-home .sv2-ph:not(#_)::after{content:none!important;display:none!important}
