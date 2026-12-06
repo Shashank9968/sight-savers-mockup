@@ -24,8 +24,7 @@ html:root{
   --pal-g1:rgba(127,179,238,.12);--pal-g2:rgba(207,230,255,.16);   /* the two pale glows in each section */
   --pal-off:#F6FAFF;--pal-light:#EDF5FF;                            /* section gradient stops */
   --pal-soft:#EDF5FF;--pal-line:#D7E6F7;                            /* icon circles / card borders */
-  --pal-hi:#A9CDF7;                                                 /* italic hero word, on the dark photo heroes */
-  --pal-hero:#0D1B2A;                                               /* behind the photo heroes */
+  --pal-hi:#A9CDF7;                                                 /* italic hero word, on the home page's dark photo hero */
   --pal-book:#961C31;--pal-book-hover:#7A1627;                      /* Book buttons only */
   /* the names the theme's stylesheets use */
   --book:var(--pal-a2);--book-hover:var(--pal-a);--vv-wine:var(--pal-a2)}

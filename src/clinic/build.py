@@ -1,7 +1,7 @@
 """Build clinic/: the information site (no online store) in the oct17 design.
 
 Content comes from the v1.3.0-1 theme zip, rendered to static HTML with render.py. The home page follows oct17/index.html.
-Every inner page with a photo gets the home page's hero (full-width photo, dark on the text side, white text).
+Every inner page with a photo gets a light hero: dark text on the sky-blue gradient, photo beside it (clinic.css section 2).
 No breadcrumb trail; the three stores are named only where they matter (trim_stores.py).
 
 Usage: python build.py <rendered_site_dir> <zip_theme_assets_dir> <repo_dir>
@@ -165,8 +165,6 @@ def page(rel):
         html = flatten.flatten(heroes.convert(html, key, depth))
         if key in ('keratoconus', 'scleral-lenses'):
             html = eaglet.apply(html, depth > 0, key)
-        if 'class="shx-hero' in html:
-            body.append('ohero')                      # header sits on the photo, as on the home page
     html = GLANCE.sub('', CRUMB.sub('', trim_stores.apply(html, key, depth > 0)))
     if key == 'contact-lenses':
         html = cl_page.apply(html, depth > 0)              # redesigned page body

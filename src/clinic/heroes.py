@@ -152,6 +152,6 @@ def convert(html, key, depth):
     html = _convert(html, key, depth)
     if 'class="shx-hero' not in html:
         return html
-    html = html.replace('<section class="shx-hero shx-std"', '<section class="shx-hero shx-std shx-dark"', 1)
-    html = html.replace('<section class="shx-hero"', '<section class="shx-hero shx-dark"', 1)   # scleral lenses
+    html = html.replace('<section class="shx-hero shx-std"', '<section class="shx-hero shx-std shx-photo"', 1)
+    html = html.replace('<section class="shx-hero"', '<section class="shx-hero shx-photo"', 1)   # scleral lenses
     return accent(html, key, depth > 0)
