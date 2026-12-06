@@ -7,6 +7,8 @@
 - Reviews carousel: <ol>/<li> with region/group roles is not allowed by ARIA, so it becomes <div>s.
 - Menu: the "Prescription lenses are added in store after a fitting" note is dropped (desktop menu and phone drawer).
 - Eye tests page: the ET—01 / ET—02 / ET—03 codes above each test are dropped.
+- Contact lenses: the "(fitted) in store" labels are dropped (menu card, Contact lenses and Coloured hero labels);
+  the home lens card says "Including toric and multifocal" instead.
 """
 import html as htmllib
 import re
@@ -127,6 +129,27 @@ def test_codes(html, key):
     return out
 
 
+# contact lens labels that say "(fitted) in store": menu card, Contact lenses and Coloured heroes, home lens card
+LENS_LABELS = [
+    (re.compile(r'(<span class="mono">(?:Contact lenses|العدسات اللاصقة)) · (?:in store|في الفرع)(</span>)'), r'\1\2'),
+    (re.compile(r'(<span class="shx-eyebrow[^"]*">(?:Contact lenses|Coloured lenses|العدسات اللاصقة|العدسات الملونة))'
+                r' · (?:fitted in store|in store|[^<]*في الفرع)(</span>)'), r'\1\2'),
+    (re.compile(r'(<b>Daily &amp; monthly lenses</b>)Fitted in store'), r'\1Including toric and multifocal'),
+    (re.compile(r'(<b>عدسات يومية وشهرية</b>)[^<]*في الفرع'), r'\1بما فيها التوريك ومتعددة البؤر'),
+]
+LENS_LEFT = re.compile(r'(?:Contact lenses|Coloured lenses|lenses</b>) · (?:fitted )?in store|lenses</b>Fitted in store'
+                       r'|(?:العدسات اللاصقة|العدسات الملونة) · [^<]*في الفرع|وشهرية</b>[^<]*في الفرع', re.I)
+
+
+def lens_labels(html):
+    for pattern, repl in LENS_LABELS:
+        html = pattern.sub(repl, html)
+    m = LENS_LEFT.search(html)
+    if m:
+        raise ValueError(f'polish: contact lens "in store" label left: {m.group(0)!r}')
+    return html
+
+
 def apply(html, key, ar):
     html = hero_sub(hero_ctas(html, key, ar), key, ar)
-    return test_codes(menu_note(reviews(meta_description(html, key, ar))), key)
+    return lens_labels(test_codes(menu_note(reviews(meta_description(html, key, ar))), key))
