@@ -118,6 +118,10 @@ html body main .sp-glance-sec{background:#fff!important}
 .h17 .trust.cl-trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;padding-block:8px 40px!important}
 .h17 .trust.cl-trust span{display:inline-flex;align-items:center;gap:8px;font-size:16px!important;color:var(--ink-2)!important}
 .h17 .trust.cl-trust .ico{width:16px;height:16px;color:var(--ink)}
+/* phones: motion.js turns this strip into a scrolling ticker with a second copy; show the four points once instead */
+.h17 .trust.cl-trust .m-track[aria-hidden]{display:none!important}
+.h17 .trust.cl-trust .m-track{animation:none!important;transform:none!important;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:12px 28px;padding:0!important;flex:1 1 100%}
 
 /* 11 · home "Try it on in person": six tiles (Ray-Ban added); coloured-lens photo framed on her eyes */
 @media (min-width:761px){
