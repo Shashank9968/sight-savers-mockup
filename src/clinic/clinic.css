@@ -356,3 +356,22 @@ html body .cl-close .wrap::before{display:none!important}
   html body .info-contact::before{height:240px;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 30%);
     mask:linear-gradient(180deg,transparent 0%,#000 30%)}
 }
+
+/* 20 · desktop header: the menu links sit in the centre of the page, logo left, buttons right.
+   To make room: one language button (the other language, as on the phone) and WhatsApp as an icon at every desktop
+   width; below 1366px the Book button reads just "Book". The links are centred from 1366px; below that they sit between
+   the logo and the buttons. (Before this the buttons ran off the right edge at 1280px and 1536-1680px.) */
+@media (min-width:1181px){
+  html body .hdr .info-lang .is-active:not(#_){display:none!important}
+  html body .hdr .hr .wa .t:not(#_){display:none!important}
+}
+@media (min-width:1181px) and (max-width:1365px){
+  html body .hdr .wrap:not(#_){column-gap:8px!important}
+  html body .hdr .hr .btn-book .t:not(#_){display:none!important}
+}
+@media (min-width:1366px){
+  html body .hdr .wrap:not(#_){grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);max-width:none}
+  html body .hdr .brand:not(#_){grid-column:1;justify-self:start}
+  html body .hdr .nav:not(#_){grid-column:2;justify-self:center}
+  html body .hdr .hr:not(#_){grid-column:3;justify-self:end}
+}
