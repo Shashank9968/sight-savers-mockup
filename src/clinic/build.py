@@ -26,6 +26,7 @@ import polish  # noqa: E402
 import perf  # noqa: E402
 import fonts  # noqa: E402
 import no_uae  # noqa: E402
+import wording  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -173,6 +174,8 @@ def page(rel):
     html = no_uae.apply(html)                                # no "only in the UAE" claim anywhere
     no_uae.check(html, rel)
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
+    html = wording.apply(html)                               # professional wording, no "in store" tags
+    wording.check(html, rel)
     html = perf.apply(add_css(relink(html, depth), depth), OUT)   # smaller images, one stylesheet, lazy images
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -187,6 +190,9 @@ def main():
         for f in sorted(files):
             if f.endswith('.html'):
                 done.append(page(os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')))
+    missing = wording.unused()
+    if missing:
+        raise ValueError(f'wording: not found on any page: {missing}')
     print('built', len(done), 'pages into', OUT)
 
 

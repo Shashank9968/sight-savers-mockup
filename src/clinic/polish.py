@@ -26,11 +26,11 @@ SUBS = {
     ('contact-lenses', False): (
         'Everyday lenses (daily or monthly), lenses for astigmatism (toric) or for near and far (multifocal), and '
         'coloured lenses, plus specialist lenses when glasses aren’t enough. Visit a store or ask us on WhatsApp.',
-        'Daily, monthly, toric, multifocal and coloured lenses, plus specialist lenses when glasses aren’t enough. '
-        'Fitted after an eye exam.'),
+        'Daily, monthly, toric, multifocal and coloured lenses, plus specialist lenses. Start with a contact lens '
+        'assessment by our optometrists.'),
     ('contact-lenses', True): (
         'عدسات يومية وشهرية وتوريك ومتعددة البؤر وملونة، إضافة إلى عدسات تخصصية عندما لا تكفي النظارات. زُر فرعاً أو اسألنا عبر واتساب.',
-        'عدسات يومية وشهرية وتوريك ومتعددة البؤر وملونة، إضافة إلى عدسات تخصصية عندما لا تكفي النظارات. تُركَّب بعد فحص للعين.'),
+        'عدسات يومية وشهرية وتوريك ومتعددة البؤر وملونة، إضافة إلى العدسات التخصصية. ابدأ بتقييم للعدسات اللاصقة لدى أخصائيي البصريات لدينا.'),
 }
 
 HOME_DESC = {
