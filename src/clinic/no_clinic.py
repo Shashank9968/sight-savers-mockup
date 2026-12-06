@@ -124,10 +124,10 @@ INDEX_PAIRS = [
 SCRIPT_PAIRS = {
     'search.js': [("'Services & clinic'", "'Services'"),
                   ("'الخدمات والعيادة'", "'الخدمات'"),
-                  ("(AR?'العيادة':'Clinic')", "(AR?'تخصصي':'Specialty')"),
-                  ("clinic:'العيادة التخصصية'", "clinic:'الرعاية التخصصية'"),
-                  ("clinic:'Specialist clinic'", "clinic:'Specialty care'")],
-    'app.js': [('Frames and specialist lenses are fitted in store.', 'Frames and specialty lenses are available at our stores.')],
+                  ("(AR?'العيادة':'Clinic')", "(AR?'العناية بالبصر':'Vision care')"),
+                  ("clinic:'العيادة التخصصية'", "clinic:'العناية بالبصر'"),
+                  ("clinic:'Specialist clinic'", "clinic:'Vision care'")],
+    'app.js': [('Frames and specialist lenses are fitted in store.', 'Frames and custom lenses are available at our stores.')],
 }
 _DISPLAY = ('title', 'body', 'q', 'a')
 

@@ -71,7 +71,7 @@ function groupsFor(q){
   const {qt,res,med}=search(q);
   const by=t=>res.filter(r=>t.includes(r.d.type)).map(r=>r.d);
   const care=by(['clinic','service']).slice(0,3),prods=by(['product']).slice(0,4),brands=by(['brand']).slice(0,2),stores=by(['store']).slice(0,2);
-  const careOpts=[];care.forEach((d,i)=>{careOpts.push(opt(d.url,esc(d.title),esc((d.body||'').split('.')[0]).slice(0,80),'',d.type==='clinic'?(AR?'تخصصي':'Specialty'):'',d.type==='clinic'&&i===0&&med?'sdd-med':''));
+  const careOpts=[];care.forEach((d,i)=>{careOpts.push(opt(d.url,esc(d.title),esc((d.body||'').split('.')[0]).slice(0,80),'',d.type==='clinic'?(AR?'العناية بالبصر':'Vision care'):'',d.type==='clinic'&&i===0&&med?'sdd-med':''));
     if(i===0&&d.cta&&(med||d.type==='clinic'))careOpts.push(opt(d.cta,(AR?'احجز تقييماً':'Book an assessment')+' →',esc(d.title),'',T.book,'sdd-cta'));});
   const nq=norm(q).trim(),s=suggest(qt).filter(x=>norm(x)!==nq);
   if(s.length)g.push([T.sug,s.map(x=>opt('search.html?q='+encodeURIComponent(x),esc(x),'','',''))]);
@@ -118,7 +118,7 @@ if(page){
   const inp=$('#sq'),list=$('[data-sres]'),cnt=$('[data-scount]'),empty=$('[data-sempty]');
   const P=new URLSearchParams(location.search);inp.value=P.get('q')||'';let ft=P.get('type')||'all';
   const TY={brand:d=>d.type==='brand',service:d=>d.type==='clinic'||d.type==='service',store:d=>d.type==='store',faq:d=>d.type==='faq'};
-  const label=AR?{product:'منتج',brand:'علامة',clinic:'الرعاية التخصصية',service:'الخدمة',store:'الفرع',faq:'مساعدة'}:{product:'Product',brand:'Brand',clinic:'Specialty care',service:'Service',store:'Store',faq:'Help'};
+  const label=AR?{product:'منتج',brand:'علامة',clinic:'العناية بالبصر',service:'الخدمة',store:'الفرع',faq:'مساعدة'}:{product:'Product',brand:'Brand',clinic:'Vision care',service:'Service',store:'Store',faq:'Help'};
   function item(d,i,med){
     const top=med&&i===0&&d.type==='clinic';
     const thumb=d.image?`<a class="sres-th" href="${d.url}" tabindex="-1" aria-hidden="true"><img src="${d.image}" alt="" loading="lazy"></a>`:`<span class="sres-th sres-ic" aria-hidden="true"><svg class="ico l"><use href="#i-${{brand:'star',clinic:'eye',service:'cal',store:'pin',faq:'info'}[d.type]||'search'}"/></svg></span>`;

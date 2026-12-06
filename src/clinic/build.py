@@ -30,6 +30,7 @@ import wording  # noqa: E402
 import no_clinic  # noqa: E402
 import contact_cards  # noqa: E402
 import merge  # noqa: E402
+import vision_care  # noqa: E402
 import json  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
@@ -182,6 +183,8 @@ def page(rel):
     wording.check(html, rel)
     html = no_clinic.apply(html)                             # no "clinic" / "specialist" claims (DHA)
     no_clinic.check(html, rel)
+    html = vision_care.apply(html)                           # "Vision care", not "specialty" (DHA)
+    vision_care.check(html, rel)
     return contact_cards.apply(html, key, depth > 0)         # no phone numbers in the page content
 
 
@@ -196,7 +199,7 @@ def write(rel, html):
 
 def fix_search_index(assets):
     path = os.path.join(assets, 'search-index.json')
-    data = merge.fix_index(json.load(open(path, encoding='utf-8')))
+    data = vision_care.fix_index(merge.fix_index(json.load(open(path, encoding='utf-8'))))
     json.dump(data, open(path, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 
 
@@ -215,7 +218,7 @@ def main():
         write(rel, html)
     for rel, html in merge.stubs().items():                  # old addresses forward to the new sections
         open(os.path.join(OUT, rel), 'w', encoding='utf-8', newline='\n').write(html)
-    missing = wording.unused() + no_clinic.unused()
+    missing = wording.unused() + no_clinic.unused() + vision_care.unused()
     if missing:
         raise ValueError(f'wording: not found on any page: {missing}')
     print('built', len(done), 'pages into', OUT)
