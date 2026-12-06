@@ -524,3 +524,17 @@ html body .cl-close .wrap::before{display:none!important}
   html body .hdr .nav:not(#_){grid-column:2;justify-self:center}
   html body .hdr .hr:not(#_){grid-column:3;justify-self:end}
 }
+
+/* 21 · phone menu: full width, everything centred (logo, rows with the arrow beside the label, items inside each row) */
+@media (max-width:1180px){
+  html body .drawer .panel:not(#_){width:100%!important;max-width:none!important;inset-inline:0!important;border-radius:0!important;
+    text-align:center}
+  html body .drawer .dh:not(#_){justify-content:center;position:relative}
+  html body .drawer .dh .strip-x:not(#_){position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%)}
+  html body .drawer .dh .brand:not(#_){text-align:start}
+  html body .drawer :is(.acc-btn,.acc-all,.panel>a,.acc-grp li a):not(#_){justify-content:center!important;gap:10px;text-align:center}
+  html body .drawer .acc-grp:not(#_){text-align:center}
+  html body .drawer .acc-grp ul:not(#_){padding:0;list-style:none}
+  html body .drawer .panel>.btns:not(#_){max-width:420px;margin-inline:auto}
+  html body .drawer .acc-card:not(#_){max-width:420px;margin-inline:auto}
+}
