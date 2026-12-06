@@ -25,6 +25,7 @@ import cl_page  # noqa: E402
 import polish  # noqa: E402
 import perf  # noqa: E402
 import fonts  # noqa: E402
+import no_uae  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -169,6 +170,8 @@ def page(rel):
     if key == 'contact-lenses':
         html = cl_page.apply(html, depth > 0)              # redesigned page body
     html = polish.apply(html, key, depth > 0)                # design-review fixes (hero buttons, meta, ARIA)
+    html = no_uae.apply(html)                                # no "only in the UAE" claim anywhere
+    no_uae.check(html, rel)
     html = set_body(brands.fill(real_store_photos(html), depth > 0), ' '.join(body))
     html = perf.apply(add_css(relink(html, depth), depth), OUT)   # smaller images, one stylesheet, lazy images
     dst = os.path.join(OUT, rel)

@@ -75,7 +75,7 @@ def rail():
         tile('lens-essentials.jpg', 'book.html?s=cl', 'Book a lens exam', STORES3),
     ])
     clinic = ('<div class="hq-cbox"><img decoding="async" src="assets/img/lowvision.jpg" alt="Low vision aid being used for reading" loading="eager">'
-              '<div><span class="cz-pill">Only in the UAE</span><h3 class="h-disp">When glasses aren’t <span class="focus-word">enough</span>.</h3>'
+              '<div><h3 class="h-disp">When glasses aren’t <span class="focus-word">enough</span>.</h3>'
               '<ul class="hq-sv"><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scleral"/></svg><a href="scleral-lenses.html">Scleral lenses</a></li>'
               '<li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mag"/></svg><a href="low-vision.html">Low vision aids</a></li>'
               '<li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-vt"/></svg><a href="revitalvision.html">RevitalVision therapy</a></li></ul>'
@@ -115,15 +115,8 @@ def steps():
             f'<ol class="gf-ol">{li}</ol></div></section>')
 
 
-# "Only in the UAE" badge: moved from under the description into the title line, beside the service name
-UAE_BADGE = re.compile(r'(<b>[^<]*)</b>(<small>[^<]*</small></span>)<em>([^<]*)</em>')
-
-
 def services(m):
     s = section(m, '<section class="sec tight cz-svsec"')
-    s, n = UAE_BADGE.subn(r'\1 <em>\3</em></b>\2', s)
-    if not n:
-        raise ValueError('home_en: "Only in the UAE" service badges not found')
     check = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>'
     items = ('Eye tests by licensed optometrists', 'Genuine brands', 'Free frame fitting', 'In Dubai since 2000')
     trust = ('<div class="trust cl-trust" role="list" aria-label="Why visit us"><div class="wrap">'
