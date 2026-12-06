@@ -23,10 +23,12 @@
 .shx-dark .cz-only.od{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 @media (max-width:760px){
-  /* phone: as on the home page, the photo fills the hero and the text sits at the bottom */
-  .shx-hero.shx-dark{min-height:clamp(540px,80svh,700px);display:flex;flex-direction:column;justify-content:flex-end}
-  .shx-dark .shx-scrim{background:linear-gradient(0deg,rgba(13,27,42,.9) 0%,rgba(13,27,42,.66) 40%,rgba(13,27,42,.12) 72%,rgba(13,27,42,.3) 100%)}
-  .shx-dark .shx-wrap{position:relative;z-index:2;padding:0 18px 36px}
+  /* phone: photo on top (under the header), text below it on the dark band, so no text covers a face */
+  .shx-hero.shx-dark{--shx-ph:min(calc(64px + 78vw),480px);min-height:0;display:block}
+  .shx-hero.shx-dark .shx-media{position:relative;inset:auto;height:var(--shx-ph)}
+  .shx-dark .shx-scrim{bottom:auto;height:var(--shx-ph);
+    background:linear-gradient(180deg,rgba(13,27,42,.55) 0%,rgba(13,27,42,0) 26%,rgba(13,27,42,0) 74%,var(--pal-hero) 100%)}
+  .shx-dark .shx-wrap{position:relative;z-index:2;padding:8px 18px 40px}
   .shx-dark .shx-h1{font-size:clamp(34px,9vw,44px);line-height:1.05}
   .shx-dark .shx-sub{font-size:16px;margin:12px 0 20px}
 }
@@ -196,8 +198,9 @@ html body:not(.h17) main :is(.mono,.sv2-eb,.gf-eb,.eyebrow){font-size:14px!impor
   html body:not(.h17) main :is(p,dd):not(.lead):not(.shx-sub){font-size:17px!important}
   html body:not(.h17) main p.lead{font-size:18px!important}
 }
-/* Arabic tick lists: the space for the bullet goes on the right, where the bullet is */
-html[dir=rtl] body main .sp-ticks li{padding-left:18px!important;padding-right:46px!important}
+/* "Signs worth checking"-style lists: plain cards, no coloured dot */
+html body main .sp-ticks li{padding:16px 20px!important}
+html body main .sp-ticks li::before{content:none!important}
 
 /* 16 · contact lenses page (cl_page.py): photo beside the types, daily vs monthly, coloured feature, brands by use,
    three fitting steps, lens care. Sections keep the site's white / soft-grey alternation; no solid bands. */
@@ -346,3 +349,10 @@ html body:not(.h17) main .sh>.lead:not(#_){margin:16px 0 0;max-width:62ch}
 }
 /* closing sections had an old decorative line on .wrap as well as the title line: keep only the title line */
 html body .cl-close .wrap::before{display:none!important}
+
+/* 19 · eyewear "Come and try them on": on a phone the photo sits below the buttons and email, not behind them */
+@media (max-width:860px){
+  html body main>section#contact.info-contact{padding-bottom:calc(64px + 240px)!important}
+  html body .info-contact::before{height:240px;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 30%);
+    mask:linear-gradient(180deg,transparent 0%,#000 30%)}
+}

@@ -5,6 +5,8 @@
 - Contact lenses hero text shortened, so the buttons sit higher on a phone.
 - Every page gets a meta description (what Google shows under the link).
 - Reviews carousel: <ol>/<li> with region/group roles is not allowed by ARIA, so it becomes <div>s.
+- Menu: the "Prescription lenses are added in store after a fitting" note is dropped (desktop menu and phone drawer).
+- Eye tests page: the ET—01 / ET—02 / ET—03 codes above each test are dropped.
 """
 import html as htmllib
 import re
@@ -108,6 +110,23 @@ def reviews(html):
     return TRACK.sub(fix, html)
 
 
+MENU_NOTE = re.compile(r'<p class="(?:mega-note mono|mono acc-note)">[^<]*</p>\n?')
+TEST_CODE = re.compile(r'<span class="mono">ET—0\d</span>')
+
+
+def menu_note(html):
+    return MENU_NOTE.sub('', html)
+
+
+def test_codes(html, key):
+    if key != 'eye-tests':
+        return html
+    out, n = TEST_CODE.subn('', html)
+    if not n:
+        raise ValueError('polish: eye-tests codes (ET—01 ...) not found')
+    return out
+
+
 def apply(html, key, ar):
     html = hero_sub(hero_ctas(html, key, ar), key, ar)
-    return reviews(meta_description(html, key, ar))
+    return test_codes(menu_note(reviews(meta_description(html, key, ar))), key)
