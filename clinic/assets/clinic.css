@@ -561,3 +561,47 @@ html body .cl-close .wrap::before{display:none!important}
 html body .sv2-home .sv2-ph img:not(#_){object-position:50% 36%}
 /* no decorative rings drawn over the photo */
 html body .sv2-home .sv2-ph:not(#_)::after{content:none!important;display:none!important}
+
+/* 24 · "When to seek urgent care": a clear note card (full border, info icon), not a card with a curved side stripe,
+   and less empty space around it */
+html body main section:has(>.wrap>.sp-urgent):not(#_){padding-block:12px!important}
+html body .sp-urgent:not(#_){position:relative;max-width:880px;margin-inline:auto;background:#fff;
+  border:1px solid #D6E4F5!important;border-radius:20px;box-shadow:0 10px 30px -18px rgba(37,100,184,.35);
+  padding:24px 28px!important;padding-inline-start:84px!important}
+html body .sp-urgent:not(#_)::before{content:"!";position:absolute;inset-inline-start:26px;top:24px;width:40px;height:40px;
+  border-radius:50%;display:grid;place-items:center;background:var(--pal-light);color:var(--pal-a2);
+  font:700 20px/1 var(--f-body,system-ui)}
+html body .sp-urgent h2:not(#_){font-size:clamp(20px,2.2vw,24px)!important;line-height:1.25!important;margin:6px 0 0!important}
+html body .sp-urgent p:not(#_){font-size:16px;line-height:1.6;color:var(--ink-2,#3b4656)}
+@media (max-width:560px){
+  html body .sp-urgent:not(#_){padding:22px!important}
+  html body .sp-urgent:not(#_)::before{position:static;margin-bottom:12px}
+}
+
+/* 25 · "get in touch" blocks: three action cards (contact page, WhatsApp, booking), no phone number on the page */
+html body .act-cards:not(#_){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;max-width:920px}
+html body .act-card:not(#_){display:flex;align-items:center;gap:14px;padding:18px;background:#fff;color:var(--ink,#0f1a2a);
+  border:1px solid #D6E4F5;border-radius:18px;text-decoration:none;box-shadow:0 10px 28px -20px rgba(37,100,184,.45);
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+html body .act-card:not(#_):hover{border-color:var(--pal-a);box-shadow:0 14px 30px -18px rgba(37,100,184,.55);transform:translateY(-2px)}
+html body .act-card:not(#_):focus-visible{outline:2px solid var(--pal-a);outline-offset:3px}
+html body .act-ic:not(#_){flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--pal-light);color:var(--pal-a)}
+html body .act-wa .act-ic:not(#_){background:#E7F6EC;color:#1A7F43}
+html body .act-ic .ico:not(#_){width:20px;height:20px}
+html body .act-t:not(#_){display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+html body .act-t b:not(#_){font-size:16px;font-weight:600}
+html body .act-t span:not(#_){font-size:14px;line-height:1.4;color:var(--ink-2,#4a5566)}
+html body .act-go:not(#_){flex:none;width:16px;height:16px;color:var(--pal-a)}
+html[dir=rtl] body .act-go:not(#_){transform:scaleX(-1)}
+@media (max-width:860px){html body .act-cards:not(#_){grid-template-columns:1fr;max-width:520px}}
+@media (prefers-reduced-motion:reduce){html body .act-card:not(#_){transition:none}html body .act-card:not(#_):hover{transform:none}}
+/* wide screens: compact tiles that stay inside the text column (the photo sits beside it) */
+@media (min-width:861px){
+  html body .act-cards:not(#_){max-width:640px}
+  html body .act-card:not(#_){flex-direction:column;align-items:flex-start;gap:12px;padding:18px 18px 16px;position:relative}
+  html body .act-go:not(#_){position:absolute;top:22px;inset-inline-end:18px}
+}
+
+/* 26 · related cards: when a page has three (pages were merged), they fill the row */
+@media (min-width:900px){html body .sp-rels:not(:has(>:nth-child(4))):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}}

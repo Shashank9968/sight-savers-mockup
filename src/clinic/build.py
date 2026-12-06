@@ -28,6 +28,9 @@ import fonts  # noqa: E402
 import no_uae  # noqa: E402
 import wording  # noqa: E402
 import no_clinic  # noqa: E402
+import contact_cards  # noqa: E402
+import merge  # noqa: E402
+import json  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
 SITE, ZASSETS, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -179,21 +182,39 @@ def page(rel):
     wording.check(html, rel)
     html = no_clinic.apply(html)                             # no "clinic" / "specialist" claims (DHA)
     no_clinic.check(html, rel)
+    return contact_cards.apply(html, key, depth > 0)         # no phone numbers in the page content
+
+
+def write(rel, html):
+    depth = rel.count('/')
+    contact_cards.check(html, rel, os.path.basename(rel)[:-5])
     html = perf.apply(add_css(relink(html, depth), depth), OUT)   # smaller images, one stylesheet, lazy images
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, 'w', encoding='utf-8', newline='\n').write(html)
-    return rel
+
+
+def fix_search_index(assets):
+    path = os.path.join(assets, 'search-index.json')
+    data = merge.fix_index(json.load(open(path, encoding='utf-8')))
+    json.dump(data, open(path, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 
 
 def main():
     copy_assets()
     no_clinic.patch_assets(os.path.join(OUT, 'assets'))
-    done = []
+    fix_search_index(os.path.join(OUT, 'assets'))
+    pages = {}
     for root, _, files in os.walk(SITE):
         for f in sorted(files):
             if f.endswith('.html'):
-                done.append(page(os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')))
+                rel = os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')
+                pages[rel] = page(rel)
+    done = merge.apply(pages)                                # fewer pages: merged topics, placeholder removed
+    for rel, html in done.items():
+        write(rel, html)
+    for rel, html in merge.stubs().items():                  # old addresses forward to the new sections
+        open(os.path.join(OUT, rel), 'w', encoding='utf-8', newline='\n').write(html)
     missing = wording.unused() + no_clinic.unused()
     if missing:
         raise ValueError(f'wording: not found on any page: {missing}')
