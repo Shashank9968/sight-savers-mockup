@@ -633,3 +633,9 @@ html body .lb-m:not(#_){font-size:14px;line-height:1.4;color:var(--ink-2,#4a5566
 
 /* 29 · home "Lens care" tile: the photo's solution bottle sits right of centre; keep it in the narrow tile */
 html body .col-t.col-5 img:not(#_){object-position:88% 50%}
+
+/* 30 · home "Three stores across Dubai": the storefront photo in place of the drawn map (3:2, as on the stores page) */
+html body .gf-store img.gf-ph:not(#_){display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
+/* phones: the photo sits full width above the text (a narrow side column cut the signs off) */
+@media (max-width:560px){html body .gf-store:has(img.gf-ph):not(#_){grid-template-columns:1fr}
+  html body .gf-store img.gf-ph:not(#_){height:auto;aspect-ratio:16/9;object-position:50% 25%}}
