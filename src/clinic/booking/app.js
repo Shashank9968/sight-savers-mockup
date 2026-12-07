@@ -283,8 +283,8 @@ if(bk){
       const arWhen=new Date(f.day+'T12:00:00').toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'، '+f.slot;
       const L='\u200E';// keeps "+971 …" in order inside Arabic plain text
       const auto=AR
-        ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا عبر الهاتف أو واتساب لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يفتح يومياً\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
-        :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will contact you by phone or WhatsApp to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
+        ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يفتح يومياً\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
+        :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
       req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({name:f.name,email:f.email,phone:f.tel,service:sv,store:st,preferred_time:when,language:f.lang,notes:f.notes,whatsapp_reminder:f.remind,
           page:AR?'Arabic booking page':'English booking page',_subject:'Booking request: '+sv+' at '+st,_template:'table',_captcha:'false',_honey:f._honey,_autoresponse:auto})})
@@ -292,11 +292,11 @@ if(bk){
     }
     req.then(()=>{
     cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب</span><h2>تم إرسال طلب موعدك.</h2>
-      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا عبر الهاتف أو واتساب لتأكيد الموعد.</p>
+      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.</p>
       <p>أرسلنا رسالة بتفاصيل طلبك إلى <b dir="ltr">${esc(mail)}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">راسلنا عبر واتساب بخصوص هذا الطلب</a><a class="btn btn-line" href="index.html">العودة إلى الصفحة الرئيسية</a></div>`
     :`<span class="mono">Request sent</span><h2>Your appointment request has been sent.</h2>
-      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will contact you by phone or WhatsApp to confirm the time.</p>
+      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will message or call you to confirm the time.</p>
       <p>We’ve emailed the details of your request to <b>${esc(mail)}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
     bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);
