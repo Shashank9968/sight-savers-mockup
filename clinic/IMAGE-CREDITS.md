@@ -71,3 +71,13 @@ Brand campaign images belong to the brands. Confirm with each brand (or its dist
 
 Lens brand logos are trademarks of their owners and are shown to name the lenses we offer. Confirm with each maker
 (or its distributor) that the store may use them before going live.
+
+## Store photos
+
+| File | Source |
+|---|---|
+| assets/img/store-karama.jpg | Photo of our Al Karama store, supplied by Sight Savers Optics (cropped to 3:2) |
+| assets/img/store-burjuman.jpg | Photo of our BurJuman store, supplied by Sight Savers Optics (cropped to 3:2) |
+| assets/img/store-dip.jpg | Photo of our Dubai Investment Park store, supplied by Sight Savers Optics (cropped to 3:2) |
+
+The posters seen inside the stores (ZEISS, Police, BOSS and others) belong to the brands.
