@@ -17,9 +17,9 @@ _OK = '<span class="info-nb" dir="ltr">Ortho-K</span>'
 PAIRS = [
     # finder, home page cards
     ('<small class="sv2-what">Scleral lenses: large, custom lenses that rest on the white of the eye.</small>',
-     '<small class="sv2-what">A comprehensive eye examination, to find the cause and the right correction.</small>'),
+     '<small class="sv2-what">Visit us for a comprehensive eye examination.</small>'),
     ('<small class="sv2-what">العدسات السكليرالية: عدسات كبيرة مفصّلة تستقر على بياض العين.</small>',
-     '<small class="sv2-what">فحص نظر شامل لمعرفة السبب والتصحيح المناسب.</small>'),
+     '<small class="sv2-what">زُرنا لإجراء فحص نظر شامل.</small>'),
     ('<small class="sv2-what">Myopia control: slows how fast short-sightedness gets worse in children.</small>',
      '<small class="sv2-what">Ortho-K (orthokeratology), myopia control spectacles and myopia control contact lenses.'
      '</small>'),
@@ -110,7 +110,7 @@ PAIRS = [
 # ---- pattern replacements: (pattern, function(match, ar) -> new text)
 _EXERCISES = (('Eye exercises', 'Exercises in store and at home that train the eyes to focus, aim and work together.'),
               ('تمارين العين', 'تمارين في الفرع وفي المنزل تدرّب العينين على التركيز والتوجّه والعمل معاً.'))
-_EXAM = (('Come in for a <a href="{up}eye-tests.html">comprehensive eye examination</a>. Our optometrist will check '
+_EXAM = (('Visit us for a <a href="{up}eye-tests.html">comprehensive eye examination</a>. Our optometrist will check '
           'your eyes and explain the right option for you.'),
          ('زُرنا لإجراء <a href="{up}eye-tests.html">فحص نظر شامل</a>. سيفحص أخصائي البصريات عينيك ويشرح لك الخيار '
           'المناسب.'))
