@@ -34,6 +34,7 @@ import vision_care  # noqa: E402
 import care_copy  # noqa: E402
 import lens_brands  # noqa: E402
 import store_photos  # noqa: E402
+import booking_live  # noqa: E402
 import json  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
@@ -213,6 +214,7 @@ def main():
     copy_assets()
     no_clinic.patch_assets(os.path.join(OUT, 'assets'))
     care_copy.patch_assets(os.path.join(OUT, 'assets'))       # booking: "message or call" to confirm
+    booking_live.patch_assets(os.path.join(OUT, 'assets'))    # live booking: sends requests, Dubai-time days
     fix_search_index(os.path.join(OUT, 'assets'))
     pages = {}
     for root, _, files in os.walk(SITE):
@@ -221,8 +223,9 @@ def main():
                 rel = os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')
                 pages[rel] = page(rel)
     done = merge.apply(pages)                                # fewer pages: merged topics, placeholder removed
-    done = {rel: store_photos.apply(lens_brands.apply(care_copy.apply(html, rel), rel), rel)  # finder, vision
-            for rel, html in done.items()}                   # therapy, no prices, lens brands, real store photos
+    # finder, vision therapy, no prices (care_copy); lens brands; real store photos; live booking form
+    done = {rel: booking_live.apply(store_photos.apply(lens_brands.apply(care_copy.apply(html, rel), rel), rel), rel)
+            for rel, html in done.items()}
     for rel, html in done.items():
         care_copy.check(html, rel)
         store_photos.check(html, rel)
