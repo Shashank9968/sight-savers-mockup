@@ -208,6 +208,7 @@ def fix_search_index(assets):
 def main():
     copy_assets()
     no_clinic.patch_assets(os.path.join(OUT, 'assets'))
+    care_copy.patch_assets(os.path.join(OUT, 'assets'))       # booking: "message or call" to confirm
     fix_search_index(os.path.join(OUT, 'assets'))
     pages = {}
     for root, _, files in os.walk(SITE):

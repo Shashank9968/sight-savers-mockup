@@ -248,11 +248,11 @@ if(bk){
     const cf=$('[data-confirm]');
     const fn=esc(nm.value.trim().split(' ')[0]);
     cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب · المرجع ${ref}</span><h2>تم إرسال طلب موعدك.</h2>
-      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا عبر واتساب أو الهاتف لتأكيد الموعد معك.</p>
+      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.</p>
       <p>يُرجى الاحتفاظ بالرقم المرجعي <b dir="ltr">${ref}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">راسلنا عبر واتساب بخصوص هذا الطلب</a><a class="btn btn-line" href="index.html">العودة إلى الصفحة الرئيسية</a></div>`
     :`<span class="mono">Request sent · ref ${ref}</span><h2>Your appointment request has been sent.</h2>
-      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will contact you on WhatsApp or by phone to confirm the time with you.</p>
+      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will message or call you to confirm the time.</p>
       <p>Please keep your reference <b>${ref}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
     bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);

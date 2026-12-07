@@ -8,6 +8,7 @@
 
 check() stops the build if RevitalVision or an eye test price comes back.
 """
+import os
 import re
 
 _RV = '<span class="info-nb" dir="ltr">RevitalVision</span>'
@@ -268,3 +269,20 @@ def fix_index(data):
     def doc(d):
         return {k: (_CONFIRMED.sub('', v) if isinstance(v, str) else v) for k, v in d.items()}
     return {**data, 'docs': [doc(d) for d in data['docs']]}
+
+
+# booking form, after a request is sent: "message or call", not WhatsApp
+APP_JS = [('Our team will contact you on WhatsApp or by phone to confirm the time with you.',
+           'Our team will message or call you to confirm the time.'),
+          ('سيتواصل معك فريقنا عبر واتساب أو الهاتف لتأكيد الموعد معك.',
+           'سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.')]
+
+
+def patch_assets(assets):
+    path = os.path.join(assets, 'app.js')
+    src = open(path, encoding='utf-8').read()
+    for old, new in APP_JS:
+        if old not in src:
+            raise ValueError(f'app.js: {old!r} not found')
+        src = src.replace(old, new)
+    open(path, 'w', encoding='utf-8', newline='\n').write(src)
