@@ -476,3 +476,6 @@ html body .lb-m:not(#_){font-size:14px;line-height:1.4;color:var(--ink-2,#4a5566
 @media (max-width:620px){html body .lb-grid:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
   html body .lb-logo:not(#_){height:56px}html body .lb-logo img:not(#_){max-height:56px}
   html body .lb-i:last-child:nth-child(odd):not(#_){grid-column:1/-1}}
+
+/* 29 · home "Lens care" tile: the photo's solution bottle sits right of centre; keep it in the narrow tile */
+html body .col-t.col-5 img:not(#_){object-position:88% 50%}
