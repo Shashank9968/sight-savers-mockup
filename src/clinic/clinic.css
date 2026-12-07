@@ -484,7 +484,7 @@ html body .col-t.col-5 img:not(#_){object-position:88% 50%}
 html body .gf-store img.gf-ph:not(#_){display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
 /* phones: the photo sits full width above the text (a narrow side column cut the signs off) */
 @media (max-width:560px){html body .gf-store:has(img.gf-ph):not(#_){grid-template-columns:1fr}
-  html body .gf-store img.gf-ph:not(#_){height:auto;aspect-ratio:16/9;object-position:50% 25%}}
+  html body .gf-store img.gf-ph:not(#_){height:auto;aspect-ratio:3/2}}   /* same shape as the photos: no sign cut off */
 
 /* 31 · logo tagline "Best Optical Store": larger and easier to read (was 10-11px) */
 html body .brand-tag:not(#_){font-size:12px;letter-spacing:.07em}
