@@ -1,0 +1,14 @@
+/* BD-11/12 store photo strip (stores.html contact details): three equal 3:2 tiles */
+.ss-strip{margin:0 0 40px}
+.ss-strip h2{margin:0 0 18px}
+.ss-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:0;padding:0;list-style:none}
+.ss-row li{margin:0;min-width:0}
+.ss-row figure{margin:0}
+.ss-row picture{display:block}
+.ss-row img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:0}
+/* keep the signage in frame: A = red logo + ZEISS/Police boxes, DIP = full red sign + shelves (floor trimmed), C = Arabic sign over the window */
+.ss-row li:nth-child(1) img{object-position:50% 50%}
+.ss-row li:nth-child(2) img{object-position:50% 20%}
+.ss-row li:nth-child(3) img{object-position:50% 42%}
+.ss-row figcaption{font-size:14px;line-height:1.4;color:var(--ink-2);margin-top:8px}
+@media (max-width:760px){.ss-row{grid-template-columns:minmax(0,1fr);gap:20px}}
