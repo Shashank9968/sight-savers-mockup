@@ -8,11 +8,11 @@
 .pr-head{margin:0 0 18px}
 .pr-head h2{margin:0 0 8px}
 .pr-eyebrow{margin:0 0 7px;font:700 12px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--moss,#24323E)}
-.pr-hint{margin:0;color:var(--ink-2);font-size:15px}
+.pr-hint{margin:0;color:var(--ink-2);font-size:16px}
 
 .pr-card{margin-top:2px}
 .pr-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;
-  font-family:var(--mono);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  font-family:var(--mono);font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
 .pr-fignum{color:var(--ink)}
 .pr-title{text-align:right}
 
@@ -98,7 +98,7 @@
    --moss token (a cool slate, matching the page's own ink/accent colour) rather than a generic
    dark grey, so the overlay chrome reads as this brand's cool palette even over a photo. */
 .pr-label{position:absolute;max-width:30%;min-height:48px;min-width:48px;display:flex;align-items:center;
-  margin:0;padding:0;border:0;background:none;font:600 15px/1.3 var(--sans);color:var(--on-dark,#fff);
+  margin:0;padding:0;border:0;background:none;font:600 16px/1.3 var(--sans);color:var(--on-dark,#fff);
   cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pr-label-top,.pr-label-bottom,.pr-label-left,.pr-label-iris,.pr-label-pupil{justify-content:flex-start}
 .pr-label-top{justify-content:center}.pr-label-right,.pr-label-iris,.pr-label-pupil{justify-content:flex-end}
@@ -138,7 +138,7 @@
   background:var(--moss-2,#E7ECF0);color:var(--ink,#1D242B);width:100%;animation:pr-in .22s var(--ease-out,ease-out)}
 .pr-readout[data-part] b{color:var(--moss,#24323E);font-weight:700;margin-right:4px}
 @keyframes pr-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.pr-readout{font-family:var(--mono);font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums;
+.pr-readout{font-family:var(--mono);font-size:16px;color:var(--ink-2);font-variant-numeric:tabular-nums;
   background:var(--bone-2,#E8EBEE);border-radius:var(--r-pill,999px);padding:6px 13px;
   transition:background .25s var(--ease-out,ease-out),color .25s var(--ease-out,ease-out),box-shadow .25s var(--ease-out,ease-out)}
 .pr-stage[data-revealed="true"]~.pr-card-bottom .pr-readout{background:var(--moss-2,#E7ECF0);color:var(--moss,#24323E);
@@ -150,7 +150,7 @@
   .pr-fig{padding:20px 18px 24px;border-radius:var(--r-lg,16px)}
   .pr-card-top{flex-direction:column;align-items:flex-start;gap:3px}
   .pr-label{max-width:44%}
-  .pr-pill{font-size:15px;line-height:1.2;padding:3.5px 9px;white-space:normal}
+  .pr-pill{font-size:16px;line-height:1.2;padding:3.5px 9px;white-space:normal}
   .pr-label-left{left:2%;max-width:38%}
   .pr-label-right{right:2%;max-width:38%}
   .pr-label-bottom{left:3%;max-width:60%;bottom:calc(3% - 12px)}

@@ -175,7 +175,7 @@ html body .sp-tl li::before{
 .mx-opt-b{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px;flex:1}
 .mx-opt-b .mono{color:var(--book);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .mx-opt-b h3{font-family:var(--disp);font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:0}
-.mx-opt-b p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.mx-opt-b p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.6}
 .mx-opt-b .lnk{display:inline-block;margin-top:6px}
 .mx-steps .mx-when{display:block;color:var(--book);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
 .mx-steps li>div h3{margin:0 0 4px}
@@ -233,7 +233,7 @@ html body main .hs-why .hs-head .about-link{color:var(--ink);text-decoration-col
 html body main .hs-why .hs-head .about-link:hover{text-decoration-color:var(--book)}
 html body .hs-why .why-g{margin-top:12px}
 html body .hs-why .why-c{border-inline-start-color:var(--line)}
-html body .hs-why .why-k{color:var(--ink-2);font-size:13px;letter-spacing:.18em}
+html body .hs-why .why-k{color:var(--ink-2);font-size:14px;letter-spacing:.18em}
 html body .hs-why .why-k::before{
   content:"";display:block;width:32px;height:1px;margin:0 0 22px;
   background:linear-gradient(90deg,var(--book),rgba(150,28,49,.12));
@@ -286,7 +286,7 @@ html body .hs-why .why-m{color:var(--ink-2);padding-bottom:0;margin:0!important;
 .lx-types .mono{display:block;color:var(--book);font-size:12px;letter-spacing:.14em;margin:0 0 12px}
 .lx-types h3{margin:0 0 6px;font-size:22px!important;line-height:1.2}
 html[dir=ltr] body .lx-types h3{font-family:var(--disp)!important;font-weight:400!important}
-.lx-types p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.lx-types p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.6}
 .lx-figure{margin:22px 0 0;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-2);background:var(--bone-2)}
 .lx-figure img{display:block;width:100%;height:auto}
 .lx-figure figcaption{padding:12px 18px;font-size:12px;letter-spacing:.1em;color:var(--ink-2);background:#fff;border-top:1px solid var(--hair)}
@@ -374,8 +374,8 @@ html body .bf-more{margin-top:28px}
   }
   html body .hs-sv h3{color:#fff!important;font-size:clamp(22px,1.9vw,28px)!important;line-height:1.15;margin:0 0 8px!important}
   html[dir=ltr] body .hs-sv h3{font-family:var(--disp)!important;font-weight:400!important;letter-spacing:-.01em}
-  html body .hs-sv p{color:rgba(255,255,255,.78)!important;font-size:15.5px!important;line-height:1.55;margin:0 0 10px!important}
-  html body main .hs-sv .about-link{color:#fff;text-decoration:none;min-height:40px;font-size:15px;letter-spacing:.02em}
+  html body .hs-sv p{color:rgba(255,255,255,.78)!important;font-size:16px!important;line-height:1.55;margin:0 0 10px!important}
+  html body main .hs-sv .about-link{color:#fff;text-decoration:none;min-height:40px;font-size:16px;letter-spacing:.02em}
   html body main .hs-sv .about-link span{transition:transform .4s var(--lx-ease);display:inline-block}
   /* the whole tile is the link */
   html body main .hs-sv .about-link::after{content:"";position:absolute;inset:0;z-index:3}
@@ -575,7 +575,7 @@ html body .hs-st > p:not(.about-near){color:var(--ink-2)!important;font-size:16p
 html body .hs-st .about-near{
   align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:0 0 18px!important;
   padding:6px 12px;border-radius:999px;background:#F4F7FB;border:1px solid var(--hair);
-  font-size:13.5px!important;color:var(--ink)!important;
+  font-size:14px!important;color:var(--ink)!important;
 }
 html body .hs-st .about-near::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--book)}
 html body .hs-st .about-links{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
@@ -817,7 +817,7 @@ html body .hs-st,html body .about-pillar,html body .rv-s,html body .lx-types li,
    Legibility pass: minimum label sizes, comfortable line lengths, finger-sized taps
    ========================================================================== */
 /* small uppercase labels: 12.5px minimum (Arabic needs a little more) */
-html body .bf-m{font-size:13px!important}
+html body .bf-m{font-size:14px!important}
 html body .hs-st .about-near,html body p.about-near{font-size:14.5px!important}
 html body .hs-why .why-k{font-size:14px!important}
 html[dir=rtl] body .bf-m,
@@ -874,7 +874,7 @@ html body .info-contact .info-stores a{
 html body .info-contact .info-stores a:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
 html body .info-contact .info-stores strong{color:var(--ink)!important;font-family:var(--disp);font-weight:400;font-size:20px}
 html[dir=rtl] body .info-contact .info-stores strong{font-family:var(--ar)}
-html body .info-contact .info-stores span{color:var(--ink-2)!important;font-size:15px}
+html body .info-contact .info-stores span{color:var(--ink-2)!important;font-size:16px}
 html body .info-contact .info-mail{color:var(--ink-2)!important}
 @media (max-width:860px){
   html body .info-contact::before{width:100%;height:280px;inset-block:auto 0;
@@ -909,8 +909,8 @@ html body .lx-tel a{grid-column:2;justify-self:start}
 .lx-cc:first-child .ico{color:var(--wa)}
 .lx-cc b{font-family:var(--disp);font-weight:400;font-size:23px}
 html[dir=rtl] .lx-cc b{font-family:var(--ar)}
-.lx-cc span{color:var(--ink-2);font-size:15px}
-.lx-cc em{font-style:normal;font-weight:500;font-size:15.5px;margin-top:6px;font-variant-numeric:tabular-nums;word-break:break-all}
+.lx-cc span{color:var(--ink-2);font-size:16px}
+.lx-cc em{font-style:normal;font-weight:500;font-size:16px;margin-top:6px;font-variant-numeric:tabular-nums;word-break:break-all}
 html[dir=rtl] .lx-cc em{text-align:end}
 .lx-cc-book{background:linear-gradient(180deg,#fff,#F3F8FD)}
 @media (max-width:1000px){.lx-ccs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -939,7 +939,7 @@ html[dir=ltr] .oks-title{font-family:var(--disp)!important;font-weight:400!impor
 .oks input[type=range]:focus-visible{outline:2px solid var(--book);outline-offset:4px;border-radius:8px}
 .oks-times{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--ink-2);margin-bottom:14px}
 .oks-hint{margin:0!important;text-align:center;font-size:14px!important;color:var(--ink-2)}
-.oks-key{margin:6px 0 0!important;text-align:center;font-size:13.5px!important;color:var(--ink-2)}
+.oks-key{margin:6px 0 0!important;text-align:center;font-size:14px!important;color:var(--ink-2)}
 .lx-chips li::before{background:var(--book)!important}
 
 /* ---------- Scleral page: lens partners (EyePal, i-Shape) ---------- */
@@ -976,7 +976,7 @@ html body main section.lx-brands .lx-bask h3{font-family:var(--disp)!important;f
 .lx-aid{display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;border-radius:var(--r-card);background:#fff;border:1px solid var(--hair);box-shadow:var(--sh-1)}
 .lx-aid-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 html body main .lx-aid h3{font-family:var(--disp)!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;margin:0!important}
-.lx-aid-pow{flex:none;padding:6px 12px;border-radius:999px;background:#EEF4FB;color:var(--ink);font:600 15px/1.2 var(--sans);white-space:nowrap}
+.lx-aid-pow{flex:none;padding:6px 12px;border-radius:999px;background:#EEF4FB;color:var(--ink);font:600 16px/1.2 var(--sans);white-space:nowrap}
 html body main .lx-aid .lx-aid-type{margin:0;font-size:17px;font-weight:600;color:var(--ink);line-height:1.45}
 html body main .lx-aid .lx-aid-best{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:17px;line-height:1.55;color:var(--ink-2)}
 .lx-aid-best .mono{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.12em;color:var(--ink-2)}
@@ -997,7 +997,7 @@ html body main .info-contact p.info-mail a.lx-mail{color:var(--ink)!important}
 html body main .cz-dg .cz-dfig.lx-dfig-full{align-self:start;height:auto!important}
 html body main .cz-dg .cz-dfig.lx-dfig-full img{width:100%!important;height:auto!important;aspect-ratio:1600/1067!important;object-fit:cover!important;object-position:center!important}
 
-html body main .oks .oks-step,html body main .oks .oks-times span{font-size:13px!important}
+html body main .oks .oks-step,html body main .oks .oks-times span{font-size:14px!important}
 /* larger text: keep cards and quick links within bounds */
 .lx-aid-top{flex-wrap:wrap;min-width:0}
 .lx-aid-top h3{min-width:0;overflow-wrap:anywhere}

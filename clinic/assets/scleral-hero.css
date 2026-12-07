@@ -9,7 +9,7 @@
 .shx-media img,.shx-media video{object-fit:cover;object-position:70% center;display:block}
 
 .shx-caption{position:absolute;right:10px;bottom:10px;left:10px;z-index:2;margin:0;
-  font:500 15px/1.35 var(--sans);color:#fff;
+  font:500 16px/1.35 var(--sans);color:#fff;
   background:rgba(23,32,44,.72);padding:8px 12px;border-radius:12px;max-width:78%;margin-inline-start:auto}
 
 /* ---- scrim: desktop/tablet overlay only (hidden on the stacked mobile layout) ---- */
@@ -17,7 +17,7 @@
 
 /* ---- text column ---- */
 .shx-wrap{position:relative;z-index:2;background:#fff;padding:28px var(--gut-m,18px) 32px}
-.shx-eyebrow{display:inline-block;font:600 15px/1.2 var(--sans);
+.shx-eyebrow{display:inline-block;font:600 16px/1.2 var(--sans);
   letter-spacing:.1em;text-transform:uppercase;color:var(--moss,#24323E)}
 .shx-h1{font-size:clamp(30px,7.6vw,40px);line-height:1.1;margin:10px 0 0;color:var(--ink,#1D242B);max-width:14ch}
 .shx-sub{font-size:17px;line-height:1.55;color:var(--ink-2,#4A5560);margin:14px 0 24px;max-width:48ch}

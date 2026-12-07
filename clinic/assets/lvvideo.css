@@ -8,7 +8,7 @@
 /* the blind spot stays fixed while the view behind it is magnified */
 .lvz-spot{position:absolute;left:50%;top:40%;width:44%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,#05070a 0 58%,rgba(5,7,10,.92) 66%,rgba(5,7,10,0) 72%);z-index:1;pointer-events:none}
-.lvz-tag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:15px;line-height:1.2;font-weight:600;color:#fff;
+.lvz-tag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:16px;line-height:1.2;font-weight:600;color:#fff;
   background:rgba(23,32,44,.72);padding:6px 10px;border-radius:999px}
 .lvz-x{position:absolute;bottom:10px;inset-inline-start:10px;z-index:2;min-width:3.2em;text-align:center;
   font:700 20px/1 var(--sans);font-variant-numeric:tabular-nums;color:#fff;background:rgba(23,32,44,.72);
@@ -24,7 +24,7 @@
 @media (max-width:640px){
   .lvv{padding:8px 8px 12px}
   .lvz-panes{gap:4px}
-  .lvz-tag{top:6px;inset-inline-start:6px;font-size:13px;padding:4px 8px}
+  .lvz-tag{top:6px;inset-inline-start:6px;font-size:14px;padding:4px 8px}
   .lvz-x{bottom:6px;inset-inline-start:6px;font-size:16px;padding:5px 8px}
   .lvz-toggle{top:6px;inset-inline-end:6px;width:40px;height:40px}
 }

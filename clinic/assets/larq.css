@@ -62,7 +62,7 @@
 .pcard .ph img{padding:28px}
 .pcard h3{font-size:19px;font-weight:500}
 .pcard .tag{background:rgba(255,255,255,.92);font-weight:500;font-size:12.5px;letter-spacing:.04em}
-.benefit{background:transparent!important;padding:0;border-radius:0;font-weight:500;color:var(--ink-3,#5d6873)!important;font-size:13.5px}
+.benefit{background:transparent!important;padding:0;border-radius:0;font-weight:500;color:var(--ink-3,#5d6873)!important;font-size:14px}
 .pgrid{gap:clamp(20px,2.4vw,40px) clamp(16px,1.8vw,28px)}
 .tile{border-radius:6px;aspect-ratio:4/5}
 .cats{gap:clamp(12px,1.4vw,20px)}

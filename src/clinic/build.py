@@ -35,6 +35,7 @@ import care_copy  # noqa: E402
 import lens_brands  # noqa: E402
 import store_photos  # noqa: E402
 import booking_live  # noqa: E402
+import text_size  # noqa: E402
 import json  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
@@ -215,6 +216,7 @@ def main():
     no_clinic.patch_assets(os.path.join(OUT, 'assets'))
     care_copy.patch_assets(os.path.join(OUT, 'assets'))       # booking: "message or call" to confirm
     booking_live.patch_assets(os.path.join(OUT, 'assets'))    # live booking: sends requests, Dubai-time days
+    text_size.patch_assets(os.path.join(OUT, 'assets'))       # easier reading: 16px text, 14px labels
     fix_search_index(os.path.join(OUT, 'assets'))
     pages = {}
     for root, _, files in os.walk(SITE):

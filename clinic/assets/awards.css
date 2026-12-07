@@ -14,16 +14,16 @@
 .dhero .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-end-start-radius:48px}
 .hero-note{position:absolute;inset-inline-start:28px;bottom:28px;background:rgba(255,255,255,.95);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;font-size:14px;max-width:340px;box-shadow:0 14px 40px rgba(0,0,0,.18);color:var(--ink)}
 .hero-note img{position:static!important;width:56px!important;height:56px!important;border-radius:12px!important;object-fit:contain!important;background:#fff}
-.rating-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--ink-3,#5d6873);margin-top:28px}
+.rating-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--ink-3,#5d6873);margin-top:28px}
 /* Round photo shortcuts */
 .shortcuts{display:flex;gap:22px;justify-content:space-between;overflow-x:auto;padding:44px 0 8px;scrollbar-width:none}
-.shortcuts a{flex:0 0 auto;width:132px;text-align:center;font-size:15px;font-weight:600;color:var(--ink)}
+.shortcuts a{flex:0 0 auto;width:132px;text-align:center;font-size:16px;font-weight:600;color:var(--ink)}
 .shortcuts img{width:116px;height:116px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:4px solid #fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
 .shortcuts a:hover img,.shortcuts a:focus-visible img{box-shadow:0 0 0 2px var(--ink)}
-.shortcuts small{display:block;font-weight:400;color:var(--ink-3,#5d6873);font-size:13px}
+.shortcuts small{display:block;font-weight:400;color:var(--ink-3,#5d6873);font-size:14px}
 /* Lens cards with benefit tags */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.filters a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:var(--ink);background:#fff}
+.filters a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;color:var(--ink);background:#fff}
 .filters a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .bcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column}
@@ -56,7 +56,7 @@
 /* Sticky clinic booking bar (desktop) */
 .bookbar{position:sticky;bottom:0;z-index:25;background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
 .bookbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding-block:10px}
-.bookbar .t{font-size:15px;color:var(--ink-3,#5d6873)}.bookbar .t b{color:var(--ink);font-size:17px;display:block}
+.bookbar .t{font-size:16px;color:var(--ink-3,#5d6873)}.bookbar .t b{color:var(--ink);font-size:17px;display:block}
 .bookbar .ctas{display:flex;gap:10px;flex-wrap:nowrap}
 /* LARQ-style footer: clinic photo tile */
 .ftr .top{grid-template-columns:1.4fr repeat(4,minmax(0,1fr)) 1.1fr}
@@ -64,12 +64,12 @@
 .ftile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ftile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.65))}
 .ftile span{position:absolute;inset-inline-start:18px;bottom:18px;z-index:2;color:#fff;font-weight:600;font-size:19px}
-.ftile small{display:block;font-weight:400;font-size:13.5px;opacity:.85}
+.ftile small{display:block;font-weight:400;font-size:14px;opacity:.85}
 @media(max-width:1200px){.ftr .top{grid-template-columns:1.4fr repeat(4,minmax(0,1fr))}.ftile{display:none}}
 @media(max-width:900px){
  .dhero .g{grid-template-columns:1fr}.dhero .media{height:260px;min-height:0;order:-1}.dhero .media img{border-radius:0 0 0 32px}
  .dhero .txt{padding:28px 20px 36px}.dhero h1{font-size:40px}.dhero .lead{font-size:19px;margin:14px 0 22px}.hero-note{display:none}
- .shortcuts{justify-content:flex-start;gap:14px;padding:28px 0 0}.shortcuts a{width:92px;font-size:13px}.shortcuts img{width:84px;height:84px}
+ .shortcuts{justify-content:flex-start;gap:14px;padding:28px 0 0}.shortcuts a{width:92px;font-size:14px}.shortcuts img{width:84px;height:84px}
  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bcard{padding:12px}
  .pstory{min-height:520px}.pstory .in{grid-template-columns:1fr;padding:26px;gap:18px}
  .bookbar{display:none}.packs{grid-template-columns:1fr}
@@ -83,7 +83,7 @@ body{padding-bottom:0!important}
 @media (max-width:900px){
   .ftr .fcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 0 28px;margin-bottom:28px;border-bottom:1px solid var(--ftr-line)}
   .ftr .fpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;
-    border:1px solid currentColor;color:inherit;text-decoration:none;font-size:15px;letter-spacing:.01em;white-space:nowrap}
+    border:1px solid currentColor;color:inherit;text-decoration:none;font-size:16px;letter-spacing:.01em;white-space:nowrap}
   .ftr .fpill:first-child{background:var(--white,#fff);color:var(--ink,#1c242c);border-color:transparent}
   .ftr .fpill svg{width:18px;height:18px}
   .ftr .fpill:focus-visible{outline:2px solid currentColor;outline-offset:3px}

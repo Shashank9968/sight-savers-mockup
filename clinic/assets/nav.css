@@ -66,7 +66,7 @@
 .sdd-cta .sdd-t{font-weight:500;color:var(--book)}
 .sdd-cta .sdd-k{background:var(--book);border-color:var(--book);color:var(--on-dark)}
 .sdd-all{font-weight:500;margin-top:6px;border-top:1px solid var(--hair);border-radius:0 0 var(--r-sm) var(--r-sm)}
-.sdd-none{padding:14px 8px;color:var(--ink-2);font-size:15px}
+.sdd-none{padding:14px 8px;color:var(--ink-2);font-size:16px}
 
 /* ---------- 4 · search results page ---------- */
 .s-form{display:flex;gap:10px;margin-top:22px;max-width:760px}
