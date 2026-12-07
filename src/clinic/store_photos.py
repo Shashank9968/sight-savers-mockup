@@ -1,6 +1,7 @@
 """Real photos of our three stores (EN + AR), supplied by the store, in src/clinic/img/store-*.jpg.
 
-Each photo is cropped to 3:2, the shape of the photo slot on the store cards.
+BurJuman and DIP are cropped to 3:2, the shape of the photo slot on the store cards. Al Karama is the whole portrait
+photo (user choice, 2026-12-07): its card is taller, class ph-tall (clinic.css section 30).
 
   Stores page cards  -> each store card shows its own storefront (Al Karama no longer says "photo coming soon")
   Stores menu card   -> the BurJuman storefront, in place of the older, smaller copy of the same photo
@@ -12,7 +13,7 @@ import re
 
 T = '/theme/assets/img/'
 PHOTOS = {   # store id: (file, width, height, alt EN, alt AR)
-    'karama': ('store-karama.jpg', 1536, 1024, 'The Sight Savers Optics storefront in Al Karama.',
+    'karama': ('store-karama.jpg', 1026, 1260, 'The Sight Savers Optics storefront in Al Karama.',
                'واجهة متجر سايت سيفرز للبصريات في الكرامة'),
     'burjuman': ('store-burjuman.jpg', 1494, 996, 'The Sight Savers Optics storefront at BurJuman.',
                  'واجهة متجر سايت سيفرز للبصريات في برجمان'),
@@ -26,12 +27,16 @@ _CARD = re.compile(r'(<div class="s" id="(karama|burjuman|dip)">.*?<div class="s
 
 def _img(store, ar):
     f, w, h, alt_en, alt_ar = PHOTOS[store]
-    return (f'<img decoding="async" src="{T}{f}" width="{w}" height="{h}" alt="{alt_ar if ar else alt_en}" '
+    tall = ' class="ph-tall"' if h > w else ''
+    return (f'<img{tall} decoding="async" src="{T}{f}" width="{w}" height="{h}" alt="{alt_ar if ar else alt_en}" '
             'loading="lazy">')
 
 
 def _home_img(store, ar):
-    return _img(store, ar).replace('<img ', '<img class="gf-map gf-ph" ', 1)
+    img = _img(store, ar)
+    if img.startswith('<img class="ph-tall" '):
+        return img.replace('<img class="ph-tall" ', '<img class="gf-map gf-ph ph-tall" ', 1)
+    return img.replace('<img ', '<img class="gf-map gf-ph" ', 1)
 
 
 def apply(html, rel):

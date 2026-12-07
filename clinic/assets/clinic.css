@@ -640,6 +640,11 @@ html body .gf-store img.gf-ph:not(#_){display:block;width:100%;height:auto;aspec
 /* phones: the photo sits full width above the text (a narrow side column cut the signs off) */
 @media (max-width:560px){html body .gf-store:has(img.gf-ph):not(#_){grid-template-columns:1fr}
   html body .gf-store img.gf-ph:not(#_){height:auto;aspect-ratio:3/2}}   /* same shape as the photos: no sign cut off */
+/* Al Karama: the whole shopfront (a portrait photo), so its card is taller than the other two; cards keep their own height */
+html body .gf-sg:not(#_){align-items:start}
+html body .gf-store img.gf-ph.ph-tall:not(#_),html body .store-ph img.ph-tall:not(#_){aspect-ratio:1026/1260;height:auto}
+html body main .s[id] .store-ph:has(img.ph-tall):not(#_){aspect-ratio:auto}
+html body .s[id]:has(.ph-tall):not(#_){align-self:start}
 
 /* 31 · logo tagline "Best Optical Store": larger and easier to read (was 10-11px) */
 html body .brand-tag:not(#_){font-size:12px;letter-spacing:.07em}
