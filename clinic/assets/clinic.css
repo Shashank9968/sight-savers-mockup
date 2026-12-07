@@ -605,3 +605,22 @@ html[dir=rtl] body .act-go:not(#_){transform:scaleX(-1)}
 
 /* 26 · related cards: when a page has three (pages were merged), they fill the row */
 @media (min-width:900px){html body .sp-rels:not(:has(>:nth-child(4))):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* 27 · Vision care finder, "My child's short-sight keeps getting worse": the three options as a short list */
+html body .sv2-opts:not(#_){list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:8px}
+html body .sv2-opts li:not(#_){position:relative;padding-inline-start:22px;font-size:15px;line-height:1.5;color:var(--ink,#1D242B)}
+html body .sv2-opts li:not(#_)::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:8px;height:8px;
+  border-radius:50%;background:var(--pal-a)}
+html body .sv2-opts b:not(#_){font-weight:600}
+
+/* 28 · Frames & sunglasses: spectacle lens brands, logo tiles on white */
+html body .lb-grid:not(#_){list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+html body .lb-i:not(#_){display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px 18px;background:#fff;
+  border:1px solid #D6E4F5;border-radius:18px;text-align:center;box-shadow:0 10px 28px -22px rgba(37,100,184,.45)}
+html body .lb-logo:not(#_){height:72px;width:100%;display:grid;place-items:center}
+html body .lb-logo img:not(#_){max-height:72px;max-width:min(160px,100%);width:auto;height:auto;object-fit:contain}
+html body .lb-m:not(#_){font-size:14px;line-height:1.4;color:var(--ink-2,#4a5566)}
+@media (max-width:1000px){html body .lb-grid:not(#_){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){html body .lb-grid:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .lb-logo:not(#_){height:56px}html body .lb-logo img:not(#_){max-height:56px}
+  html body .lb-i:last-child:nth-child(odd):not(#_){grid-column:1/-1}}

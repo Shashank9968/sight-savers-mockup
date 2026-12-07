@@ -31,6 +31,8 @@ import no_clinic  # noqa: E402
 import contact_cards  # noqa: E402
 import merge  # noqa: E402
 import vision_care  # noqa: E402
+import care_copy  # noqa: E402
+import lens_brands  # noqa: E402
 import json  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
@@ -214,11 +216,15 @@ def main():
                 rel = os.path.relpath(os.path.join(root, f), SITE).replace(os.sep, '/')
                 pages[rel] = page(rel)
     done = merge.apply(pages)                                # fewer pages: merged topics, placeholder removed
+    done = {rel: lens_brands.apply(care_copy.apply(html, rel), rel)         # finder, vision therapy, no prices,
+            for rel, html in done.items()}                                  # spectacle lens brands
+    for rel, html in done.items():
+        care_copy.check(html, rel)
     for rel, html in done.items():
         write(rel, html)
     for rel, html in merge.stubs().items():                  # old addresses forward to the new sections
         open(os.path.join(OUT, rel), 'w', encoding='utf-8', newline='\n').write(html)
-    missing = wording.unused() + no_clinic.unused() + vision_care.unused()
+    missing = wording.unused() + no_clinic.unused() + vision_care.unused() + care_copy.unused()
     if missing:
         raise ValueError(f'wording: not found on any page: {missing}')
     print('built', len(done), 'pages into', OUT)

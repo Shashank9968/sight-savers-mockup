@@ -62,3 +62,12 @@ Award badge is a drawn laurel (no official You & Eye logo was published on eithe
 | assets/img/ocutech-falcon.jpg | Ocutech VES Falcon on glasses with its battery case, from the Cosmos theme (cosmos-v2.0.zip, Falcon-w-battery.png; Ocutech product photo), low vision page hero; assets/img/ocutech-falcon-760.jpg is a 4:3 crop for the related-page card |
 
 Brand campaign images belong to the brands. Confirm with each brand (or its distributor) that the store may use them before going live.
+
+| assets/img/lens-zeiss.svg | ZEISS logo, Wikimedia Commons "File:Zeiss logo.svg" (public domain: simple text logo) |
+| assets/img/lens-essilor.png | Essilor logo (eye mark), English Wikipedia "File:Essilor eye logo.png" (marked public domain) |
+| assets/img/lens-rodenstock.svg | Rodenstock logo, Wikimedia Commons "File:Rodenstock Logo.svg" (public domain: simple text logo) |
+| assets/img/lens-tokai.svg | Tokai Optical logo mark, from tokaiopt.jp (logo@20231023.svg, cropped to the TOKAI lens mark) |
+| assets/img/lens-nova.png | Nova logo, from novaeyewear.com (images/logo.png) |
+
+Lens brand logos are trademarks of their owners and are shown to name the lenses we offer. Confirm with each maker
+(or its distributor) that the store may use them before going live.

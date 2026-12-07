@@ -3,7 +3,7 @@
 - Coloured lenses   -> Contact lenses   #coloured       (the exam note and the Book button move into its section)
 - Scleral lenses    -> Keratoconus      #scleral        (what they are, the interactive figure, who they help,
                                                           the fitting steps, our lenses, the FAQs)
-- RevitalVision     -> Vision therapy   #revitalvision  (what it is, clinical results, the process, the FAQs)
+- RevitalVision     -> dropped: the address forwards to Vision therapy (vision_therapy.py rewrites that page)
 - Ortho-K           -> Myopia control   #ortho-k        (what it is, who it suits, the overnight simulator, details,
                                                           the fitting steps, the FAQs)
 - the "Coming soon" placeholder (page.html) is removed, with the menu and footer links that pointed to it.
@@ -17,20 +17,18 @@ import re
 MOVED = {                                   # removed page -> (page it now lives on, section id)
     'coloured': ('contact-lenses', 'coloured'),
     'scleral-lenses': ('keratoconus', 'scleral'),
-    'revitalvision': ('vision-therapy', 'revitalvision'),
     'ortho-k': ('myopia-control', 'ortho-k'),
 }
 GONE = 'page'                               # "Coming soon" placeholder -> home page
+DROPPED = {'revitalvision': 'vision-therapy'}   # removed page -> page its links and old address now open
 
 # source page -> (prefix for its ids, target section the moved ones follow, moved sections in order)
 SECTIONS = {
     'scleral-lenses': ('scl-', 'id="options"', ['id="what"', 'pr-sec', 'id="who"', 'h-proc', 'id="brands"']),
     'ortho-k': ('ok-', 'id="visit"', ['id="what"', 'id="signs"', 'id="vision"', 'id="detail"', 'id="visit"']),
-    'revitalvision': ('rv-', 'id="detail"', ['id="what"', 'id="benefits"', 'h-proc']),
 }
 
 _OK = '<span class="info-nb" dir="ltr">Ortho-K</span>'
-_RV = '<span class="info-nb" dir="ltr">RevitalVision</span>'
 # headings of moved sections that only made sense on their own page: source page -> {heading id: (EN, AR)}
 RETITLE = {
     'ortho-k': {'h-what': ('Ortho-K overnight lenses', f'عدسات {_OK} الليلية'),
@@ -39,9 +37,7 @@ RETITLE = {
                 'h-visit': ('Your Ortho-K fitting, step by step', f'تركيب عدسات {_OK}، خطوة بخطوة')},
 }
 # small label above a moved heading: source page -> {heading id: (EN, AR)}
-EYEBROW = {
-    'revitalvision': {'h-what': ('RevitalVision', _RV)},
-}
+EYEBROW = {}
 
 # page titles and headings of the pages that now hold two topics
 TITLES = {
@@ -49,8 +45,6 @@ TITLES = {
                     'القرنية المخروطية والعدسات السكليرالية في دبي · Sight Savers Optics'),
     'myopia-control': ('Myopia control & Ortho-K in Dubai · Sight Savers Optics',
                        'السيطرة على قصر النظر وعدسات Ortho-K في دبي · Sight Savers Optics'),
-    'vision-therapy': ('Vision therapy & RevitalVision · Sight Savers Optics',
-                       'العلاج البصري و RevitalVision · Sight Savers Optics'),
 }
 H1 = {
     'myopia-control': ('Myopia control &amp; <em>Ortho-K</em>.', f'السيطرة على قصر النظر و<em>{_OK}</em>.'),
@@ -207,6 +201,7 @@ def _titles(html, key, ar):
 
 
 _LINK = re.compile(r'(href=")((?:/ar/|/)?)(' + '|'.join(map(re.escape, MOVED)) + r')\.html(?:#[^"]*)?"')
+_DROP = re.compile(r'(href=")((?:/ar/|/)?)(' + '|'.join(map(re.escape, DROPPED)) + r')\.html(?:#[^"]*)?"')
 _GONE_LI = re.compile(r'<li><a href="(?:/ar/|/)?' + GONE + r'\.html[^"]*">[^<]*</a></li>')
 _GONE_A = re.compile(r'<a href="(?:/ar/|/)?' + GONE + r'\.html[^"]*">[^<]*</a>')
 
@@ -214,6 +209,7 @@ _GONE_A = re.compile(r'<a href="(?:/ar/|/)?' + GONE + r'\.html[^"]*">[^<]*</a>')
 def relink(html):
     """Links to a removed page -> its new section; links to the placeholder page are dropped."""
     html = _LINK.sub(lambda m: f'{m.group(1)}{m.group(2)}{MOVED[m.group(3)][0]}.html#{MOVED[m.group(3)][1]}"', html)
+    html = _DROP.sub(lambda m: f'{m.group(1)}{m.group(2)}{DROPPED[m.group(3)]}.html"', html)
     html = _GONE_A.sub('', _GONE_LI.sub('', html))
     html = re.sub(r'<nav class="legal"[^>]*></nav>', '', html)
     if re.search(r'href="(?:/ar/|/)?' + GONE + r'\.html', html):
@@ -246,6 +242,8 @@ def apply(pages):
             target = _coloured(target, source, ar) if src == 'coloured' else _move(target, source, src, ar)
             out[prefix + dst + '.html'] = target
         out.pop(prefix + GONE + '.html')
+        for src in DROPPED:
+            out.pop(prefix + src + '.html')
         for key in TITLES.keys() | H1.keys():
             out[prefix + key + '.html'] = _titles(out[prefix + key + '.html'], key, ar)
     for rel, html in out.items():
@@ -264,6 +262,7 @@ def stubs():
         dirs = ' dir="rtl"' if ar else ''
         moves = {src: f'{dst}.html#{anchor}' for src, (dst, anchor) in MOVED.items()}
         moves[GONE] = 'index.html'
+        moves.update({src: f'{dst}.html' for src, dst in DROPPED.items()})
         for src, url in moves.items():
             out[prefix + src + '.html'] = (
                 f'<!DOCTYPE html>\n<html lang="{lang}"{dirs}><head><meta charset="utf-8">'
@@ -280,4 +279,6 @@ def fix_index(data):
     def url(u):
         m = re.fullmatch(r'((?:ar/)?)(' + '|'.join(map(re.escape, MOVED)) + r')\.html(?:#.*)?', u or '')
         return f'{m.group(1)}{MOVED[m.group(2)][0]}.html#{MOVED[m.group(2)][1]}' if m else u
-    return {**data, 'docs': [{**d, 'url': url(d.get('url'))} if 'url' in d else d for d in data['docs']]}
+    dropped = re.compile(r'(?:ar/)?(?:' + '|'.join(map(re.escape, DROPPED)) + r')\.html(?:#.*)?')
+    docs = [d for d in data['docs'] if not dropped.fullmatch(d.get('url') or '')]
+    return {**data, 'docs': [{**d, 'url': url(d.get('url'))} if 'url' in d else d for d in docs]}

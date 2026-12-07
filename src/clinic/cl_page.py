@@ -25,6 +25,8 @@ TEXT = {
             ('toric', 'Toric (astigmatism)', 'Made to correct astigmatism, when a standard lens isn’t enough.'),
             ('multifocal', 'Multifocal', 'For seeing both near and far, when reading starts to need a different power.'),
             ('', 'Coloured', 'With or without power. Try them in store so the colour and fit are right.'),
+            ('prosthetic', 'Prosthetic', 'Custom-tinted lenses that match the other eye, to cover a scarred, injured or '
+             'discoloured eye.'),
         ],
         'cmp_h': 'Daily or monthly?',
         'cmp_lead': 'Both correct your sight. The difference is how long each lens lasts and how you look after it.',
@@ -75,6 +77,8 @@ TEXT = {
             ('toric', 'توريك (استجماتيزم)', 'مصمّمة لتصحيح الاستجماتيزم، عندما لا تكفي العدسة القياسية.'),
             ('multifocal', 'متعددة البؤر', 'للرؤية القريبة والبعيدة، عندما تبدأ القراءة تحتاج إلى قوة مختلفة.'),
             ('', 'ملونة', 'بدرجة أو من دون درجة. جرّبها في الفرع حتى يكون اللون والملاءمة مناسبين.'),
+            ('prosthetic', 'تعويضية', 'عدسات ملوّنة حسب الطلب تطابق العين الأخرى، لتغطية عين بها ندبة أو إصابة أو '
+             'تغيّر في اللون.'),
         ],
         'cmp_h': 'يومية أم شهرية؟',
         'cmp_lead': 'كلاهما يصحّح النظر. الفرق في مدة استخدام العدسة وطريقة العناية بها.',
