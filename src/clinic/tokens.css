@@ -4,14 +4,20 @@
    names a font directly, so nothing can quietly override these. */
 
 /* ---- typefaces (files in assets/fonts) ---- */
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+/* Headings: Cormorant Garamond Italic (SIL OFL, files and licence in src/clinic/fonts). Every heading uses the
+   italic letterforms, so the italic files are declared for both styles (no extra slant on <em> in a heading).
+   The face is light by nature: theme weights up to 449 use the 600 file, 450 and up the 700 file.
+   size-adjust makes up for its small lowercase so headings read at the size the layout was designed for. */
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:100 449;font-style:normal;font-display:swap;size-adjust:110%}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-700-italic.woff2) format("woff2");font-weight:450 900;font-style:normal;font-display:swap;size-adjust:110%}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:100 449;font-style:italic;font-display:swap;size-adjust:110%}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-700-italic.woff2) format("woff2");font-weight:450 900;font-style:italic;font-display:swap;size-adjust:110%}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 /* IBM Plex Sans Arabic is declared in fonts.css */
 
 html:root{
   /* Latin text uses the first font; Arabic letters fall through to IBM Plex Sans Arabic */
-  --font-heading:"Fraunces","IBM Plex Sans Arabic",Georgia,serif;
+  --font-heading:"Cormorant Garamond","IBM Plex Sans Arabic",Georgia,serif;
   --font-text:"Instrument Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-ar:"IBM Plex Sans Arabic","Instrument Sans",Tahoma,sans-serif;
   /* the names the theme's stylesheets use (small labels, --mono, use the text font) */

@@ -78,6 +78,9 @@ def copy_assets():
         f.write(credits)
     for name in os.listdir(os.path.join(HERE, 'img')):               # our own images (Eaglet cut-out, brand photos)
         shutil.copy2(os.path.join(HERE, 'img', name), os.path.join(dst, 'img', name))
+    for name in os.listdir(os.path.join(HERE, 'fonts')):             # heading font, Cormorant Garamond (SIL OFL)
+        shutil.copy2(os.path.join(HERE, 'fonts', name),
+                     os.path.join(dst, 'fonts', 'OFL-cormorant.txt' if name == 'OFL.txt' else name))
 
 
 def read(path):

@@ -32,3 +32,8 @@ Lens brand logos are trademarks of their owners and are shown to name the lenses
 | assets/img/store-dip.jpg | Photo of our Dubai Investment Park store, supplied by Sight Savers Optics (cropped to 3:2) |
 
 The posters seen inside the stores (ZEISS, Police, BOSS and others) belong to the brands.
+
+## Heading font
+
+Cormorant Garamond Italic (600 and 700), by the Cormorant Project Authors, under the SIL Open Font License 1.1
+(assets/fonts/OFL-cormorant.txt). Files from Fontsource (latin subset), served from the site itself.
