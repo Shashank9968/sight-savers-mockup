@@ -12,7 +12,7 @@ import re
 
 T = '/theme/assets/img/'
 PHOTOS = {   # store id: (file, width, height, alt EN, alt AR)
-    'karama': ('store-karama.jpg', 1026, 684, 'The Sight Savers Optics storefront in Al Karama.',
+    'karama': ('store-karama.jpg', 1536, 1024, 'The Sight Savers Optics storefront in Al Karama.',
                'واجهة متجر سايت سيفرز للبصريات في الكرامة'),
     'burjuman': ('store-burjuman.jpg', 1494, 996, 'The Sight Savers Optics storefront at BurJuman.',
                  'واجهة متجر سايت سيفرز للبصريات في برجمان'),
