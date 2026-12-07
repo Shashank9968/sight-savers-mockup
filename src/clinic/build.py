@@ -201,7 +201,7 @@ def write(rel, html):
 
 def fix_search_index(assets):
     path = os.path.join(assets, 'search-index.json')
-    data = vision_care.fix_index(merge.fix_index(json.load(open(path, encoding='utf-8'))))
+    data = care_copy.fix_index(vision_care.fix_index(merge.fix_index(json.load(open(path, encoding='utf-8')))))
     json.dump(data, open(path, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 
 

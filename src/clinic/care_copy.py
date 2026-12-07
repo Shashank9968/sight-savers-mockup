@@ -80,6 +80,13 @@ PAIRS = [
     # menu (home page topic switcher rail)
     ('>RevitalVision therapy</a></li>', '>Vision therapy</a></li>'),
     ('>علاج RevitalVision</a></li>', '>العلاج البصري</a></li>'),
+    # header Book button (Arabic): a space between "احجز" and "زيارة", like "Book a visit"
+    ('احجز<span class="t">زيارة</span>', 'احجز<span class="t">&nbsp;زيارة</span>'),
+    # home page FAQ "How do I book?": no phone number in the text, no "confirmed on WhatsApp"
+    ('Book online, or message us on WhatsApp at +971 56 710 3775. We confirm every request on WhatsApp.',
+     'Book online, or message us on WhatsApp.'),
+    ('احجز عبر الموقع، أو راسلنا عبر واتساب على <span dir="ltr">+971 56 710 3775</span>. نؤكّد كل طلب عبر واتساب.',
+     'احجز عبر الموقع، أو راسلنا عبر واتساب.'),
     # Vision therapy page: about eye exercises and prisms
     ('RevitalVision: a home-based training programme of about 3 months, for lazy eye (amblyopia) and sight where '
      'faint details are hard to see.',
@@ -124,6 +131,10 @@ _VT = ('Often helped by <a href="{up}vision-therapy.html">vision therapy</a>: ey
        'على العمل معاً. وسيؤكّد أخصائي البصريات ما يناسبك.')
 
 
+# "Every request is confirmed on WhatsApp" and its Arabic versions
+_CONFIRMED = re.compile(r'\s*(?:Every request is confirmed on WhatsApp\.|We confirm every request on WhatsApp\.|'
+                        r'[^\s.<>"]+ كل طلب عبر واتساب\.)')        # AR: any verb (نؤكد / يُؤكَّد, marks in any order)
+
 def _note(item, text):
     """The "Often helped by" note of one finder answer (details#item) -> text."""
     def fix(m, ar):
@@ -143,6 +154,10 @@ PATTERNS = [
     # home page: the RevitalVision row of the services list goes (vision therapy has its own row)
     (re.compile(r'<li><a class="cz-sv[^"]*" href="[^"]*vision-therapy\.html">(?:(?!</li>).)*RevitalVision'
                 r'(?:(?!</li>).)*</li>', re.S), lambda m, ar: ''),
+    # home page collection tiles (contact lenses, coloured lenses, Ray-Ban …): no 01–06 numbers
+    (re.compile(r'(<span class="col-x">)<span class="mono">\d\d</span>'), lambda m, ar: m.group(1)),
+    # no "Every request is confirmed on WhatsApp" line (home page, booking page and its description)
+    (_CONFIRMED, lambda m, ar: ''),
     # home page eye test cards: no prices
     (re.compile(r'<b(?: class="hq-np")?>(?:AED \d+|Price on request|السعر عند الطلب)</b>'), lambda m, ar: ''),
 ]
@@ -237,6 +252,8 @@ def check(html, rel):
         raise ValueError(f'{rel}: RevitalVision left: {html[max(0, i - 80):i + 40]!r}')
     if re.search(r'\bAED \d|Price on request|السعر عند الطلب', html):
         raise ValueError(f'{rel}: eye test price left')
+    if _CONFIRMED.search(html):
+        raise ValueError(f'{rel}: "confirmed on WhatsApp" line left')
     if 'contact-lenses.html#prosthetic' not in html:
         raise ValueError(f'{rel}: no Prosthetic lenses link in the menu')
 
@@ -244,3 +261,10 @@ def check(html, rel):
 def unused():
     return ([PAIRS[i][0][:60] for i in range(len(PAIRS)) if i not in _used]
             + [PATTERNS[k][0].pattern[:60] for k in range(len(PATTERNS)) if ('p', k) not in _used])
+
+
+def fix_index(data):
+    """Search box text: no "confirmed on WhatsApp" line either."""
+    def doc(d):
+        return {k: (_CONFIRMED.sub('', v) if isinstance(v, str) else v) for k, v in d.items()}
+    return {**data, 'docs': [doc(d) for d in data['docs']]}
