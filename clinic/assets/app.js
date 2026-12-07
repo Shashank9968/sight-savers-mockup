@@ -161,7 +161,7 @@ if(pdp){
   const mark=(el,bad)=>{el.classList.toggle('err',bad);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');};
   form.addEventListener('change',e=>{if(e.target.matches('.sel.err')&&e.target.value)mark(e.target,false);});
   form.addEventListener('submit',e=>{
-    e.preventDefault();let first=null;const fail=(el,k,msg)=>{if(!first)first=el;if(k)errs(k).textContent=msg;};
+    e.preventDefault();setSlots();let first=null;const fail=(el,k,msg)=>{if(!first)first=el;if(k)errs(k).textContent=msg;};
     $$('.ferr',form).forEach(x=>x.textContent='');
     if(!care){
       const rows=diff()?['R','L']:['R'];
@@ -212,8 +212,28 @@ if(bk){
   const txt=el=>el?strip(el.closest('label').querySelector('h3, b')?el.closest('label').querySelector('h3').innerHTML:el.value):'';
   const dayTxt=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});};
   const pre=(n,v)=>{const r=v&&bk.querySelector(`input[name="${n}"][value="${v}"]`);if(r&&!r.disabled)r.checked=true;};
+  /* BD-17: days from today in Dubai (UTC+4 all year, no DST), so the list never shows past days whatever the browser's timezone. */
+  const dxb=()=>{const d=new Date(Date.now()+4*36e5);return{day:d.toISOString().slice(0,10),hm:d.toISOString().slice(11,16)};};
+  const daysEl=$('[data-days]',bk),slotsEl=$('.slots',bk);
+  if(daysEl){
+    const WD=AR?['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MO=AR?['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const t0=new Date(dxb().day+'T00:00:00Z'),ds=[];
+    for(let i=0;i<14;i++)ds.push(new Date(t0.getTime()+i*864e5));
+    daysEl.innerHTML=ds.map(d=>`<label><input class="sr" type="radio" name="day" value="${d.toISOString().slice(0,10)}"><span class="mono">${WD[d.getUTCDay()]}</span><b>${d.getUTCDate()}</b></label>`).join('');
+    const ml=d=>MO[d.getUTCMonth()]+' '+d.getUTCFullYear(),a=ml(ds[0]),z=ml(ds[13]);
+    $('[data-month]',bk).textContent=a===z?a:a+' – '+z;
+  }
+  const note=document.createElement('p');note.className='small muted';note.hidden=true;note.textContent=AR?'لا توجد أوقات متاحة اليوم. يُرجى اختيار يوم آخر.':'No times left today. Please choose another day.';
+  if(slotsEl)slotsEl.after(note);
+  function setSlots(){// on today, a slot is gone once its start time has passed in Dubai
+    const n=dxb(),dy=S('day'),today=!!dy&&dy.value===n.day;let left=0;
+    $$('input[name=slot]',bk).forEach(r=>{const off=today&&r.value<=n.hm;r.disabled=off;if(off)r.checked=false;else left++;});
+    note.hidden=!(today&&!left);
+  }
   const ALIAS={scleral:'kc',keratoconus:'kc',rv:'vt',revital:'vt',revitalvision:'vt','vision-therapy':'vt',ortho:'ok','ortho-k':'ok',orthok:'ok',myopia:'myo',lowvision:'lv','low-vision':'lv',contacts:'cl',fitting:'cl',frames:'fit',sunglasses:'fit'};pre('svc',ALIAS[(Q.get('s')||'').toLowerCase()]||Q.get('s'));pre('store',Q.get('store'));pre('day',Q.get('d'));
   function upd(){
+    setSlots();
     const sv=S('svc'),st=S('store'),dy=S('day'),sl=S('slot');
     const svT=sv?strip(sv.closest('label').querySelector('h3').innerHTML):'';const stT=st?strip(st.closest('label').querySelector('h3').innerHTML):'';
     $('[data-sum="svc"]').innerHTML=sv?esc(svT)+'<br><span class="small muted">'+esc((()=>{const meta=sv.closest('label').querySelector('.meta');const parts=meta?Array.from(meta.children).map(x=>x.textContent.trim()).filter(Boolean):[];return parts.join(' · ');})())+'</span>':'Not chosen yet';
@@ -238,24 +258,49 @@ if(bk){
     const msgs=[];
     if(!nm.value.trim()){mark(nm,true);msgs.push((AR?'أدخل اسمك.':'Enter your name.'));if(!first)first=nm;}else mark(nm,false);
     if(!telOk(tel.value)){mark(tel,true);msgs.push((AR?'أدخل رقم هاتف متحرك إماراتي، مثل 050 123 4567.':'Enter a UAE mobile number, e.g. 050 123 4567.'));if(!first)first=tel;}else mark(tel,false);
-    if(em.value&&!/^\S+@\S+\.\S+$/.test(em.value)){mark(em,true);msgs.push((AR?'تحقق من البريد الإلكتروني، أو اتركه فارغاً.':'Check the email address, or leave it empty.'));if(!first)first=em;}else mark(em,false);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){mark(em,true);msgs.push((AR?'أدخل بريدك الإلكتروني، مثل name@example.com.':'Enter your email address, e.g. name@example.com.'));if(!first)first=em;}else mark(em,false);
     E('details').textContent=msgs.join(' ');
     if(first){$('[data-err="all"]').textContent=(AR?'يُرجى إكمال الخطوات المحددة.':'Please complete the highlighted steps.');first.focus();return;}
-    const ref='SSO-'+String(Math.floor(1000+Math.random()*9000));
+    /* BD-14: send for real; success only after an OK from the WordPress handler or FormSubmit. No reference number. */
     const sv=strip(S('svc').closest('label').querySelector('h3').innerHTML),st=strip(S('store').closest('label').querySelector('h3').innerHTML);
     const when=dayTxt(S('day').value)+', '+S('slot').value;
-    const cmsg='Hello Sight Savers Optics, I have a question about my appointment request '+ref+' ('+sv+', '+st+', '+when+').';
-    const cf=$('[data-confirm]');
-    const fn=esc(nm.value.trim().split(' ')[0]);
-    cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب · المرجع ${ref}</span><h2>تم إرسال طلب موعدك.</h2>
-      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.</p>
-      <p>يُرجى الاحتفاظ بالرقم المرجعي <b dir="ltr">${ref}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
+    const cmsg='Hello Sight Savers Optics, I have a question about my appointment request ('+sv+', '+st+', '+when+').';
+    const cf=$('[data-confirm]'),errAll=$('[data-err="all"]'),btns=$$('button[form="bkf"],#bkf [type=submit]');
+    const fn=esc(nm.value.trim().split(' ')[0]),mail=em.value.trim();
+    const busy=b=>btns.forEach(x=>{x.disabled=b;if(b)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy');});
+    const f={name:nm.value.trim(),email:mail,tel:tel.value.trim(),svc:S('svc').value,store:S('store').value,day:S('day').value,slot:S('slot').value,
+      lang:$('#f-lang').value,notes:$('#f-notes').value.trim(),remind:bk.elements.remind.checked?'yes':'no',_honey:bk.elements._honey.value};
+    const NO=AR?'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.':'Sorry, we could not send your request. Please try again, or book on WhatsApp.';
+    const WPB=window.SSO_WP&&window.SSO_WP.book;let req;
+    busy(true);errAll.textContent='';
+    if(WPB){
+      req=fetch(WPB.url,{method:'POST',credentials:'same-origin',body:new URLSearchParams(Object.assign({action:'sso_book',_wpnonce:WPB.nonce,page_lang:AR?'ar':'en'},f))})
+        .then(r=>r.json()).then(j=>{if(!j||j.success!==true)throw {m:j&&j.data&&j.data.msg};});
+    }else{
+      // BD-15: phone, WhatsApp and Google Maps link as on the stores pages; the address is the store card's own line.
+      const SP={karama:['+971 4 396 6633','+971 56 710 3775','https://www.google.com/maps/search/?api=1&query=Sight+Savers+Optics+Al+Karama+Dubai'],burjuman:['+971 4 264 3777','+971 50 710 3674','https://www.google.com/maps/search/?api=1&query=Sight+Savers+Optics+BurJuman+Dubai'],dip:['+971 4 320 5924','+971 50 147 2852','https://www.google.com/maps/search/?api=1&query=Sight+Savers+Optics+Dubai+Investment+Park+Dubai']}[f.store];
+      const adr=strip(S('store').closest('label').querySelector('p').innerHTML);
+      const arWhen=new Date(f.day+'T12:00:00').toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'، '+f.slot;
+      const L='\u200E';// keeps "+971 …" in order inside Arabic plain text
+      const auto=AR
+        ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا عبر الهاتف أو واتساب لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يفتح يومياً\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
+        :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will contact you by phone or WhatsApp to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
+      req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({name:f.name,email:f.email,phone:f.tel,service:sv,store:st,preferred_time:when,language:f.lang,notes:f.notes,whatsapp_reminder:f.remind,
+          page:AR?'Arabic booking page':'English booking page',_subject:'Booking request: '+sv+' at '+st,_template:'table',_captcha:'false',_honey:f._honey,_autoresponse:auto})})
+        .then(r=>r.json()).then(j=>{if(String(j&&j.success)!=='true')throw {};});
+    }
+    req.then(()=>{
+    cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب</span><h2>تم إرسال طلب موعدك.</h2>
+      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا عبر الهاتف أو واتساب لتأكيد الموعد.</p>
+      <p>أرسلنا رسالة بتفاصيل طلبك إلى <b dir="ltr">${esc(mail)}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">راسلنا عبر واتساب بخصوص هذا الطلب</a><a class="btn btn-line" href="index.html">العودة إلى الصفحة الرئيسية</a></div>`
-    :`<span class="mono">Request sent · ref ${ref}</span><h2>Your appointment request has been sent.</h2>
-      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will message or call you to confirm the time.</p>
-      <p>Please keep your reference <b>${ref}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
+    :`<span class="mono">Request sent</span><h2>Your appointment request has been sent.</h2>
+      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will contact you by phone or WhatsApp to confirm the time.</p>
+      <p>We’ve emailed the details of your request to <b>${esc(mail)}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
     bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);
+    }).catch(e=>{busy(false);errAll.textContent=(e&&e.m)||NO;});
   });
 }
 })();
