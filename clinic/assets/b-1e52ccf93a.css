@@ -24,7 +24,8 @@ a.hq-chip{text-decoration:none}
 .sv2-scl .sv2-ph img{object-position:68% 30%}
 .sv2-scl .sv2-cta{margin-top:28px}.sv2-scl .sv2-cta .btn{white-space:nowrap}
 .sv2-brand{display:flex;align-items:center;gap:16px;margin:24px 0 0;font-size:16px;line-height:1.5;color:#4A5560;max-width:52ch}
-.ep-logo{display:block;height:56px;width:auto;flex:none}
+.ep-logo{display:block;height:110px;width:auto;max-width:100%;flex:none}
+@media(max-width:480px){.sv2-brand{flex-wrap:wrap}}
 .lx-bcard:has(.ep-logo) .lx-bext{min-height:48px}
 
 /* BD-12c: Contact lenses / Vision care hero chips switch the rail; their tiles reuse .hq-cat */
@@ -41,6 +42,9 @@ body.h17 .xq-glass .hq-chip[aria-expanded=true],body.hiq .xq-glass .hq-chip[aria
 .hq-x bdi{white-space:nowrap}
 .hq-x{min-height:330px}
 .hq-x img[src*="scleral-s1"]{object-position:72% 8%}
+/* Contact lenses row has five cards: 3+2 on tablet (6-col grid), one row of 5 on wide desktop; phones keep the scroll strip */
+@media (min-width:761px){.hq-row[data-k=cl]{grid-template-columns:repeat(6,minmax(0,1fr))}.hq-row[data-k=cl]>.hq-x{grid-column:span 2}.hq-row[data-k=cl]>.hq-x:nth-child(n+4){grid-column:span 3}}
+@media (min-width:1280px){.hq-row[data-k=cl]{grid-template-columns:repeat(5,minmax(0,1fr))}.hq-row[data-k=cl]>.hq-x,.hq-row[data-k=cl]>.hq-x:nth-child(n+4){grid-column:auto}}
 @media (max-width:760px){.hq-row[data-k=cl] .hq-x{min-height:390px}}
 .hq-x img[src*="img_boy"]{object-position:50% 46%}
 
