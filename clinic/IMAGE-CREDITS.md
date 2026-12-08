@@ -86,3 +86,26 @@ The posters seen inside the stores (ZEISS, Police, BOSS and others) belong to th
 
 Cormorant Garamond Italic (600 and 700), by the Cormorant Project Authors, under the SIL Open Font License 1.1
 (assets/fonts/OFL-cormorant.txt). Files from Fontsource (latin subset), served from the site itself.
+
+## BD-12b (Dec 8 2026)
+
+| File | Source |
+|---|---|
+| assets/img/eyepal-logo.png | EyePal logo (genuine, not redrawn; transparent margin trimmed, resized), from the distributor Cosmos Enterprises: https://cosmosenterprises.in/wp-content/themes/cosmos-theme/eyepal.png (used on https://cosmosenterprises.in/eyepal-mini-scleral-lenses/). Trademark of its owner; confirm use with EyePal or its distributor before going live. |
+| assets/opt/img_scleral-s1-*.webp | Owner-supplied scleral story photo `assets/story/s1-with.jpg` (Sight Savers Optics), converted to webp |
+
+## BD-12f: lens maker photos, Ophthalmic lenses page (Dec 8 2026)
+
+| File | Source |
+|---|---|
+| assets/img/lensmaker-zeiss-640.jpg / .webp | ZEISS: photo from https://www.zeiss.com/vision-care/en/need-new-lenses/smartlife-single-vision-lenses.html (image https://www.zeiss.com/vision-care/en/need-new-lenses/smartlife-single-vision-lenses/_jcr_content/root/container_909539510/genericthirdpartyhtm/app.code.file/images/JPG/StageModule_Photo_Singlevision_1440x610@2x.jpg), cropped to 4:5 and resized. Photo taken from the maker's own website; confirm permission with the maker before going live. |
+| assets/img/lensmaker-essilor-640.jpg / .webp | Essilor: photo from https://www.essilor.com/ae-en/ (image https://media.essilor.com/cms/caas/v1/media/31748/data/abda680b0894f28f2a2fe9a7650a0dd6/pic1.jpg), cropped to 4:5 and resized. Photo taken from the maker's own website; confirm permission with the maker before going live. |
+| assets/img/lensmaker-rodenstock-640.jpg / .webp | Rodenstock: photo from https://www.rodenstock.com/company/press/big-exact-sensitive-fp (image https://www.rodenstock.com/dam/jcr:6076056a-4322-4794-acb0-22307103777e/Rodenstock_BIG%20EXACT%20Sensitive_FP_5.jpg), cropped to 4:5 and resized. Photo taken from the maker's own website; confirm permission with the maker before going live. |
+| assets/img/lensmaker-tokai-640.jpg / .webp | Tokai: photo from https://www.tokaiopt.com/en/eyecaredesign/ (image https://www.tokaiopt.com/en/wp-content/themes/tokaiopt2023en/img/lp/ecd_blc05.jpg), cropped to 4:5 and resized. Photo taken from the maker's own website; confirm permission with the maker before going live. |
+| assets/img/lensmaker-nova-640.jpg / .webp | Nova: photo from https://www.novaeyewear.com/ (image https://www.novaeyewear.com/static/frontend/Nova/Novaeyewear/en_US/images/WEBP/eye_img.webp), cropped to 4:5 and resized. Photo taken from the maker's own website; confirm permission with the maker before going live. |
+
+## BD-12g: home "Optical frames" tile (Dec 8 2026)
+
+| File | Source |
+|---|---|
+| assets/img/blackfin-frames-720.jpg | Blackfin: photo from Blackfin's website, https://www.blackfin.eu/en-us/ (image https://data.hc.blackfin.eu/data_headers_web/1/default/HEADER1024x1366pixel_40.jpg), resized. Taken from the brand's own website; confirm permission with Blackfin before going live. Replaces assets/img/redframes.jpg on that tile. |
