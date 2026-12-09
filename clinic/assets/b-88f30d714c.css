@@ -25,9 +25,12 @@ a.hq-chip{text-decoration:none}
 .sv2-scl .sv2-ph img{object-position:68% 30%}
 .sv2-scl .sv2-cta{margin-top:28px}.sv2-scl .sv2-cta .btn{white-space:nowrap}
 .sv2-brand{display:flex;align-items:center;gap:16px;margin:24px 0 0;font-size:16px;line-height:1.5;color:#4A5560;max-width:52ch}
-.ep-logo{display:block;height:110px;width:auto;max-width:100%;flex:none}
+.ep-logo{display:block;width:291px;height:auto;max-width:100%;flex:none}
+@media (max-width:600px){.ep-logo{width:250px}}
 @media(max-width:480px){.sv2-brand{flex-wrap:wrap}}
 .lx-bcard:has(.ep-logo) .lx-bext{min-height:48px}
+.az-box{display:block;width:100%;max-width:400px;height:auto;margin:4px 0;mix-blend-mode:multiply}
+.lx-bcard:has(.az-box) .lx-bext{min-height:48px}
 
 /* BD-12g: language toggle reads English / العربية, bold, always fully opaque, no hover tint */
 html body .hdr .info-lang:not(#_){opacity:1}
