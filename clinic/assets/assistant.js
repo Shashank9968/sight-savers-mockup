@@ -10,7 +10,7 @@
   if (!A || document.getElementById('sso-assist')) return;
   var AR = A.lang === 'ar';
   var T = AR ? {
-    open: 'المساعد: الحجز والمساعدة', close: 'إغلاق', sub: 'أفضل متجر بصريات',
+    open: 'المساعد: الحجز والمساعدة', close: 'إغلاق',
     menu: ['احجز فحص نظر', 'إيجاد فرع', 'الخدمات', 'العدسات اللاصقة', 'اتصل بنا'],
     back: 'رجوع', main: 'القائمة الرئيسية',
     qSvc: 'ما الخدمة التي تودّ حجزها؟', qStore: 'أي فرع تودّ زيارته؟', qDay: 'أي يوم يناسبك؟', qTime: 'أي وقت يناسبك يوم ',
@@ -39,7 +39,7 @@
     WD: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], WDL: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     MO: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], comma: '، '
   } : {
-    open: 'Assistant: booking and help', close: 'Close', sub: 'Best Optical Store',
+    open: 'Assistant: booking and help', close: 'Close',
     menu: ['Book an eye test', 'Find a store', 'Services', 'Contact lenses', 'Contact us'],
     back: 'Back', main: 'Main menu',
     qSvc: 'Which service would you like to book?', qStore: 'Which store would you like to visit?', qDay: 'Which day suits you?', qTime: 'What time suits you on ',
@@ -99,7 +99,7 @@
   var launch = h('button', { type: 'button', class: 'sa-launch', 'aria-expanded': 'false', 'aria-controls': 'sa-panel', 'aria-label': T.open, hidden: true },
     '<svg class="sa-i-chat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8 10.5h8M8 13.5h5"/></svg>');
   var panel = h('div', { id: 'sa-panel', class: 'sa-panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sa-title', hidden: true });
-  panel.innerHTML = '<div class="sa-hd"><div class="sa-brand"><span class="sa-mark" aria-hidden="true"></span><div><p id="sa-title" class="sa-title" lang="en">Sight Savers Optics</p><p class="sa-sub">' + esc(T.sub) + '</p></div></div>' +
+  panel.innerHTML = '<div class="sa-hd"><div class="sa-brand"><span class="sa-mark" aria-hidden="true"></span><p id="sa-title" class="sa-title" lang="en">Sight Savers Optics</p></div>' +
     '<button type="button" class="sa-x" aria-label="' + esc(T.close) + '">' + ico('i-x') + '</button></div>' +
     '<div class="sa-log"></div><div class="sa-ft"><button type="button" class="sa-nav" data-back>' + ico('i-arrow') + esc(T.back) + '</button><button type="button" class="sa-nav" data-main>' + esc(T.main) + '</button></div>';
   var live = h('p', { class: 'sa-sr', 'aria-live': 'polite', 'aria-atomic': 'true' });
