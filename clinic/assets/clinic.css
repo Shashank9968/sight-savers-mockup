@@ -215,7 +215,7 @@ html[dir=rtl] .shx-wrap .cz-only{align-self:flex-end}
 .store-np{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;
   min-height:220px;background:var(--mist,#EEF2F6);color:var(--ink-2);font-size:16px;border-radius:inherit}
 .store-np .ico{width:26px;height:26px}
-@media (min-width:1101px){.h17 .hq-row[data-k=tests]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1101px){.h17 .hq-row[data-k=tests]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* 5 · side-menu pages flattened into full-width sections, like the scleral page */
 .cl-flat .cl-body{margin-top:8px}

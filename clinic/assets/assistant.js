@@ -25,7 +25,7 @@
     qStores: 'فروعنا الثلاثة في دبي:', hours: 'يفتح يومياً', dir: 'الاتجاهات', wa: 'واتساب', bookHere: 'احجز هنا',
     waStore: function (n) { return 'مرحباً Sight Savers Optics، لدي سؤال عن فرع ' + n + '.'; },
     qServices: 'صفحات العناية بالبصر:',
-    qLenses: 'احجز فحص وتركيب العدسات اللاصقة، أو اقرأ عن العدسات اللاصقة.', lensPage: 'عن العدسات اللاصقة', lensKey: 'cl',
+    qLenses: 'اقرأ عن العدسات اللاصقة.', lensPage: 'عن العدسات اللاصقة',
     qContact: 'راسلنا عبر واتساب، أو اتصل بنا، أو أرسل بريداً إلكترونياً.', chat: 'تحدّث معنا', call: 'الرقم الرئيسي', write: 'راسلنا',
     contactSec: 'اتصل بنا', callStore: 'أو اتصل بأي فرع مباشرة', waHi: 'مرحباً Sight Savers Optics، لدي سؤال.',
     waBook: function (sv, st, when) { return 'مرحباً Sight Savers Optics، أود حجز موعد' + (sv ? ' لخدمة ' + sv : '') + (st ? ' في فرع ' + st : '') + (when ? '، ' + when : '') + '.'; },
@@ -54,7 +54,7 @@
     qStores: 'Our three stores across Dubai:', hours: 'Open daily', dir: 'Directions', wa: 'WhatsApp', bookHere: 'Book here',
     waStore: function (n) { return 'Hello Sight Savers Optics, I have a question for the ' + n + ' store.'; },
     qServices: 'Our vision care pages:',
-    qLenses: 'Book a contact lens exam & fitting, or read about contact lenses.', lensPage: 'About contact lenses', lensKey: 'cl',
+    qLenses: 'Read about contact lenses.', lensPage: 'About contact lenses',
     qContact: 'Message us on WhatsApp, call us or send an email.', chat: 'Chat with us', call: 'Main line', write: 'Write to us',
     contactSec: 'Contact us', callStore: 'Or call a store directly', waHi: 'Hello Sight Savers Optics, I have a question.',
     waBook: function (sv, st, when) { return 'Hello Sight Savers Optics, I’d like to book ' + (sv ? 'a ' + sv.replace(/^./, function (c) { return c.toLowerCase(); }) : 'an appointment') + (st ? ' at ' + st : '') + (when ? ', preferably ' + when : '') + '.'; },
@@ -239,9 +239,7 @@
       return { say: esc(T.qServices), body: w };
     },
     lenses: function () {
-      var cl = find(A.svc, T.lensKey);
-      var w = choices([[esc(cl[1]), function () { S.store = S.day = S.slot = ''; S.svc = cl[0]; go('store', cl[1]); }]]);
-      w.insertAdjacentHTML('beforeend', '<a class="sa-ch sa-link" href="' + esc(A.lenses) + '">' + esc(T.lensPage) + ico('i-arrow') + '</a>');
+      var w = h('div', { class: 'sa-links' }, '<a class="sa-ch sa-link" href="' + esc(A.lenses) + '">' + esc(T.lensPage) + ico('i-arrow') + '</a>');
       return { say: esc(T.qLenses), body: w };
     },
     contact: function () {
