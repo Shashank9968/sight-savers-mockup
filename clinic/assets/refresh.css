@@ -40,6 +40,16 @@ html body .ss-tests .hq-sm:not(#_):not(#_){width:auto}
   html body .ss-tests .hq-pb .pr:not(#_):not(#_){margin-top:6px!important}
 }
 
+/* 5 · home scleral section: EyePal in its own white panel, a larger logo, the line at reading size */
+html body .sv2-scl .sv2-brand:not(#_):not(#_){display:flex;flex-wrap:nowrap;align-items:center;gap:28px;max-width:600px;margin:30px 0 0;
+  padding:22px 28px;background:#fff;border:1px solid var(--line,#DDE5EE);border-radius:20px;box-shadow:var(--sh-1,none);
+  font-size:17px;line-height:1.55;color:var(--ink-2)}
+html body .sv2-scl .sv2-brand .ep-logo:not(#_):not(#_){flex:none;width:176px;height:auto;padding-inline-end:28px;border-inline-end:1px solid var(--line,#DDE5EE);box-sizing:content-box}
+@media (max-width:560px){
+  html body .sv2-scl .sv2-brand:not(#_):not(#_){flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+  html body .sv2-scl .sv2-brand .ep-logo:not(#_):not(#_){width:150px;padding:0;border:0}
+}
+
 /* 4 · header menu: photo card at a fixed, smaller width; the link columns get the rest */
 @media (min-width:1181px){
   html body .mega .mega-in:not(#_):not(#_){grid-template-columns:minmax(0,1fr) 300px!important;gap:56px!important}
