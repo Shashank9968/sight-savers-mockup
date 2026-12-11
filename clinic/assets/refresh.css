@@ -90,3 +90,7 @@ html body.lv-large main .clp-brs>*:not(#_){min-width:0}
 
 /* 8 · Speed: on English pages the "العربية" switch uses the system Arabic font, so the 45 KB Arabic web font isn't downloaded */
 html[lang=en] [lang=ar]:not(#_){font-family:"Segoe UI",Tahoma,"Geeza Pro","Noto Sans Arabic",system-ui,sans-serif!important}
+
+/* 9 · Home uses the larger text too; the hero keeps its light text on the dark photo */
+html body.lv-large main .xq1 .xq-eb:not(#_):not(#_):not(#_){font-size:15px!important;line-height:1.3!important;color:rgba(255,255,255,.92)!important}
+html body.lv-large main .xq1 .xq-rib li:not(#_):not(#_):not(#_){font-size:16px!important;line-height:1.5!important;color:rgba(255,255,255,.9)!important}
