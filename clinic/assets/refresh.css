@@ -1,0 +1,66 @@
+/* refresh.css — loaded last on every page (2026-12-11).
+   1. Photo cards: the photo on top, the title and text underneath on white (same look as the Vision care page cards)
+   2. Eye test cards: one design on the home page and the Eye tests page
+   3. "Browse by category" and the footer tile: plain captions under the photos, no box
+   4. Header menu: a smaller photo card, so the links have the room */
+
+/* 1 · home "Contact lenses" and "Vision care" rows (were text over the photo) */
+html body .hq-cat.hq-x:not(#_):not(#_){display:flex!important;flex-direction:column;justify-content:flex-start;min-height:0!important;height:auto;
+  background:#fff;border:1px solid var(--line,#DDE5EE);border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--sh-1,none)}
+html body .hq-cat.hq-x::after{display:none!important}
+html body .hq-cat.hq-x img:not(#_):not(#_){position:static!important;inset:auto;display:block;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover;filter:none!important}
+html body .hq-cat.hq-x .hq-ct:not(#_):not(#_){position:static;padding:16px 18px 20px;color:var(--ink);background:#fff;gap:6px}
+html body .hq-cat.hq-x .hq-ct h3:not(#_):not(#_){font:600 19px/1.25 var(--body)!important;color:var(--ink)!important;font-style:normal!important;text-shadow:none}
+html body .hq-cat.hq-x .hq-ct p:not(#_):not(#_){font-size:16px;line-height:1.5;color:var(--ink-2)!important;text-shadow:none}
+html body .hq-cat.hq-x:hover{box-shadow:var(--sh-2,0 10px 30px -18px rgba(20,28,36,.4))}
+html body .hq-cat.hq-x:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+html body .hq-row[data-k=cl]:not(#_):not(#_),html body .hq-row[data-k=vc]:not(#_):not(#_){align-items:stretch}
+
+/* 2 · eye test cards (home "Book an eye test" and Eye tests page "Choose your test") */
+html body .hq-row.ss-tests:not(#_):not(#_){display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;overflow:visible;align-items:stretch}
+html body .ss-tests .hq-pc:not(#_):not(#_){height:auto!important;box-shadow:var(--sh-1,none)}
+html body .ss-tests .hq-pi:not(#_):not(#_){display:block;aspect-ratio:16/9!important;padding:0!important;background:#fff}
+html body .ss-tests .hq-pi::before{display:none!important}
+html body .ss-tests .hq-pi img:not(#_):not(#_){width:100%;height:100%;max-height:none;object-fit:cover;filter:none!important}
+html body .ss-tests .hq-pi img.ss-contain:not(#_):not(#_){position:static!important;inset:auto;object-fit:cover;object-position:50% 100%;background:#fff}   /* RTA card: keep the RTA banner in view */
+html body .ss-tests .hq-pb:not(#_):not(#_){padding:18px 20px 20px;gap:6px;flex:1 1 auto!important}
+html body .ss-tests .hq-pb h3:not(#_):not(#_){font:600 20px/1.25 var(--body)!important}
+html body .ss-tests .hq-pb .mt:not(#_):not(#_){line-height:1.5}
+html body .ss-tests .hq-pb .pr:not(#_):not(#_){flex-direction:row;margin-top:auto!important;padding-top:14px}
+html body .ss-tests .hq-sm:not(#_):not(#_){width:auto}
+
+/* 3 · "Browse by category": photo with a caption underneath, 3 across (2 on phones) */
+html body .cols:not(#_):not(#_){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:32px 20px!important;height:auto!important}
+html body .cols .col-t:not(#_):not(#_){grid-column:auto!important;grid-row:auto!important;display:flex!important;flex-direction:column;gap:12px;
+  min-height:0!important;height:auto!important;aspect-ratio:auto!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;color:var(--ink);text-decoration:none}
+html body .cols .col-t::before,html body .cols .col-t::after{display:none!important}
+html body .cols .col-t img:not(#_):not(#_){position:static!important;inset:auto;display:block;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover;border-radius:16px;transform:none!important}
+html body .cols .col-t .col-x:not(#_):not(#_){position:static!important;inset:auto;padding:0!important;background:none!important;color:var(--ink)!important;display:flex;flex-direction:column;gap:2px}
+html body .cols .col-t .col-x b:not(#_):not(#_){font:600 19px/1.3 var(--body)!important;color:var(--ink)!important;text-shadow:none!important;letter-spacing:normal}
+html body .cols .col-t .col-x small:not(#_):not(#_){display:block!important;font-size:16px;color:var(--ink-2)!important;text-shadow:none!important}
+html body .cols .col-t .col-go{display:none!important}
+html body .cols .col-t:hover .col-x b{text-decoration:underline;text-underline-offset:3px}
+html body .cols .col-t:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:16px!important}
+
+/* footer "Vision care" tile: photo with a caption, no box */
+html body .ftile:not(#_):not(#_){color:var(--ink)!important;display:flex!important;flex-direction:column;gap:10px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;min-height:0!important;color:inherit}
+html body .ftile::before,html body .ftile::after{display:none!important}
+html body .ftile img:not(#_):not(#_){position:static!important;inset:auto;display:block;width:100%;height:auto!important;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+html body .ftile span:not(#_):not(#_){color:var(--ink)!important;position:static!important;inset:auto;padding:0!important;background:none!important;display:flex;flex-direction:column;gap:2px;font-weight:600;color:inherit;text-shadow:none!important}
+html body .ftile span small:not(#_):not(#_){font-weight:400;color:var(--ink-2)!important;opacity:1}
+
+/* 4 · header menu: photo card at a fixed, smaller width; the link columns get the rest */
+@media (min-width:1181px){
+  html body .mega .mega-in:not(#_):not(#_){grid-template-columns:minmax(0,1fr) 300px!important;gap:56px!important}
+  html body .mega .mega-cols:not(#_):not(#_){gap:40px!important}
+  html body .mega .mega-card .mc-photo:not(#_):not(#_){width:100%;height:auto!important;aspect-ratio:3/2!important;object-fit:cover}
+  html body .mega .mega-card .mc-t:not(#_):not(#_){font-size:19px}
+}
+
+/* phones and tablets */
+@media (max-width:900px){
+  html body .cols:not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 14px!important}
+}
+@media (max-width:700px){
+  html body .hq-row.ss-tests:not(#_):not(#_){grid-template-columns:1fr;gap:14px}
+}
