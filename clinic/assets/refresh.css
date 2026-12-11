@@ -87,3 +87,6 @@ html body.lv-large main .spec-t>div:not(#_):not(#_){grid-template-columns:minmax
 html body.lv-large main .spec-t .mono:not(#_):not(#_){font-size:16px!important;letter-spacing:.05em}
 html body.lv-large main .clp-brs>*:not(#_){min-width:0}
 @media (max-width:700px){html body.lv-large main .spec-t>div:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* 8 · Speed: on English pages the "العربية" switch uses the system Arabic font, so the 45 KB Arabic web font isn't downloaded */
+html[lang=en] [lang=ar]:not(#_){font-family:"Segoe UI",Tahoma,"Geeza Pro","Noto Sans Arabic",system-ui,sans-serif!important}
