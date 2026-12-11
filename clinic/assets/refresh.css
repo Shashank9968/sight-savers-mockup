@@ -50,7 +50,7 @@ html body .sv2-scl .sv2-brand .ep-logo:not(#_):not(#_){flex:none;width:176px;hei
   html body .sv2-scl .sv2-brand .ep-logo:not(#_):not(#_){width:150px;padding:0;border:0}
 }
 
-/* 6 · Low vision aids page: larger, darker text for readers with low vision (body.lv-large) */
+/* 6 · Inner pages (every page except home): larger, darker text, first made for the Low vision aids page (body.lv-large) */
 html body.lv-large main :is(p,li,dd,td,th,summary):not(#_):not(#_){font-size:21px!important;line-height:1.65!important;color:var(--ink,#1D242B)!important}
 html body.lv-large main .shx-hero p:not(#_):not(#_){font-size:23px!important}
 html body.lv-large main :is(h3):not(#_):not(#_){font-size:29px!important;line-height:1.25!important}
@@ -79,3 +79,11 @@ html body.lv-large main :is(figure,[class*=fig],[class*=slider],[class*=lvf]) :i
   html body .ss-tests .hq-pb .mt:not(#_):not(#_){font-size:15px;line-height:1.45}
   html body .ss-tests .hq-pb .pr:not(#_):not(#_){padding-top:8px;margin-top:4px!important}
 }
+
+/* 7 · Award line, shown only on the Frames & sunglasses page */
+html body main .shx-award:not(#_):not(#_):not(#_){display:flex;align-items:center;gap:10px;margin:20px 0 0;font:500 15px/1.45 var(--body)!important;color:var(--ink-2,#3A4550)!important;max-width:560px}
+html body main .shx-award .ico{flex:0 0 22px;width:22px;height:22px;color:var(--accent,#2E78D2)}
+html body.lv-large main .spec-t>div:not(#_):not(#_){grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px}
+html body.lv-large main .spec-t .mono:not(#_):not(#_){font-size:16px!important;letter-spacing:.05em}
+html body.lv-large main .clp-brs>*:not(#_){min-width:0}
+@media (max-width:700px){html body.lv-large main .spec-t>div:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:6px}}
