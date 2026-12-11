@@ -50,6 +50,15 @@ html body .sv2-scl .sv2-brand .ep-logo:not(#_):not(#_){flex:none;width:176px;hei
   html body .sv2-scl .sv2-brand .ep-logo:not(#_):not(#_){width:150px;padding:0;border:0}
 }
 
+/* 6 · Low vision aids page: larger, darker text for readers with low vision (body.lv-large) */
+html body.lv-large main :is(p,li,dd,td,th,summary):not(#_):not(#_){font-size:21px!important;line-height:1.65!important;color:var(--ink,#1D242B)!important}
+html body.lv-large main .shx-hero p:not(#_):not(#_){font-size:23px!important}
+html body.lv-large main :is(h3):not(#_):not(#_){font-size:29px!important;line-height:1.25!important}
+html body.lv-large main :is(small,dt,.mono,.spec-t span,.cz-det span):not(#_):not(#_){font-size:18px!important;line-height:1.5!important}
+html body.lv-large main .mono:not(#_):not(#_){letter-spacing:.06em}
+html body.lv-large main :is(a.btn,.lnk,.btn):not(#_):not(#_){font-size:19px!important;min-height:56px}
+html body.lv-large main :is(figure,[class*=fig],[class*=slider],[class*=lvf]) :is(span,small,p):not(#_):not(#_){font-size:revert-layer}
+
 /* 4 · header menu: photo card at a fixed, smaller width; the link columns get the rest */
 @media (min-width:1181px){
   html body .mega .mega-in:not(#_):not(#_){grid-template-columns:minmax(0,1fr) 300px!important;gap:56px!important}
