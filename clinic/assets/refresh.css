@@ -222,3 +222,27 @@ html body.lv-large .kc-pts li>span:not(.kc-pt-ic):not(#_){font-size:18px;line-he
 .kc-pts b{display:block;font-size:20px;color:var(--ink,#1B2430);margin-bottom:4px}
 html body .kc-opt p.kc-opt-type:not(#_):not(#_){color:#2564B8!important;font-size:16px!important;font-weight:600!important;margin:0!important}
 html body .kc-opt p.kc-opt-for:not(#_):not(#_){font-size:19px!important;font-weight:600!important;color:var(--ink,#1B2430)!important}
+
+/* §24 "What it is / symptoms" panel with a photo: photo + intro side by side, symptoms in two columns underneath */
+html body .czi:has(.czi-ph):not(#_):not(#_){grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"ph what" "signs signs";gap:36px 44px;align-items:center}
+html body .czi>.czi-ph:not(#_){grid-area:ph;margin:0;align-self:stretch}
+html body .czi>.czi-ph img:not(#_){display:block;width:100%;height:100%;min-height:300px;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 24px 48px -28px rgba(20,40,80,.45)}
+html body .czi:has(.czi-ph)>.czi-what:not(#_){grid-area:what;align-self:center}
+html body .czi:has(.czi-ph)>.czi-signs:not(#_){grid-area:signs}
+html body .czi:has(.czi-ph) .czi-badge:not(#_){display:none}
+html body .czi:has(.czi-ph) .czi-list:not(#_){display:grid;grid-template-columns:minmax(0,1fr);column-gap:36px}
+html body .czi:has(.czi-ph) .czi-list:has(>li:nth-child(4)):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .czi:has(.czi-ph) .czi-list>li:not(#_):not(#_){border-top:0!important;border-bottom:1px solid #E3ECF7!important;margin:0!important;padding-top:14px!important;padding-bottom:14px!important;align-items:flex-start}
+@media (max-width:900px){
+html body .czi:has(.czi-ph):not(#_):not(#_){grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "what" "signs";gap:24px}
+html body .czi>.czi-ph img:not(#_){min-height:0;height:auto}
+html body .czi:has(.czi-ph) .czi-list:not(#_){grid-template-columns:minmax(0,1fr)}
+}
+
+/* §25 keratoconus "Who scleral lenses can help": two clear cards, one simple list each */
+html body #who .cz-dbs:not(#_):not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+html body #who .cz-dg .cz-db:has(.sp-ticks):not(#_):not(#_){background:#fff!important;border:1px solid #DCE8F6!important;border-radius:22px!important;padding:30px 32px 18px!important;box-shadow:0 18px 40px -30px rgba(20,40,80,.35)!important}
+html body #who .cz-db h3:not(#_){margin:0 0 8px;padding-bottom:14px;border-bottom:2px solid #2E78D2;display:inline-block}
+html body #who .sp-ticks:not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;margin:0}
+html body #who .sp-ticks>li:last-child:not(#_):not(#_){border-bottom:0!important}
+@media (max-width:900px){html body #who .cz-dbs:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:16px}html body #who .cz-dg .cz-db:has(.sp-ticks):not(#_):not(#_){padding:24px 22px 12px!important}}
