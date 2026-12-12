@@ -137,3 +137,36 @@ html body .sv2-myo .sv2-note{margin:14px 0 0;color:var(--ink-2,#3A4550);max-widt
 
 /* §14 two-card rows (low vision team + related) fill the width instead of leaving an empty third column */
 @media (min-width:761px){html body .sp-docs:not(:has(>:nth-child(3))):not(#_):not(#_),html body .sp-rels:not(:has(>:nth-child(3))):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* §15 home hero buttons: a hidden row must stay hidden (a display rule was overriding [hidden], so Contact lenses still showed the eye test cards) */
+html body .hq-row[hidden]:not(#_):not(#_){display:none!important}
+
+/* §16 phones: "Also in vision care" cards as compact rows (small photo + title) instead of full-width photos */
+@media (max-width:620px){
+html body .sp-rels .sp-rel:not(#_):not(#_){display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center}
+html body .sp-rels .sp-rel img:not(#_){width:112px;height:100%;min-height:96px;aspect-ratio:auto}
+html body .sp-rels .sp-rel:not(#_)::after{width:112px;height:100%;aspect-ratio:auto}
+html body .sp-rels .sp-rel b:not(#_){font-size:19px!important}
+}
+
+/* §17 phones: step cards put the number beside the title and let the text use the full card width */
+@media (max-width:620px){
+html body .sp-steps>li:not(#_):not(#_){display:block}
+html body .sp-steps>li>.n:not(#_){float:left;margin:2px 12px 0 0}
+html body [dir=rtl] .sp-steps>li>.n:not(#_),html[dir=rtl] body .sp-steps>li>.n:not(#_){float:right;margin:2px 0 0 12px}
+html body .sp-steps>li>div>h3:not(#_){min-height:40px;display:flex;align-items:center}
+html body .sp-steps>li>div>p:not(#_){clear:both;margin-top:8px}
+}
+
+/* §18 phones: myopia eye diagrams - "what your child sees" preview sits beside the eye title instead of below it */
+@media (max-width:620px){
+html body .mxd-eye:not(#_):not(#_){display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:12px;align-items:start}
+html body .mxd-eye>.mxd-art:not(#_),html body .mxd-eye>.mxd-readout:not(#_){grid-column:1/-1}
+html body .mxd-eye>.mxd-eye-h:not(#_){grid-column:1;grid-row:3}
+html body .mxd-eye>.mxd-focus:not(#_){grid-column:1;grid-row:4}
+html body .mxd-eye>.mxd-prev:not(#_){grid-column:2;grid-row:3/5;margin:0}
+html body .mxd-eye>.mxd-prev .mxd-prevcap:not(#_){font-size:14px;line-height:1.35}
+}
+
+/* §19 keratoconus tech card: "Key facts" now stands alone in the footer row */
+html body .eg-foot:not(#_):not(#_){grid-template-columns:minmax(0,1fr)}
