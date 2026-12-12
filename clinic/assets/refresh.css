@@ -236,7 +236,7 @@ html body .czi:has(.czi-ph) .czi-list>li:not(#_):not(#_){border-top:0!important;
 @media (max-width:900px){
 html body .czi:has(.czi-ph):not(#_):not(#_){grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "what" "signs";gap:24px}
 html body .czi>.czi-ph img:not(#_){min-height:0;height:auto}
-html body .czi:has(.czi-ph) .czi-list:not(#_){grid-template-columns:minmax(0,1fr)}
+html body .czi:has(.czi-ph) .czi-list:not(#_):not(#_){grid-template-columns:minmax(0,1fr)}
 }
 
 /* §25 keratoconus "Who scleral lenses can help": two clear cards, one simple list each */
