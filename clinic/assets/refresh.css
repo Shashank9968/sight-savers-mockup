@@ -104,3 +104,21 @@ html body.lv-large #drawer .acc-btn:not(#_):not(#_){font-size:21px!important}
 html body.lv-large footer.ftr a:not(.ftile):not(.fpill):not(#_):not(#_){font-size:19px!important;line-height:1.5!important;color:var(--ink,#1D242B)!important}
 html body.lv-large footer.ftr .fpill:not(#_):not(#_){font-size:18px!important}
 html body.lv-large footer.ftr .bot:not(#_):not(#_),html body.lv-large footer.ftr .bot *:not(#_):not(#_){font-size:17px!important;color:var(--ink-2,#3A4550)!important}
+
+/* 11 · Condition pages: "What it is" + "Common symptoms" in one panel */
+html body .czi-sec .czi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:start;padding:clamp(28px,4vw,56px);border-radius:28px;background:linear-gradient(135deg,#E8F1FC 0%,#F3F8FE 55%,#FFFFFF 100%);border:1px solid #DCE8F6}
+html body .czi-sec .czi-badge{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;border:1px solid #D6E4F5;color:var(--accent,#2E78D2);margin-bottom:22px;box-shadow:0 6px 18px rgba(46,120,210,.10)}
+html body .czi-sec .czi-badge .ico{width:28px;height:28px}
+html body .czi-sec .czi-what h2,html body .czi-sec .czi-signs h2{margin:0 0 18px}
+html body .czi-sec .czi-what .lead:not(#_):not(#_){margin:0;max-width:34em}
+html body .czi-sec .czi-signs{background:#fff;border:1px solid #DCE8F6;border-radius:22px;padding:clamp(24px,2.6vw,36px);box-shadow:0 14px 40px rgba(29,36,43,.06)}
+html body .czi-sec .czi-list{list-style:none;margin:0 0 18px;padding:0}
+html body .czi-sec .czi-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid #E6EEF8}
+html body .czi-sec .czi-list li:first-child{border-top:0;padding-top:4px}
+html body .czi-sec .czi-tick{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#E8F1FC;color:var(--accent,#2E78D2);margin-top:2px}
+html body .czi-sec .czi-tick .ico{width:18px;height:18px}
+html body .czi-sec .czi-signs .muted{margin:0;padding-top:16px;border-top:1px solid #E6EEF8}
+@media (max-width:900px){html body .czi-sec .czi{grid-template-columns:minmax(0,1fr);padding:22px;border-radius:22px}html body .czi-sec .czi-signs{padding:22px}}
+html body.lv-large main .czi-sec .czi-list li>span:not(.czi-tick):not(#_):not(#_){font-size:20px!important;line-height:1.5!important;color:var(--ink,#1D242B)!important}
+html body .czi-sec .czi-what .muted{margin:0;font-size:19px}
+html body .czi-sec .czi-signs .czi-list:last-child{margin-bottom:0}
