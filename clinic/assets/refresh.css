@@ -134,3 +134,6 @@ html[lang=ar] body .ab-focus b{letter-spacing:0;text-transform:none;font-size:15
 @media (min-width:761px){html body .sv2-myo .sv2-g>.sv2-ph{order:2}}
 html body .sv2-myo:not(#_){padding-top:0}
 html body .sv2-myo .sv2-note{margin:14px 0 0;color:var(--ink-2,#3A4550);max-width:34em}
+
+/* §14 two-card rows (low vision team + related) fill the width instead of leaving an empty third column */
+@media (min-width:761px){html body .sp-docs:not(:has(>:nth-child(3))):not(#_):not(#_),html body .sp-rels:not(:has(>:nth-child(3))):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
