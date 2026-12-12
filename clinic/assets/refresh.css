@@ -191,3 +191,34 @@ html[dir=rtl] body #who .sp-ticks>li:not(#_):not(#_){padding:12px 32px 12px 0!im
 html body #brands .ep-logo:not(#_){max-width:170px;height:auto}
 html body #brands .az-box:not(#_){max-width:200px;height:auto;margin-inline:auto;display:block}
 }
+
+/* §23 Appenzeller-style layout for the vision care pages (keratoconus, myopia, low vision, vision therapy):
+   alternating white / pale-sky bands so each topic reads as its own block */
+html body main:has(.czi-sec)>section.sec:nth-of-type(odd):not(#_):not(#_){background:#fff!important}
+html body main:has(.czi-sec)>section.sec:nth-of-type(even):not(#_):not(#_){background-color:#EEF5FD!important}
+/* step cards: titles line up at the top */
+html body .sp-steps>li:not(#_){align-content:start;align-items:start}
+html body .sp-steps>li>div:not(#_){align-self:start}
+
+/* keratoconus "Options compared": three teaser cards instead of a table */
+.kc-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 22px}
+.kc-opt{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #DCE8F6;border-radius:22px;padding:30px 28px 28px}
+.kc-opt-ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#E8F1FC;color:#2E78D2;margin-bottom:14px}
+.kc-opt-ic .ico{width:28px;height:28px}
+html body .kc-opt h3:not(#_){font-size:30px;line-height:1.15;margin:0 0 6px}
+html body.lv-large .kc-opt .kc-opt-type:not(#_){font-size:16px;letter-spacing:0;text-transform:none;color:#2564B8;margin:0;font-weight:600}
+html body .kc-opt .kc-opt-for::first-letter{text-transform:uppercase}
+html body.lv-large .kc-opt .kc-opt-for:not(#_){font-weight:600;color:var(--ink,#1B2430);margin:0 0 6px;font-size:19px}
+html body.lv-large .kc-opt .kc-opt-txt:not(#_){color:var(--ink-2,#3A4654);margin:0;font-size:18px;line-height:1.6}
+.kc-opt-more{margin-top:auto;padding-top:16px}
+@media (max-width:900px){.kc-opts{grid-template-columns:1fr;gap:16px}.kc-opt{padding:24px 22px}}
+
+/* keratoconus "What are scleral lenses?": three short points beside the image */
+.kc-pts{list-style:none;margin:0;padding:0;display:grid;gap:14px;align-content:center}
+.kc-pts li{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid #DCE8F6;border-radius:20px;padding:22px 24px}
+.kc-pt-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#E8F1FC;color:#2E78D2}
+.kc-pt-ic .ico{width:24px;height:24px}
+html body.lv-large .kc-pts li>span:not(.kc-pt-ic):not(#_){font-size:18px;line-height:1.55;color:var(--ink-2,#3A4654)}
+.kc-pts b{display:block;font-size:20px;color:var(--ink,#1B2430);margin-bottom:4px}
+html body .kc-opt p.kc-opt-type:not(#_):not(#_){color:#2564B8!important;font-size:16px!important;font-weight:600!important;margin:0!important}
+html body .kc-opt p.kc-opt-for:not(#_):not(#_){font-size:19px!important;font-weight:600!important;color:var(--ink,#1B2430)!important}
