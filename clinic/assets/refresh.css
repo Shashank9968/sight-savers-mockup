@@ -246,3 +246,12 @@ html body #who .cz-db h3:not(#_){margin:0 0 8px;padding-bottom:14px;border-botto
 html body #who .sp-ticks:not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;margin:0}
 html body #who .sp-ticks>li:last-child:not(#_):not(#_){border-bottom:0!important}
 @media (max-width:900px){html body #who .cz-dbs:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:16px}html body #who .cz-dg .cz-db:has(.sp-ticks):not(#_):not(#_){padding:24px 22px 12px!important}}
+
+/* §26 keratoconus "Options compared": product photo across the top of each card */
+html body .kc-opt:has(>.kc-opt-ph):not(#_){overflow:hidden}
+html body .kc-opt>.kc-opt-ph:not(#_){margin:-30px -28px 20px;aspect-ratio:4/3;background:#fff;border-bottom:1px solid #E6EEF8}
+html body .kc-opt>.kc-opt-ph img:not(#_){display:block;width:100%;height:100%;object-fit:cover}
+html body .kc-opt>.kc-opt-box img:not(#_){object-fit:contain}
+@media (max-width:900px){
+html body .kc-opt>.kc-opt-ph:not(#_){margin:-24px -22px 16px;aspect-ratio:16/9}
+}
