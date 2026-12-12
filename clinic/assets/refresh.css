@@ -122,3 +122,15 @@ html body .czi-sec .czi-signs .muted{margin:0;padding-top:16px;border-top:1px so
 html body.lv-large main .czi-sec .czi-list li>span:not(.czi-tick):not(#_):not(#_){font-size:20px!important;line-height:1.5!important;color:var(--ink,#1D242B)!important}
 html body .czi-sec .czi-what .muted{margin:0;font-size:19px}
 html body .czi-sec .czi-signs .czi-list:last-child{margin-bottom:0}
+
+/* 12 · About: main specialty highlight */
+html body .ab-focus:not(#_):not(#_){display:flex;align-items:center;gap:16px;margin:26px 0 0;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,#E8F1FC,#F6FAFF);border:1px solid #D6E4F5;max-width:560px}
+html body .ab-focus .ico{flex:0 0 40px;width:40px;height:40px;padding:8px;border-radius:12px;background:#fff;color:var(--accent,#2E78D2)}
+html body .ab-focus span{display:flex;flex-direction:column;gap:2px;font:500 20px/1.4 var(--body);color:var(--ink,#1D242B)}
+html body .ab-focus b{font:600 13px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2,#2564B8)}
+html[lang=ar] body .ab-focus b{letter-spacing:0;text-transform:none;font-size:15px}
+
+/* 13 · Home: myopia control feature (photo on the other side from the scleral section) */
+@media (min-width:761px){html body .sv2-myo .sv2-g>.sv2-ph{order:2}}
+html body .sv2-myo:not(#_){padding-top:0}
+html body .sv2-myo .sv2-note{margin:14px 0 0;color:var(--ink-2,#3A4550);max-width:34em}
