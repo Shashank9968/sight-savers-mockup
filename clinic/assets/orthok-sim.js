@@ -94,8 +94,16 @@
       if (fill) fill.style.width = pct + '%';
       slider.setAttribute('aria-valuetext', clock(pct));
       var ph = phaseAt(pct);
-      if (ph && ph.at !== last) { last = ph.at; stepEl.textContent = ph.step; titleEl.textContent = ph.title; subEl.textContent = ph.sub; }
+      if (ph && ph.at !== last) { last = ph.at; stepEl.textContent = ph.step; titleEl.textContent = ph.title; subEl.textContent = ph.sub; syncSteps(ph.at); }
     }
+    // Boxed step list beside the diagram: highlights the current step; a click moves the slider there.
+    var sec = root.closest('section'), stepBtns = sec ? sec.querySelectorAll('[data-ok-at]') : [];
+    function syncSteps(at) {
+      Array.prototype.forEach.call(stepBtns, function (b) { var on = parseInt(b.getAttribute('data-ok-at'), 10) === at; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    }
+    Array.prototype.forEach.call(stepBtns, function (b) {
+      b.addEventListener('click', function () { slider.value = Math.min(100, parseInt(b.getAttribute('data-ok-at'), 10) + 2); update(); });
+    });
     size(); update();
     slider.addEventListener('input', update);
     window.addEventListener('resize', function () { size(); draw(parseInt(slider.value, 10) || 0); });
