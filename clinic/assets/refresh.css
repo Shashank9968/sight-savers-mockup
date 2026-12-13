@@ -376,3 +376,8 @@ html body main section:has(.xq-dd.open) .xq-glass:not(#_):not(#_){transform:none
 html body .lv-how .lvv.lv-plain:not(#_):not(#_){margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;align-self:start}
 html body .lv-how .lvv.lv-plain .lvz-frame:not(#_):not(#_){border-radius:var(--r-card,20px);overflow:hidden}
 html body main .lv-how .lvv.lv-plain figcaption.mono:not(#_):not(#_):not(#_){margin:10px 0 0!important;font-size:18px!important;line-height:1.5!important;color:#2564B8!important}
+@media (min-width:901px){
+  html body .cz-dg.wf.lv-how:not(#_):not(#_){grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+  html body .lv-how .cz-db .sp-ticks:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:901px){html body .lv-how>.lvv.lv-plain:not(#_):not(#_):not(#_){position:sticky;top:112px}}
