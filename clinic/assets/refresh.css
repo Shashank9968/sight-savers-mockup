@@ -255,3 +255,4 @@ html body .kc-opt>.kc-opt-box img:not(#_){object-fit:contain}
 @media (max-width:900px){
 html body .kc-opt>.kc-opt-ph:not(#_){margin:-24px -22px 16px;aspect-ratio:16/9}
 }
+html body #brands .lx-bph:not(#_):not(#_){display:block;width:100%!important;max-width:420px!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:14px!important;margin:0 auto 4px!important;background:#fff}
