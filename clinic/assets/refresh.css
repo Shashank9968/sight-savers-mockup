@@ -419,3 +419,9 @@ html body #brands .cl-bf .bf-i picture:not(#_){flex:none;aspect-ratio:4/5}
 html body #brands .cl-bf .cl-ph:not(#_){aspect-ratio:4/5;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#EAF3FD,#CFE3F8);box-shadow:0 2px 6px rgba(13,27,42,.06),0 24px 48px -30px rgba(13,27,42,.45)}
 html body #brands .cl-bf .cl-ph span:not(#_){font:italic 400 clamp(30px,2.6vw,40px)/1.1 var(--disp);color:#2564B8}
 html body #brands .cl-bf-links:not(#_){display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0}
+
+/* §34 Prosthetic lenses section (contact lenses page) */
+html body .clp-pros .clp-pros-card:not(#_):not(#_){max-width:880px;padding:clamp(28px,4vw,48px);border-radius:24px;background:linear-gradient(160deg,#F4F9FE,#E3EFFB);border:1px solid #D3E2F4}
+html body .clp-pros .clp-pros-card h2:not(#_):not(#_){margin:12px 0 14px}
+html body .clp-pros .clp-pros-card p:not(#_):not(#_){max-width:62ch;margin:0 0 12px}
+html body .clp-pros .clp-pros-card .clp-btn:not(#_):not(#_){margin-top:12px}
