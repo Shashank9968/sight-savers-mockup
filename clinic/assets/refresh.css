@@ -381,3 +381,24 @@ html body main .lv-how .lvv.lv-plain figcaption.mono:not(#_):not(#_):not(#_){mar
   html body .lv-how .cz-db .sp-ticks:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
 }
 @media (min-width:901px){html body .lv-how>.lvv.lv-plain:not(#_):not(#_):not(#_){position:sticky;top:112px}}
+
+/* §30 eye test cards: photo on top at every width (the longer card text stretched the side photo) */
+html body .ss-tests .hq-pc.r2-test:not(#_):not(#_):not(#_){flex-direction:column!important;display:flex!important}
+html body .ss-tests .r2-test .hq-pi:not(#_):not(#_):not(#_){width:100%!important;flex:none!important;aspect-ratio:16/9!important;height:auto!important;max-height:none!important;min-height:0!important;position:relative!important;overflow:hidden!important;display:block!important}
+html body .ss-tests .r2-test .hq-pi img:not(#_):not(#_):not(#_){position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html body .ss-tests .r2-test .hq-pb:not(#_):not(#_):not(#_){width:100%!important}
+@media (max-width:640px){html body .ss-tests .r2-test .hq-pi:not(#_):not(#_):not(#_){aspect-ratio:16/10!important}}
+
+/* §31 Stores: Karama's portrait photo in a tall card on the left, BurJuman and DIP stacked on the right */
+@media (min-width:961px){
+  html body main .stores:has(>#karama .ph-tall):not(#_):not(#_){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch}
+  html body main .stores>#karama:not(#_):not(#_):not(#_){grid-row:1 / span 2;align-self:stretch!important}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) max-content;column-gap:28px;align-content:start}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.store-ph:not(#_):not(#_){grid-column:1 / -1;grid-row:1;aspect-ratio:5/2!important}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.store-ph img:not(#_):not(#_){width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.mono:not(#_):not(#_){grid-column:1;grid-row:2}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>h2:not(#_):not(#_){grid-column:1;grid-row:3}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>p:not(.lx-tel):not(#_):not(#_){grid-column:1;grid-row:4}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.lx-tel:not(#_):not(#_){grid-column:1;grid-row:5;margin-top:8px}
+  html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.acts:not(#_):not(#_){grid-column:2;grid-row:2 / span 4;align-self:start;flex-direction:column;align-items:flex-start;border:0!important;margin-top:24px!important;padding-top:0!important}
+}
