@@ -493,7 +493,7 @@ html body .clp-pros .clp-pros-steps>li:not(#_):not(#_){display:grid;grid-templat
 html body .clp-pros .clp-pros-n:not(#_):not(#_){font-family:var(--mono,ui-monospace,monospace);font-size:16px;letter-spacing:.08em;color:#2564B8;font-weight:600}
 html body .clp-pros .clp-pros-steps b:not(#_):not(#_){display:block;font-size:20px;color:#1D242B;margin:0 0 2px}
 html body .clp-pros .clp-pros-steps p:not(#_):not(#_){margin:0;color:#3A4654}
-html body .clp-pros .clp-pros-ph:not(#_):not(#_){margin:0;border-radius:22px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(20,40,70,.45);aspect-ratio:475/301}
+html body .clp-pros .clp-pros-ph:not(#_):not(#_){margin:0;border-radius:22px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(20,40,70,.45);aspect-ratio:1600/901}
 html body .clp-pros .clp-pros-ph img:not(#_):not(#_){display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){html body .clp-pros .clp-pros-g:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:28px}
 html body .clp-pros .clp-pros-ph:not(#_):not(#_){order:-1}}
