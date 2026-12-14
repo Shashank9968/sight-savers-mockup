@@ -115,13 +115,13 @@ Cropped to 4:5 from each brand's own website; trademarks and images belong to th
 | File | Source |
 |---|---|
 | assets/brands/cl-acuvue-640.webp | acuvue.com home page hero (Hero-90.gif, first frame), images.contentstack.io |
-| assets/brands/cl-alcon-*.webp | myalcon.com: TOTAL30-Multifocal-for-Astigmatism-packshot.jpg, centred on a matching background |
-| assets/brands/cl-bausch-640.webp | bausch.com/our-products/contact-lenses: hero-banner-2.1.jpeg |
+| assets/brands/cl-alcon-640.webp | myalcon.com/contact-lenses/colors (freshlookcontacts.com redirect): 2024-03/girl.png, woman wearing Air Optix Colors, on a light background |
+| assets/brands/cl-bausch-640.webp | bauschcontactlenses.com home page: img-454x453-getty-images.webp (cropped inside its circle) |
 | assets/brands/cl-coopervision-640.webp | coopervision.com home page: media-image/landing11.png |
 | assets/brands/cl-sama-*.webp | samalenses.com home page: AZA0315-786.jpg |
 | assets/brands/cl-menicon-*.webp | menicon.com MeniCare Soft page: MeniCare Soft.png |
-| assets/brands/cl-eyepal-640.webp | EyePal logo already in the project (kc-prod-eyepal), on white |
-| Rosa Belle | no official website found; name-only tile, no image |
+| assets/brands/cl-eyepal-640.webp | EyePal distributor Cosmos Enterprises: cosmosenterprises.in/wp-content/themes/cosmos-theme/scleral_eye.png (EyePal Mini Scleral lens on eye) |
+| assets/brands/cl-rosabelle-*.webp | rosabellecontactlenses.com (official site) home page: wp-content/uploads/2026/02/RB-26.jpg |
 
 ## Real store photos (Al Karama), added 2026-12-13
 | assets/opt/img_karama-interior-*.webp | Owner's photo IMG20261212152735.jpg (WeTransfer 2026-12-12), About hero |
