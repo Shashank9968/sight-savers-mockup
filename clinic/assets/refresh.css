@@ -425,3 +425,29 @@ html body .clp-pros .clp-pros-card:not(#_):not(#_){max-width:880px;padding:clamp
 html body .clp-pros .clp-pros-card h2:not(#_):not(#_){margin:12px 0 14px}
 html body .clp-pros .clp-pros-card p:not(#_):not(#_){max-width:62ch;margin:0 0 12px}
 html body .clp-pros .clp-pros-card .clp-btn:not(#_):not(#_){margin-top:12px}
+
+/* §35 Ortho-K: notes as one "Good to know" panel under the diagram */
+html body .r2-split.r2-ok:not(#_):not(#_){grid-template-areas:"steps media" "steps good"}
+html body .r2-ok>.r2-col:not(#_):not(#_){grid-area:steps}
+html body .r2-ok>.r2-media:not(#_):not(#_):not(#_){grid-area:media;position:static}
+html body .r2-ok>.r2-good:not(#_):not(#_){grid-area:good;padding:24px 28px 8px;background:#fff;border:1px solid #DCE6F2;border-radius:20px}
+html body main .r2-good .r2-good-h:not(#_):not(#_):not(#_){margin:0 0 6px;color:#2564B8}
+html body .r2-good .r2-notes:not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0}
+html body .r2-good .r2-notes>li:not(#_):not(#_):not(#_){padding:14px 0 18px;background:none;border:0;border-top:1px solid #E3ECF6;border-radius:0}
+html body .r2-good .r2-notes>li:nth-child(-n+2):not(#_):not(#_):not(#_){border-top:0}
+@media (max-width:900px){
+  html body .r2-split.r2-ok:not(#_):not(#_){grid-template-areas:"media" "steps" "good"}
+  html body .r2-good .r2-notes:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)}
+  html body .r2-good .r2-notes>li:nth-child(2):not(#_):not(#_):not(#_){border-top:1px solid #E3ECF6}
+}
+/* §35b "Good to know" in the Cosmos style: hairline grid of white cells, blue top bar on hover */
+html body .r2-ok>.r2-good:not(#_):not(#_):not(#_){padding:0;background:none;border:0;border-radius:0}
+html body main .r2-good .r2-good-h:not(#_):not(#_):not(#_){display:flex;align-items:center;gap:12px;margin:0 0 14px;color:#2564B8}
+html body main .r2-good .r2-good-h:not(#_):not(#_):not(#_)::before{content:"";width:28px;height:1px;background:#2E78D2}
+html body .r2-good .r2-notes:not(#_):not(#_):not(#_){gap:1px;background:#DCE6F2;border:1px solid #DCE6F2}
+html body .r2-good .r2-notes>li:not(#_):not(#_):not(#_),html body .r2-good .r2-notes>li:nth-child(n):not(#_):not(#_):not(#_){position:relative;padding:26px 24px;background:#fff;border:0;transition:background .2s}
+html body .r2-good .r2-notes>li:not(#_):not(#_):not(#_)::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:#2E78D2;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+html[dir=rtl] body .r2-good .r2-notes>li:not(#_):not(#_):not(#_)::before{transform-origin:right}
+html body .r2-good .r2-notes>li:hover:not(#_):not(#_):not(#_){background:#F6FAFE}
+html body .r2-good .r2-notes>li:hover:not(#_):not(#_):not(#_)::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){html body .r2-good .r2-notes>li:not(#_):not(#_):not(#_)::before{transition:none}}
