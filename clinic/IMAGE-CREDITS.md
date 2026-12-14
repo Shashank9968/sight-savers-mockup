@@ -109,3 +109,20 @@ Cormorant Garamond Italic (600 and 700), by the Cormorant Project Authors, under
 | File | Source |
 |---|---|
 | assets/img/blackfin-frames-720.jpg | Blackfin: photo from Blackfin's website, https://www.blackfin.eu/en-us/ (image https://data.hc.blackfin.eu/data_headers_web/1/default/HEADER1024x1366pixel_40.jpg), resized. Taken from the brand's own website; confirm permission with Blackfin before going live. Replaces assets/img/redframes.jpg on that tile. |
+
+## Contact lens brand cards (contact-lenses.html #brands), added 2026-12-13
+Cropped to 4:5 from each brand's own website; trademarks and images belong to their owners. Confirm use with the brand or its UAE distributor before going live.
+| File | Source |
+|---|---|
+| assets/brands/cl-acuvue-640.webp | acuvue.com home page hero (Hero-90.gif, first frame), images.contentstack.io |
+| assets/brands/cl-alcon-*.webp | myalcon.com: TOTAL30-Multifocal-for-Astigmatism-packshot.jpg, centred on a matching background |
+| assets/brands/cl-bausch-640.webp | bausch.com/our-products/contact-lenses: hero-banner-2.1.jpeg |
+| assets/brands/cl-coopervision-640.webp | coopervision.com home page: media-image/landing11.png |
+| assets/brands/cl-sama-*.webp | samalenses.com home page: AZA0315-786.jpg |
+| assets/brands/cl-menicon-*.webp | menicon.com MeniCare Soft page: MeniCare Soft.png |
+| assets/brands/cl-eyepal-640.webp | EyePal logo already in the project (kc-prod-eyepal), on white |
+| Rosa Belle | no official website found; name-only tile, no image |
+
+## Real store photos (Al Karama), added 2026-12-13
+| assets/opt/img_karama-interior-*.webp | Owner's photo IMG20261212152735.jpg (WeTransfer 2026-12-12), About hero |
+| assets/opt/img_karama-front-*.webp | Owner's photo IMG20261212152639.jpg (WeTransfer 2026-12-12), Stores hero |
