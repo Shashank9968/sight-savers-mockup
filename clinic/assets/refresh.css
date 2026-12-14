@@ -402,3 +402,8 @@ html body .ss-tests .r2-test .hq-pb:not(#_):not(#_):not(#_){width:100%!important
   html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.lx-tel:not(#_):not(#_){grid-column:1;grid-row:5;margin-top:8px}
   html body main .stores:has(>#karama .ph-tall)>.s:not(#karama)>.acts:not(#_):not(#_){grid-column:2;grid-row:2 / span 4;align-self:start;flex-direction:column;align-items:flex-start;border:0!important;margin-top:24px!important;padding-top:0!important}
 }
+
+/* §32 Stores hero: portrait storefront photo in a narrower media column */
+@media (min-width:761px){html body .shx-tall .shx-media:not(#_):not(#_){width:min(44%,860px)!important}}
+/* photos with signage must not be mirrored in Arabic */
+html[dir=rtl] body .shx-photo.shx-noflip .shx-media img:not(#_):not(#_){transform:scaleX(-1)!important}
