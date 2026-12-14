@@ -451,3 +451,39 @@ html[dir=rtl] body .r2-good .r2-notes>li:not(#_):not(#_):not(#_)::before{transfo
 html body .r2-good .r2-notes>li:hover:not(#_):not(#_):not(#_){background:#F6FAFE}
 html body .r2-good .r2-notes>li:hover:not(#_):not(#_):not(#_)::before{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){html body .r2-good .r2-notes>li:not(#_):not(#_):not(#_)::before{transition:none}}
+
+/* §36 Layout audit fixes (squeezed cards, overflow, stretched logo, empty tile arrows) */
+/* Book: store options as full-width rows so long names and addresses are not squeezed */
+@media (min-width:641px){
+html body .svc.c3:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
+html body .svc.c3 .o:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,14rem) minmax(0,1fr);column-gap:28px;align-items:baseline}
+html body .svc.c3 .o h3:not(#_):not(#_):not(#_){grid-column:1;grid-row:1 / span 2;margin:0}
+html body .svc.c3 .o p:not(#_):not(#_):not(#_),html body .svc.c3 .o .mono:not(#_):not(#_):not(#_){grid-column:2}
+html body .svc .o h3:not(#_):not(#_):not(#_){font-size:clamp(1.5rem,2vw,1.8rem)!important;overflow-wrap:break-word}
+}
+/* Laptop widths: 4-across step cards become 2 x 2 */
+@media (min-width:961px) and (max-width:1199px){
+html body .gf-ol:not(#_):not(#_):not(#_),html body .sp-steps-4:not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* Brand cards: long web addresses wrap instead of pushing the card off screen */
+html body .lx-bcards:not(#_):not(#_)>.lx-bcard{min-width:0}
+html body .lx-bcards .lx-bext:not(#_):not(#_){flex-wrap:wrap;row-gap:0;max-width:100%;padding-block:8px}
+html body .lx-bcards .lx-bext .info-nb:not(#_):not(#_){min-width:0;overflow-wrap:anywhere;white-space:normal}
+@media (max-width:760px){html body .lx-bcards:not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
+html body .lx-bcards .lx-bext:not(#_):not(#_){border-radius:16px;justify-content:flex-start;column-gap:6px}}
+/* EyePal logo kept at its own proportions */
+html body .ep-logo:not(#_):not(#_){object-fit:contain!important}
+/* Home tiles: arrow inside the round button; text clears the button */
+html body .col-go .ico:not(#_):not(#_){width:20px;height:20px}
+html[dir=rtl] body .col-go .ico:not(#_):not(#_){transform:scaleX(-1)}
+html[dir=rtl] body .col-t:hover .col-go:not(#_):not(#_){transform:translateX(-4px)}
+html body .cols .col-0 .col-x:not(#_):not(#_),html body .cols .col-1 .col-x:not(#_):not(#_){padding-inline-end:calc(48px + clamp(18px,2vw,28px) + 12px)!important}
+@media (min-width:761px) and (max-width:1000px){html body .cols :is(.col-2,.col-3,.col-4,.col-5) .col-x b:not(#_):not(#_){font-size:15px!important}}
+/* Vision care cards on phones: smaller photo so the text has room */
+@media (max-width:480px){
+html body .sv-vc .sv-card>img:not(#_):not(#_){flex:0 0 96px!important;width:96px!important;max-width:96px!important}
+html body .sv-vc .sv-card h3:not(#_):not(#_){font-size:1.6rem!important}
+}
+/* Low vision aid names may wrap instead of running past the card edge */
+html body .lx-aid-top h3:not(#_):not(#_){min-width:0}
+html body .lx-aid-top h3 .info-nb:not(#_):not(#_){white-space:normal}
