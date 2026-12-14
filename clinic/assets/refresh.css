@@ -421,10 +421,6 @@ html body #brands .cl-bf .cl-ph span:not(#_){font:italic 400 clamp(30px,2.6vw,40
 html body #brands .cl-bf-links:not(#_){display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0}
 
 /* §34 Prosthetic lenses section (contact lenses page) */
-html body .clp-pros .clp-pros-card:not(#_):not(#_){max-width:880px;padding:clamp(28px,4vw,48px);border-radius:24px;background:linear-gradient(160deg,#F4F9FE,#E3EFFB);border:1px solid #D3E2F4}
-html body .clp-pros .clp-pros-card h2:not(#_):not(#_){margin:12px 0 14px}
-html body .clp-pros .clp-pros-card p:not(#_):not(#_){max-width:62ch;margin:0 0 12px}
-html body .clp-pros .clp-pros-card .clp-btn:not(#_):not(#_){margin-top:12px}
 
 /* §35 Ortho-K: notes as one "Good to know" panel under the diagram */
 html body .r2-split.r2-ok:not(#_):not(#_){grid-template-areas:"steps media" "steps good"}
@@ -487,3 +483,17 @@ html body .sv-vc .sv-card h3:not(#_):not(#_){font-size:1.6rem!important}
 /* Low vision aid names may wrap instead of running past the card edge */
 html body .lx-aid-top h3:not(#_):not(#_){min-width:0}
 html body .lx-aid-top h3 .info-nb:not(#_):not(#_){white-space:normal}
+
+/* §37 Prosthetic lenses: two-column panel with photo and three steps */
+html body .clp-pros .clp-pros-g:not(#_):not(#_){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:28px;background:linear-gradient(160deg,#F4F9FE,#E3EFFB);border:1px solid #D3E2F4}
+html body .clp-pros .clp-pros-b h2:not(#_):not(#_){margin:12px 0 14px}
+html body .clp-pros .clp-pros-lead:not(#_):not(#_){max-width:52ch;margin:0}
+html body .clp-pros .clp-pros-steps:not(#_):not(#_){list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid #CADCF1}
+html body .clp-pros .clp-pros-steps>li:not(#_):not(#_){display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid #CADCF1;margin:0}
+html body .clp-pros .clp-pros-n:not(#_):not(#_){font-family:var(--mono,ui-monospace,monospace);font-size:16px;letter-spacing:.08em;color:#2564B8;font-weight:600}
+html body .clp-pros .clp-pros-steps b:not(#_):not(#_){display:block;font-size:20px;color:#1D242B;margin:0 0 2px}
+html body .clp-pros .clp-pros-steps p:not(#_):not(#_){margin:0;color:#3A4654}
+html body .clp-pros .clp-pros-ph:not(#_):not(#_){margin:0;border-radius:22px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(20,40,70,.45);aspect-ratio:475/301}
+html body .clp-pros .clp-pros-ph img:not(#_):not(#_){display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){html body .clp-pros .clp-pros-g:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:28px}
+html body .clp-pros .clp-pros-ph:not(#_):not(#_){order:-1}}

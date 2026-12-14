@@ -126,3 +126,4 @@ Cropped to 4:5 from each brand's own website; trademarks and images belong to th
 ## Real store photos (Al Karama), added 2026-12-13
 | assets/opt/img_karama-interior-*.webp | Owner's photo IMG20261212152735.jpg (WeTransfer 2026-12-12), About hero |
 | assets/opt/img_karama-front-*.webp | Owner's photo IMG20261212152639.jpg (WeTransfer 2026-12-12), Stores hero |
+| assets/lenses/cl-prosthetic-475.webp | Supplied by the site owner (2026-12-13) for the Prosthetic lenses section; source not stated |
