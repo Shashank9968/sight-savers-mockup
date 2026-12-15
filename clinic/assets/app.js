@@ -262,7 +262,7 @@ if(bk){
     if(!nm.value.trim()){mark(nm,true);msgs.push((AR?'أدخل اسمك.':'Enter your name.'));if(!first)first=nm;}else mark(nm,false);
     if(!telOk(tel.value)){mark(tel,true);msgs.push((AR?'أدخل رقم هاتف متحرك إماراتي، مثل 050 123 4567.':'Enter a UAE mobile number, e.g. 050 123 4567.'));if(!first)first=tel;}else mark(tel,false);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){mark(em,true);msgs.push((AR?'أدخل بريدك الإلكتروني، مثل name@example.com.':'Enter your email address, e.g. name@example.com.'));if(!first)first=em;}else mark(em,false);
-    E('details').textContent=msgs.join(' ');
+    E('details').innerHTML=msgs.join(' ').replace(/(0\d{2} \d{3} \d{4})/g,'<bdi dir="ltr" translate="no" class="notranslate">$1</bdi>');/* msgs are fixed strings, safe for innerHTML */
     if(first){$('[data-err="all"]').textContent=(AR?'يُرجى إكمال الخطوات المحددة.':'Please complete the highlighted steps.');first.focus();return;}
     /* BD-14: send for real; success only after an OK from the WordPress handler or FormSubmit. No reference number. */
     const sv=strip(S('svc').closest('label').querySelector('h3').innerHTML),st=strip(S('store').closest('label').querySelector('h3').innerHTML);

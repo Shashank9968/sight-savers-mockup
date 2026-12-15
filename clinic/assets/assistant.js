@@ -70,6 +70,8 @@
   };
 
   /* ---------- helpers ---------- */
+  // phone numbers stay LTR and untouched by Google Translate
+  function ph(s) { return esc(s).replace(/(\+971(?: \d{1,4}){3,4}|0\d{2} \d{3} \d{4})/g, '<bdi dir="ltr" translate="no" class="notranslate">$1</bdi>'); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function h(tag, attrs, html) {
     var e = document.createElement(tag);
@@ -181,7 +183,7 @@
         return '<div class="sa-f"><label for="sa-' + k + '">' + esc(label) + '</label>' +
           (k === 'notes' ? '<textarea id="sa-' + k + '" name="' + k + '" rows="2" maxlength="1000"></textarea>'
             : '<input id="sa-' + k + '" name="' + k + '" type="' + type + '"' + extra + '>') +
-          (hint ? '<small id="sa-' + k + '-h">' + esc(hint) + '</small>' : '') + '<small class="sa-err" id="sa-' + k + '-e"></small></div>';
+          (hint ? '<small id="sa-' + k + '-h">' + ph(hint) + '</small>' : '') + '<small class="sa-err" id="sa-' + k + '-e"></small></div>';
       };
       fm.innerHTML = fld('name', T.name, 'text', ' autocomplete="name" maxlength="100" required aria-describedby="sa-name-e"') +
         fld('tel', T.tel, 'tel', ' inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="sa-tel-h sa-tel-e"', T.telHint) +
@@ -193,7 +195,7 @@
         var first = null;
         [['name', !!S.name.trim(), T.eName], ['tel', telOk(S.tel), T.eTel], ['email', mailOk(S.email.trim()), T.eMail]].forEach(function (c) {
           var el = fm.elements[c[0]], er = fm.querySelector('#sa-' + c[0] + '-e');
-          er.textContent = c[1] ? '' : c[2];
+          er.innerHTML = c[1] ? '' : ph(c[2]);
           if (c[1]) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); first = first || el; }
         });
         if (first) { first.focus(); return; }
@@ -362,42 +364,36 @@
     else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
 
-  /* The launcher must never sit on links, buttons, fields or text: while its corner overlaps any of them it fades out
-     (and ignores taps), and it comes back once the corner is clear. Keyboard focus still reveals it. */
-  if (/(?:^|\/)(?:book|search)\.html$/.test(location.pathname)) root.classList.add('sa-formpage'); // hidden on phones there (CSS)
+  /* The launcher is always visible (never fades). When the page is at rest and its corner spot would sit on a link, button or field,
+     it lifts just above that control (up to 35% of the viewport); otherwise it stays in the corner. */
   var TAP = 'a[href],button,input,select,textarea,label,summary,[role=button],[role=option],[tabindex]:not([tabindex="-1"])';
-  function textIn(el, r) {
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, k = 0, rg = document.createRange();
-    while ((n = w.nextNode()) && k++ < 400) {
-      if (!n.nodeValue.trim()) continue;
-      rg.selectNodeContents(n);
-      var cr = rg.getClientRects();
-      for (var i = 0; i < cr.length; i++) { var c = cr[i]; if (c.width && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top) return true; }
+  var idle = 0;
+  function onControl(b, dy) {
+    for (var i = 0; i < 5; i++) for (var j = 0; j < 5; j++) {
+      var x = b.left - 4 + (b.width + 8) * i / 4, y = b.top - dy - 4 + (b.height + 8) * j / 4;
+      if (y < 0) return true;
+      var els = document.elementsFromPoint(Math.min(Math.max(x, 0), innerWidth - 1), Math.min(y, innerHeight - 1));
+      for (var e = 0; e < els.length; e++) { if (root.contains(els[e])) continue; if (els[e].closest(TAP)) return true; break; }
     }
     return false;
   }
-  function blocked() {
-    var b = launch.getBoundingClientRect(); if (!b.width) return false;
-    var r = { left: b.left - 6, right: b.right + 6, top: b.top - 6, bottom: b.bottom + 6 }, seen = [];
-    for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
-      var x = r.left + (r.right - r.left) * i / 3, y = r.top + (r.bottom - r.top) * j / 3;
-      var els = document.elementsFromPoint(Math.min(Math.max(x, 0), innerWidth - 1), Math.min(Math.max(y, 0), innerHeight - 1));
-      for (var e = 0; e < els.length; e++) { var el = els[e]; if (root.contains(el)) continue;
-        if (el === document.body || el === document.documentElement) break;
-        if (seen.indexOf(el) < 0) { seen.push(el); if (el.closest(TAP) || textIn(el, r)) return true; }
-        break; } // only the topmost visible element at this point matters
-    }
-    return false;
+  function place() {
+    idle = 0;
+    if (launch.hidden || root.classList.contains('is-open')) return;
+    var r = launch.getBoundingClientRect(); if (!r.width) return;
+    var t = getComputedStyle(launch).transform, m = t && t !== 'none' ? new DOMMatrix(t).m42 : 0;
+    var b = { left: r.left, width: r.width, height: r.height, top: r.top - m }, dy = 0, max = innerHeight * 0.35; // b = corner spot
+    while (dy <= max && onControl(b, dy)) dy += 8;
+    var lift = dy > max ? 0 : dy;
+    launch.style.setProperty('--sa-lift', -lift + 'px');
   }
-  var raf = 0;
-  function dodge() { raf = 0; root.classList.toggle('sa-dodge', !root.classList.contains('is-open') && blocked()); }
-  function soon() { if (!raf) raf = requestAnimationFrame(dodge); }
-  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon);
-  setInterval(function () { if (!document.hidden) soon(); }, 1000); // menus, accordions and dropdowns that open under it
+  function rest() { clearTimeout(idle); idle = setTimeout(place, 160); }
+  addEventListener('scroll', rest, { passive: true }); addEventListener('resize', rest); addEventListener('load', rest);
+  if (/(?:^|\/)(?:book|search)\.html$/.test(location.pathname)) root.classList.add('sa-formpage'); // hidden on phones there (CSS)
 
   /* Own stylesheet, loaded after the page; the launcher shows once it has its styles (it is fixed, so nothing moves). */
   var css = h('link', { rel: 'stylesheet', href: A.css });
-  css.onload = function () { launch.hidden = false; soon(); };
+  css.onload = function () { launch.hidden = false; place(); };
   document.head.appendChild(css);
   document.body.appendChild(root);
 })();

@@ -502,12 +502,9 @@ html body .acc-grp .mega-brands{margin:4px 0 6px}
 html body .nav .mega .mc-t a{font:inherit;letter-spacing:inherit;min-height:48px;display:flex;max-width:100%;white-space:normal;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 /* sticky header: fully opaque once anything can scroll under it (the transparent-over-hero state at the very top stays) */
 html body:not(.ohero) header.hdr,html body header.hdr.m-scrolled{background-color:rgb(245,249,254)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* homepage hero: Book button + scleral/keratoconus line, in the first screen at every width */
+/* homepage hero: Book button, in the first screen at every width */
 html body .xq1 .xq-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;max-width:560px}
 html body .xq1 .xq-cta .xq-book{min-height:48px;padding-inline:22px;flex:none}
-html body .xq1 .xq-kc{color:#fff;font-size:16px;line-height:1.35;min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-shadow:0 1px 2px rgba(13,27,42,.45)}
-html body .xq1 .xq-kc:hover{text-decoration-thickness:2px}
-@media (max-width:420px){html body .xq1 .xq-cta{gap:4px 14px;margin-bottom:12px}}
 /* 761-860px (tablet portrait): wordmark + Book button in the header (tagline makes room) */
 @media (min-width:761px) and (max-width:860px){
   html body .hdr .brand .word:not(#_){display:block;white-space:normal;max-width:136px;font-size:14px!important;line-height:1.25}
@@ -516,9 +513,9 @@ html body .xq1 .xq-kc:hover{text-decoration-thickness:2px}
   html body .hdr .hr > .btn-book:not(#_){display:inline-flex}
   html body .hdr .hr > .btn-book .t{display:none}
 }
-/* phones: the hero grows by the Book/scleral row so the headline keeps its place under the header */
+/* phones: the hero grows by the Book row so the headline keeps its place under the header */
 @media (max-width:760px){
-  html body.h17 .xq1:not(#_){height:calc(72svh + 112px);min-height:632px}
+  html body.h17 .xq1:not(#_){height:calc(72svh + 64px);min-height:584px}
 }
 /* narrow phones: hero chips stay inside the glass card (long labels wrap instead of overflowing) */
 @media (max-width:760px){
@@ -536,3 +533,76 @@ html[dir=rtl] body .cz-go .ico,html[dir=rtl] body .acc-all .ico,html[dir=rtl] bo
   html body .hdr .nav-top:not(#_){padding-inline:6px!important}
   html body .hdr .hr > .btn-book:not(#_){padding-inline:18px!important}
 }
+/* ===== owner fixes 5 ===== */
+/* Category cards: one arrow on every card, same 44px circle in the bottom-end corner. Wide cards keep the text beside it
+   (text reserves the arrow's width); narrow cards (half-width on phones, 1/6 on desktop) stack the text above it, so text never runs under the arrow. */
+html body .cols .col-t .col-go:not(#_):not(#_){display:grid!important;width:44px;height:44px;inset-inline-end:var(--cg-pad);bottom:var(--cg-pad)}
+html body .cols .col-t{--cg-pad:clamp(16px,2vw,28px)}
+html body .cols .col-t .col-x:not(#_):not(#_){padding:var(--cg-pad)}
+html body .cols :is(.col-0,.col-1) .col-x:not(#_):not(#_){padding-inline-end:calc(var(--cg-pad) + 44px + 12px)!important}
+html body .cols :is(.col-2,.col-3,.col-4,.col-5) .col-x:not(#_):not(#_){padding-bottom:calc(var(--cg-pad) + 44px + 10px)}
+html body .cols .col-t:after{background:linear-gradient(0deg,rgba(20,26,32,.78) 0%,rgba(20,26,32,.18) 60%,rgba(20,26,32,0) 100%)}
+@media (max-width:760px){html body .cols :is(.col-2,.col-3,.col-4,.col-5) .col-x b:not(#_):not(#_){font-size:20px;line-height:1.1}
+  html body .cols :is(.col-2,.col-3,.col-4,.col-5) .col-x small:not(#_):not(#_){font-size:14px;line-height:1.3}}
+/* Phone/tablet header: "SIGHT SAVERS OPTICS" on one line (14px). The full line is 155px wide; next to four 48px controls it cannot fit
+   below 430px (Arabic "English" switch is the widest). Owner: keep search, drop the solid green WhatsApp button up to 860px
+   (header is tight through tablet); WhatsApp stays in the menu drawer and page CTAs. Gaps and the logo mark tighten slightly. */
+@media (max-width:860px){
+  html body :is(.hdr,.drawer) .brand .word:not(#_#_#_#_#_){max-width:none!important;white-space:nowrap!important;letter-spacing:.02em!important}
+  html body :is(.hdr,.drawer) .brand .word .info-nb:not(#_#_#_#_#_){white-space:nowrap!important}
+}
+@media (max-width:760px){
+  html body .hdr > .wrap:not(#_#_#_#_#_){padding-inline:10px!important;column-gap:4px!important}
+  html body .hdr .brand:not(#_#_#_#_#_){gap:8px!important;min-width:0}
+  html body .hdr .brand .mark:not(#_#_#_#_#_){width:24px!important;height:11px!important;flex:none}
+  html body .hdr .hr .info-lang-btn:not(#_#_#_#_#_){padding-inline:2px!important;font-size:14px!important}
+  html body .hdr > .wrap > .hr:not(#_#_#_#_#_){justify-self:end}
+}
+@media (max-width:860px){html body .hdr .hr > .wa:not(#_#_#_#_#_){display:none!important}}
+/* cosmos.css hid search below 375px only to make room for that WhatsApp button; with it gone, search fits at 360 too */
+@media (max-width:374px){html body .hdr .hr [data-search]:not(#_#_#_#_#_){display:flex!important}}
+@media (max-width:374px){html body :is(.hdr,.drawer) .brand .word:not(#_#_#_#_#_){letter-spacing:0!important}
+  html body .hdr > .wrap:not(#_#_#_#_#_){padding-inline:8px!important}
+  html body .hdr .brand:not(#_#_#_#_#_){gap:6px!important}
+  html body .hdr .brand .mark:not(#_#_#_#_#_){width:22px!important;height:10px!important}}
+
+/* fixes6 #4/#5: category tiles: photo on top, caption bar below, so no text ever sits on a face */
+html body .cols .col-t:not(#_):not(#_){display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid var(--line);container-type:inline-size}
+html body .cols .col-t:after{content:none}
+html body .cols .col-t img:not(#_):not(#_){position:static;flex:1 1 0;min-height:0;height:auto;outline:0}
+html body .cols .col-t .col-x:not(#_):not(#_){position:relative;inset:auto;z-index:1;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:center;padding:14px 16px!important}
+html body .cols .col-t .col-x b:not(#_):not(#_){grid-column:1;font-size:clamp(18px,1.5vw,24px);line-height:1.15;color:var(--ink)}
+html body .cols .col-t .col-x small:not(#_):not(#_){grid-column:1;font-size:15px;line-height:1.3;color:#4A5560}
+html body .cols .col-t .col-go:not(#_):not(#_){position:static;grid-column:2;grid-row:1/span 2;width:44px;height:44px;background:#EEF1F4;color:var(--ink)}
+/* narrow tiles (768 desktop grid, phone half tiles): arrow drops under the text, at the end */
+@container (max-width:210px){
+  html body .cols .col-t .col-x:not(#_):not(#_){grid-template-columns:1fr;padding:12px!important}
+  html body .cols .col-t .col-x b:not(#_):not(#_){font-size:16px}
+  html body .cols .col-t .col-x small:not(#_):not(#_){font-size:14px}
+  html body .cols .col-t .col-go:not(#_):not(#_){grid-column:1;grid-row:auto;justify-self:end;margin-top:6px}}
+html body .cols .col-t .col-go:not(#_):not(#_){align-self:center}
+@container (max-width:210px){html body .cols .col-t .col-x:not(#_):not(#_){grid-template-rows:auto auto 1fr;align-content:stretch}html body .cols .col-t .col-go:not(#_):not(#_){grid-row:3;align-self:end}}
+/* equal photo heights per row: desktop caption has one fixed minimum; phones use fixed photo heights and the caption takes the rest */
+@media (min-width:761px){html body .cols .col-t .col-x:not(#_):not(#_){min-height:112px;align-content:center}}
+@media (max-width:760px){html body.h17 .cols:not(#_){grid-auto-rows:auto}
+  html body .cols .col-t img:not(#_):not(#_){flex:none;height:150px}
+  html body .cols :is(.col-0,.col-1) img:not(#_):not(#_){height:180px}
+  html body .cols .col-t .col-x:not(#_):not(#_){flex:1;align-content:center}}
+/* fixes6 #6: AR store hours on their own line */
+html body .stores .s-hrs{display:block}
+/* fixes6 #7: serif h2/h3 line-height >= 1.12 so descenders clear the next line (AR headings already >= 1.12) */
+html:not([dir=rtl]) body :is(h2.d2,h2.d3,h2.h-disp,h2.hs-h2,.hd>h2,.hq-rh h2,.lx-bcard h3):not(#_#_#_#_#_#_){line-height:1.2!important}
+/* fixes6 #9: keratoconus tags as a plain comma-separated line; jump strip fades at the scrolling end while more items remain */
+html body main ul.eg-tags:not(#_#_#_#_){display:block;margin:6px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5;color:var(--ink-2)}
+html body main ul.eg-tags li:not(#_#_#_#_){display:inline;padding:0;border:0;border-radius:0;background:none;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
+html body main ul.eg-tags li+li:before{content:", "}
+html[dir=rtl] body main ul.eg-tags li+li:before{content:"، "}
+html body .kc-jump ul.kc-more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+html[dir=rtl] body .kc-jump ul.kc-more{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent)}
+/* fixes6 #10: stores hero at tablet width: shift the crop so "SIGHT" isn't cut (the slice is ~64% of the photo wide here, so the whole sign can't fit) */
+@media (min-width:761px) and (max-width:900px){html body .shx-hero .shx-media img[src*="karama-front"]:not(#_#_){object-position:18% 30%}}
+/* fixes6 #11: tablet: keep the numbered services list compact so text and arrows stay close (start-aligned under the heading) */
+@media (min-width:600px) and (max-width:1023px){html body main ul.cz-svs:not(#_#_#_#_){max-width:560px;margin-inline:0 auto}}
+/* fixes6 #12: booking reminder checkbox: 28px box, whole row is a >=48px tap target */
+html body label.consent:not(#_#_#_){min-height:48px;align-items:center;cursor:pointer}
+html body label.consent input[type=checkbox]:not(#_#_#_){width:28px;height:28px;min-width:28px;margin:0;flex:none}

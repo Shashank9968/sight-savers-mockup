@@ -18,7 +18,8 @@
   box-shadow:0 1px 2px rgba(13,27,42,.18),0 8px 24px -6px rgba(13,27,42,.35);
   transition:transform .15s var(--sa-ease),background-color .15s ease}
 .sa-launch:hover{background:#0D1B2A}
-.sa-launch:active{transform:scale(.96)}
+.sa-launch{transform:translateY(var(--sa-lift,0px))}
+.sa-launch:active{transform:translateY(var(--sa-lift,0px)) scale(.96)}
 .sa-launch:focus-visible{outline:3px solid var(--sa-ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .sa-i-chat{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sa[dir=rtl] .sa-i-chat{transform:scaleX(-1)}
@@ -155,14 +156,15 @@
   .sa-step.is-cur>*{animation:none}
 }
 
-/* Launcher stays clear of content: fades out while over links/buttons/fields/text (class set by assistant.js),
-   smaller on phones and narrow desktops, hidden on phones on the booking and search pages. */
-.sa-launch{transition:transform .15s var(--sa-ease),background-color .15s ease,opacity .18s ease}
-.sa-dodge .sa-launch:not(:focus-visible){opacity:0;pointer-events:none;transform:scale(.9)}
+/* Launcher is always visible: small, in the corner; at rest it lifts above any control under it (assistant.js). */
+.sa-launch{transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .15s ease}
 @media (max-width:1339px){.sa-launch{width:48px;height:48px}.sa-i-chat{width:22px;height:22px}}
 @media (max-width:760px){
   .sa-launch{inset-inline-end:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
   .sa[dir=rtl] .sa-launch{inset-inline-end:calc(10px + env(safe-area-inset-left))}
-  .sa-formpage:not(.is-open) .sa-launch{display:none}
 }
-@media (prefers-reduced-motion:reduce){.sa-launch,.sa-dodge .sa-launch{transition:none}}
+/* booking and search pages on phones and tablet portrait: the form fills the width, so there is no free corner; the launcher hides there */
+@media (max-width:860px){.sa-formpage:not(.is-open) .sa-launch{display:none}}
+/* the page end scrolls clear of the launcher (48px + 12px from the bottom) */
+@media (max-width:1339px){footer.ftr{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.sa-launch{transition:none}}

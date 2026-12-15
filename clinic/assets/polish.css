@@ -159,3 +159,19 @@ html body main .consent:not(#_#_#_#_){padding:12px 14px;margin:6px -14px 0}
 /* RGP section: product shot (white bg, text on box) shown whole and unmirrored */
 html body main .clp-ph.clp-ph-prod:not(#_#_#_#_){position:static;aspect-ratio:4/3;background:#fff;border:1px solid var(--line)}
 html body main .clp-ph.clp-ph-prod img:not(#_#_#_#_){object-fit:contain;transform:none}
+/* About: calm inline text links inside paragraphs (same size/weight as the sentence, simple underline) */
+html body main a.ab-tl:not(#_#_#_#_){font:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color .15s ease-out}
+html body main a.ab-tl:hover:not(#_#_#_#_){text-decoration-color:currentColor}
+
+/* About: welcome/founder body copy, founder block (portrait first in .about-founder-grid; two columns from 760px). Portrait is top-anchored (50% 0): the source has little headroom, so any vertical crop must come off the bottom, never the head. Frame: --r-lg corners (homepage photo radius), soft wine-tint block offset to the inline-end/bottom (mirrors in RTL via logical insets), 12px on phones so it stays inside the wrap padding. */
+html body main .about-pg .about-p:not(#_#_#_#_){max-width:640px!important;font-size:clamp(18px,calc(16.5px + .3vw),19px)!important;line-height:1.6!important}
+html body main .about-founder-grid{display:grid;gap:28px}
+html body main .about-founder-txt>h2:not(#_#_#_#_){margin:0!important}
+html body main .about-role:not(#_#_#_#_){margin:8px 0 20px!important;font-size:17px!important;line-height:1.4!important;font-weight:600!important;color:var(--pl-slate)!important}
+html body main .about-focus:not(#_#_#_#_){margin:16px 0 0!important;max-width:640px;font-size:17px!important;line-height:1.5!important;color:var(--pl-slate)!important}
+html body main .about-founder-fig{margin:0 12px 12px 0;margin-inline:0 12px;position:relative;isolation:isolate;--fo:12px}
+html body main .about-founder-fig::before{content:"";position:absolute;inset-block:var(--fo) calc(var(--fo)*-1);inset-inline:var(--fo) calc(var(--fo)*-1);z-index:-1;border-radius:var(--r-lg,24px);background:color-mix(in srgb,#961C31 9%,#fff)}
+html body main .about-founder-fig img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:320px;object-fit:cover;object-position:50% 0;border-radius:var(--r-lg,24px);outline:1px solid oklch(0 0 0/.1);outline-offset:-1px;background:#F7F8FA;box-shadow:0 1px 2px oklch(0 0 0/.06),0 14px 32px -16px oklch(0 0 0/.22)}
+@media (min-width:760px){html body main .about-founder-grid:has(>figure){grid-template-columns:minmax(240px,360px) minmax(0,1fr);align-items:center;column-gap:clamp(32px,5vw,64px)}html body main .about-founder-fig{--fo:18px;margin-inline-end:18px;margin-block-end:18px}html body main .about-founder-fig img{max-height:none}}
+html body main .about-why .gf-ol:not(#_#_#_#_){grid-template-columns:minmax(0,1fr)!important;max-width:760px!important}
+html body main .about-nw:not(#_#_#_#_){white-space:nowrap!important}

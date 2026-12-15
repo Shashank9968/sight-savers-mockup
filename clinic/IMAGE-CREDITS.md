@@ -127,3 +127,7 @@ Cropped to 4:5 from each brand's own website; trademarks and images belong to th
 | assets/opt/img_karama-interior-*.webp | Owner's photo IMG20261212152735.jpg (WeTransfer 2026-12-12), About hero |
 | assets/opt/img_karama-front-*.webp | Owner's photo IMG20261212152639.jpg (WeTransfer 2026-12-12), Stores hero |
 | assets/lenses/cl-prosthetic-{640,1024,1600}.webp | Supplied by the site owner (2026-12-13) for the Prosthetic lenses section; source not stated |
+
+## Eye test cards (homepage + eye-tests page), added 2026-12-14 (Pexels License, free to use)
+| assets/img/eyetest-phoropter-{640,1024,1600}.webp | Pexels 5752269 "Modern professional equipment for checking eyesight", Ksenia Chernaya: https://www.pexels.com/photo/modern-professional-equipment-for-checking-eyesight-5752269/ |
+| assets/img/eyetest-chart-{640,1024,1600}.webp | Pexels 5754242 "Stylish medical glasses placed on optotype", Skyler Ewing: https://www.pexels.com/photo/stylish-medical-glasses-placed-on-optotype-5754242/ |
