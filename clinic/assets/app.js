@@ -210,7 +210,8 @@ const bk=$('#bkf');
 if(bk){
   const S=s=>bk.querySelector(`input[name="${s}"]:checked`);
   const txt=el=>el?strip(el.closest('label').querySelector('h3, b')?el.closest('label').querySelector('h3').innerHTML:el.value):'';
-  const dayTxt=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});};
+  const dayTxt=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString(AR?'ar-u-nu-latn':'en-GB',{weekday:AR?'long':'short',day:'numeric',month:AR?'long':'short'});};
+  const NC=AR?'لم يُختر بعد':'Not chosen yet';
   const pre=(n,v)=>{const r=v&&bk.querySelector(`input[name="${n}"][value="${v}"]`);if(r&&!r.disabled)r.checked=true;};
   /* BD-17: days from today in Dubai (UTC+4 all year, no DST), so the list never shows past days whatever the browser's timezone. */
   const dxb=()=>{const d=new Date(Date.now()+4*36e5);return{day:d.toISOString().slice(0,10),hm:d.toISOString().slice(11,16)};};
@@ -236,10 +237,12 @@ if(bk){
     setSlots();
     const sv=S('svc'),st=S('store'),dy=S('day'),sl=S('slot');
     const svT=sv?strip(sv.closest('label').querySelector('h3').innerHTML):'';const stT=st?strip(st.closest('label').querySelector('h3').innerHTML):'';
-    $('[data-sum="svc"]').innerHTML=sv?esc(svT)+'<br><span class="small muted">'+esc((()=>{const meta=sv.closest('label').querySelector('.meta');const parts=meta?Array.from(meta.children).map(x=>x.textContent.trim()).filter(Boolean):[];return parts.join(' · ');})())+'</span>':'Not chosen yet';
-    $('[data-sum="store"]').textContent=st?stT:'Not chosen yet';
-    $('[data-sum="time"]').innerHTML=dy?esc(dayTxt(dy.value)+(sl?', '+sl.value:' (pick a time)'))+'':'Not chosen yet';
-    const msg='Hello Sight Savers Optics, I’d like to book '+(sv?'a '+svT.replace(/^./,c=>c.toLowerCase()):'an appointment')+(st?' at '+stT:'')+(dy?', preferably '+dayTxt(dy.value)+(sl?', '+sl.value:''):'')+'.';
+    $('[data-sum="svc"]').innerHTML=sv?esc(svT)+'<br><span class="small muted">'+esc((()=>{const meta=sv.closest('label').querySelector('.meta');const parts=meta?Array.from(meta.children).map(x=>x.textContent.trim()).filter(Boolean):[];return parts.join(' · ');})())+'</span>':NC;
+    $('[data-sum="store"]').textContent=st?stT:NC;
+    $('[data-sum="time"]').innerHTML=dy?esc(dayTxt(dy.value)+(sl?(AR?'، ':', ')+sl.value:(AR?' (اختر وقتاً)':' (pick a time)')))+'':NC;
+    // "book: <service>" avoids article errors ("a scleral lenses"); AR page gets a fully Arabic sentence
+    const msg=AR?'مرحباً Sight Savers Optics، أود حجز '+(sv?'موعد: '+svT:'موعد')+(st?' في فرع '+stT:'')+(dy?'، ويُفضّل '+dayTxt(dy.value)+(sl?'، الساعة '+sl.value:''):'')+'.'
+      :'Hello Sight Savers Optics, I’d like to book'+(sv?': '+svT:' an appointment')+(st?' at '+stT:'')+(dy?', preferably '+dayTxt(dy.value)+(sl?', '+sl.value:''):'')+'.';
     $('[data-wa-preview]').textContent=msg;$$('[data-wa-book]').forEach(a=>{a.dataset.wa=msg;a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);});
     $$('.step',bk).forEach(s=>{const k=s.dataset.step;const e=$(`[data-err="${k}"]`,s);if(e&&e.textContent){
       if((k==='svc'&&sv)||(k==='store'&&st)||(k==='time'&&dy&&sl))e.textContent='';}});
@@ -264,7 +267,7 @@ if(bk){
     /* BD-14: send for real; success only after an OK from the WordPress handler or FormSubmit. No reference number. */
     const sv=strip(S('svc').closest('label').querySelector('h3').innerHTML),st=strip(S('store').closest('label').querySelector('h3').innerHTML);
     const when=dayTxt(S('day').value)+', '+S('slot').value;
-    const cmsg='Hello Sight Savers Optics, I have a question about my appointment request ('+sv+', '+st+', '+when+').';
+    const cmsg=AR?'مرحباً Sight Savers Optics، لدي سؤال عن طلب موعدي ('+sv+'، '+st+'، '+when+').':'Hello Sight Savers Optics, I have a question about my appointment request ('+sv+', '+st+', '+when+').';
     const cf=$('[data-confirm]'),errAll=$('[data-err="all"]'),btns=$$('button[form="bkf"],#bkf [type=submit]');
     const fn=esc(nm.value.trim().split(' ')[0]),mail=em.value.trim();
     const busy=b=>btns.forEach(x=>{x.disabled=b;if(b)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy');});

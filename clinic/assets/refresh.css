@@ -68,12 +68,9 @@ html body.lv-large main :is(figure,[class*=fig],[class*=slider],[class*=lvf]) :i
 }
 
 /* phones and tablets */
-@media (max-width:700px){   /* phones: small square photo beside the text, as on the Vision care page */
+@media (max-width:700px){   /* phones: photo stays on top, full width (the side photo squeezed to a thin strip) */
   html body .hq-row.ss-tests:not(#_):not(#_){grid-template-columns:1fr;gap:12px}
-  html body .ss-tests .hq-pc:not(#_):not(#_){flex-direction:row;align-items:stretch;border-radius:18px}
-  html body .ss-tests .hq-pi:not(#_):not(#_){flex:0 0 112px;width:112px;aspect-ratio:auto!important;align-self:stretch;min-height:112px;position:relative}
-  html body .ss-tests .hq-pi img:not(#_):not(#_){position:absolute!important;inset:0}
-  html body .ss-tests .hq-pi img.ss-contain:not(#_):not(#_){object-fit:contain;object-position:50% 50%;background:#fff}
+  html body .ss-tests .hq-pc:not(#_):not(#_){border-radius:18px}
   html body .ss-tests .hq-pb:not(#_):not(#_){padding:12px 14px 14px;gap:2px}
   html body .ss-tests .hq-pb h3:not(#_):not(#_){font-size:18px!important}
   html body .ss-tests .hq-pb .mt:not(#_):not(#_){font-size:15px;line-height:1.45}
@@ -497,3 +494,45 @@ html body .clp-pros .clp-pros-ph:not(#_):not(#_){margin:0;border-radius:22px;ove
 html body .clp-pros .clp-pros-ph img:not(#_):not(#_){display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){html body .clp-pros .clp-pros-g:not(#_):not(#_){grid-template-columns:minmax(0,1fr);gap:28px}
 html body .clp-pros .clp-pros-ph:not(#_):not(#_){order:-1}}
+
+/* ===== review fixes (batch 1) ===== */
+/* Frames menu: brand names as plain text, not filter links */
+html body .mega-brands{font-size:16px;line-height:1.7;margin:6px 0 0;color:var(--ink,#111)}
+html body .acc-grp .mega-brands{margin:4px 0 6px}
+html body .nav .mega .mc-t a{font:inherit;letter-spacing:inherit;min-height:48px;display:flex;max-width:100%;white-space:normal;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+/* sticky header: fully opaque once anything can scroll under it (the transparent-over-hero state at the very top stays) */
+html body:not(.ohero) header.hdr,html body header.hdr.m-scrolled{background-color:rgb(245,249,254)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* homepage hero: Book button + scleral/keratoconus line, in the first screen at every width */
+html body .xq1 .xq-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;max-width:560px}
+html body .xq1 .xq-cta .xq-book{min-height:48px;padding-inline:22px;flex:none}
+html body .xq1 .xq-kc{color:#fff;font-size:16px;line-height:1.35;min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-shadow:0 1px 2px rgba(13,27,42,.45)}
+html body .xq1 .xq-kc:hover{text-decoration-thickness:2px}
+@media (max-width:420px){html body .xq1 .xq-cta{gap:4px 14px;margin-bottom:12px}}
+/* 761-860px (tablet portrait): wordmark + Book button in the header (tagline makes room) */
+@media (min-width:761px) and (max-width:860px){
+  html body .hdr .brand .word:not(#_){display:block;white-space:normal;max-width:136px;font-size:14px!important;line-height:1.25}
+  html body .hdr .brand .word .info-nb{white-space:normal}
+  html body .hdr .brand .brand-tag:not(#_){display:none}
+  html body .hdr .hr > .btn-book:not(#_){display:inline-flex}
+  html body .hdr .hr > .btn-book .t{display:none}
+}
+/* phones: the hero grows by the Book/scleral row so the headline keeps its place under the header */
+@media (max-width:760px){
+  html body.h17 .xq1:not(#_){height:calc(72svh + 112px);min-height:632px}
+}
+/* narrow phones: hero chips stay inside the glass card (long labels wrap instead of overflowing) */
+@media (max-width:760px){
+  html body.h17 .xq-glass .hq-chips:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.h17 .xq-glass .hq-chip:not(#_){min-width:0;white-space:normal;text-align:start;line-height:1.2}
+}
+/* contact lenses: reorder line under the brands */
+html body .cl-reorder{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+html body .cl-reorder p{font-size:17px;line-height:1.4;margin:0}
+/* RTL: forward arrows point left (homepage numbered services list, drawer "all" links, drawer chevrons) */
+html[dir=rtl] body .cz-go .ico,html[dir=rtl] body .acc-all .ico,html[dir=rtl] body .drawer .ico:has(use[href="#i-chev"]){transform:scaleX(-1)}
+@media (hover:hover){html[dir=rtl] body .cz-sv:hover .cz-go{transform:translateX(-4px)}}
+/* 1280-1399px: full nav + Book button fit inside the header padding (was ~5px horizontal overflow at 1280) */
+@media (min-width:1280px) and (max-width:1399px){
+  html body .hdr .nav-top:not(#_){padding-inline:6px!important}
+  html body .hdr .hr > .btn-book:not(#_){padding-inline:18px!important}
+}

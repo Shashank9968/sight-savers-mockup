@@ -57,7 +57,7 @@
     qLenses: 'Read about contact lenses.', lensPage: 'About contact lenses',
     qContact: 'Message us on WhatsApp, call us or send an email.', chat: 'Chat with us', call: 'Main line', write: 'Write to us',
     contactSec: 'Contact us', callStore: 'Or call a store directly', waHi: 'Hello Sight Savers Optics, I have a question.',
-    waBook: function (sv, st, when) { return 'Hello Sight Savers Optics, I’d like to book ' + (sv ? 'a ' + sv.replace(/^./, function (c) { return c.toLowerCase(); }) : 'an appointment') + (st ? ' at ' + st : '') + (when ? ', preferably ' + when : '') + '.'; },
+    waBook: function (sv, st, when) { return 'Hello Sight Savers Optics, I’d like to book' + (sv ? ': ' + sv : ' an appointment') + (st ? ' at ' + st : '') + (when ? ', preferably ' + when : '') + '.'; },
     doneTag: 'Request sent', doneH: 'Your appointment request has been sent.',
     done: function (fn, sv, st, when, mail) {
       return '<p>Thank you, ' + fn + '. We’ve received your request for <b>' + sv + '</b> at <b>' + st + '</b>, ' + when + '. <b>This is not a confirmed appointment yet.</b> Our team will message or call you to confirm the time.</p>' +
@@ -362,9 +362,42 @@
     else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
 
+  /* The launcher must never sit on links, buttons, fields or text: while its corner overlaps any of them it fades out
+     (and ignores taps), and it comes back once the corner is clear. Keyboard focus still reveals it. */
+  if (/(?:^|\/)(?:book|search)\.html$/.test(location.pathname)) root.classList.add('sa-formpage'); // hidden on phones there (CSS)
+  var TAP = 'a[href],button,input,select,textarea,label,summary,[role=button],[role=option],[tabindex]:not([tabindex="-1"])';
+  function textIn(el, r) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, k = 0, rg = document.createRange();
+    while ((n = w.nextNode()) && k++ < 400) {
+      if (!n.nodeValue.trim()) continue;
+      rg.selectNodeContents(n);
+      var cr = rg.getClientRects();
+      for (var i = 0; i < cr.length; i++) { var c = cr[i]; if (c.width && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top) return true; }
+    }
+    return false;
+  }
+  function blocked() {
+    var b = launch.getBoundingClientRect(); if (!b.width) return false;
+    var r = { left: b.left - 6, right: b.right + 6, top: b.top - 6, bottom: b.bottom + 6 }, seen = [];
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
+      var x = r.left + (r.right - r.left) * i / 3, y = r.top + (r.bottom - r.top) * j / 3;
+      var els = document.elementsFromPoint(Math.min(Math.max(x, 0), innerWidth - 1), Math.min(Math.max(y, 0), innerHeight - 1));
+      for (var e = 0; e < els.length; e++) { var el = els[e]; if (root.contains(el)) continue;
+        if (el === document.body || el === document.documentElement) break;
+        if (seen.indexOf(el) < 0) { seen.push(el); if (el.closest(TAP) || textIn(el, r)) return true; }
+        break; } // only the topmost visible element at this point matters
+    }
+    return false;
+  }
+  var raf = 0;
+  function dodge() { raf = 0; root.classList.toggle('sa-dodge', !root.classList.contains('is-open') && blocked()); }
+  function soon() { if (!raf) raf = requestAnimationFrame(dodge); }
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon);
+  setInterval(function () { if (!document.hidden) soon(); }, 1000); // menus, accordions and dropdowns that open under it
+
   /* Own stylesheet, loaded after the page; the launcher shows once it has its styles (it is fixed, so nothing moves). */
   var css = h('link', { rel: 'stylesheet', href: A.css });
-  css.onload = function () { launch.hidden = false; };
+  css.onload = function () { launch.hidden = false; soon(); };
   document.head.appendChild(css);
   document.body.appendChild(root);
 })();

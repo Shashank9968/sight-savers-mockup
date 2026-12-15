@@ -154,3 +154,15 @@
   .sa-panel{transform:none}
   .sa-step.is-cur>*{animation:none}
 }
+
+/* Launcher stays clear of content: fades out while over links/buttons/fields/text (class set by assistant.js),
+   smaller on phones and narrow desktops, hidden on phones on the booking and search pages. */
+.sa-launch{transition:transform .15s var(--sa-ease),background-color .15s ease,opacity .18s ease}
+.sa-dodge .sa-launch:not(:focus-visible){opacity:0;pointer-events:none;transform:scale(.9)}
+@media (max-width:1339px){.sa-launch{width:48px;height:48px}.sa-i-chat{width:22px;height:22px}}
+@media (max-width:760px){
+  .sa-launch{inset-inline-end:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
+  .sa[dir=rtl] .sa-launch{inset-inline-end:calc(10px + env(safe-area-inset-left))}
+  .sa-formpage:not(.is-open) .sa-launch{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sa-launch,.sa-dodge .sa-launch{transition:none}}

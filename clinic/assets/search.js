@@ -48,7 +48,9 @@ function search(q){
   const qt=toks(q);if(!qt.length||!IDX)return {qt,res:[],med:false};
   let res=[];
   for(const d of IDX.docs){const s=scoreDoc(d,qt);if(s.total>0&&s.matched>=s.need)res.push({d,s:s.total});}
-  if(!res.length){for(const d of IDX.docs){const s=scoreDoc(d,qt);if(s.matched>=1)res.push({d,s:s.total*.4});}}
+  // no doc has every term: keep only the docs matching the most terms, so one weak term alone never wins
+  if(!res.length){let best=1;const part=[];for(const d of IDX.docs){const s=scoreDoc(d,qt);if(s.matched>=1){part.push({d,s:s.total*.4,m:s.matched});if(s.matched>best)best=s.matched;}}
+    res=part.filter(r=>r.m===best);}
   const nq=norm(q);
   res.forEach(r=>{if(r.d._n.startsWith(nq))r.s+=2;r.s*=1+.08*(r.d.pop||0);});
   const med=medIntent(qt);
@@ -62,13 +64,19 @@ window.SSOsearch={load,search,suggest,norm,dl};
 /* ---------- live dropdown (combobox + listbox): header search and the home-page search ---------- */
 const KIND=AR?{clinic:'العناية بالبصر',service:'الخدمات',store:'الفروع',brand:'العلامات',faq:'مساعدة'}:{clinic:'Vision care',service:'Services',store:'Stores',brand:'Brands',faq:'Help'};
 const MAXR=7;
+/* result counts for the live regions: correct EN singular/plural and Arabic plural forms */
+const AR_PR=AR&&window.Intl&&Intl.PluralRules?new Intl.PluralRules('ar'):null;
+function nRes(n){if(!AR)return n+(n===1?' result':' results');const f=AR_PR?AR_PR.select(n):(n===0?'zero':n===1?'one':n===2?'two':n%100>=3&&n%100<=10?'few':'many');
+  return {zero:'لا توجد نتائج',one:'نتيجة واحدة',two:'نتيجتان',few:n+' نتائج'}[f]||n+' نتيجة';}
+function showing(k,n){return k<n?(AR?`عرض ${k} من ${n<=10?n+' نتائج':n+' نتيجة'}`:`Showing ${k} of ${n} results`):nRes(n);}
+window.SSOsearch_count={nRes,showing};
 function rowHtml(d){return `<span class="sdd-thumb"><img src="${esc(im(d))}" alt="" loading="lazy" decoding="async" width="56" height="56"></span>`+
   `<span class="sdd-main"><span class="sdd-t">${esc(tt(d))}</span><span class="sdd-s">${esc(bb(d))}</span></span><span class="sdd-k">${esc(KIND[d.type]||'')}</span>`;}
 function listFor(q){
   if(!q.trim()){const docs=(IDX.popular||[]).map(t=>IDX.docs.find(d=>d.title===t)).filter(Boolean);return {head:T.pop,docs,total:0,empty:false};}
-  const {res}=search(q);const seen=new Set(),docs=[];
-  for(const r of res){const k=r.d.url+'|'+tt(r.d);if(seen.has(k))continue;seen.add(k);docs.push(r.d);if(docs.length>=MAXR)break;}
-  return {head:'',docs,total:res.length,empty:!res.length};
+  const {res}=search(q);const seen=new Set(),all=[];
+  for(const r of res){const k=r.d.url+'|'+tt(r.d);if(seen.has(k))continue;seen.add(k);all.push(r.d);}
+  return {head:'',docs:all.slice(0,MAXR),total:all.length,empty:!all.length};
 }
 function makeDropdown(qi,box,st,onEscape){
   let act=-1,tmr;
@@ -81,7 +89,7 @@ function makeDropdown(qi,box,st,onEscape){
     if(qt&&total>docs.length)html+=`<a class="sdd-opt sdd-all" role="option" id="${pfx}all" href="search.html?q=${encodeURIComponent(qt)}" tabindex="-1" aria-selected="false">${T.all} (${total}) →</a>`;
     box.innerHTML=html;act=-1;qi.removeAttribute('aria-activedescendant');
     const open=!!html;qi.setAttribute('aria-expanded',open?'true':'false');box.classList.toggle('open',open);
-    clearTimeout(tmr);tmr=setTimeout(()=>{if(st)st.textContent=qt?(total?`${total} ${T.res}`:T.none):'';},400);
+    clearTimeout(tmr);tmr=setTimeout(()=>{if(st)st.textContent=qt?(total?showing(docs.length,total):T.none):'';},400);
   }
   function setAct(i){const els=items();if(!els.length)return;act=(i+els.length)%els.length;
     els.forEach((e,k)=>{e.classList.toggle('active',k===act);e.setAttribute('aria-selected',k===act?'true':'false');});
@@ -144,7 +152,7 @@ if(page){
       $$('[data-sf]').forEach(c=>{c.setAttribute('aria-pressed',c.dataset.sf===ft);$('.n',c).textContent=counts[c.dataset.sf]||0;});
       const shown=ft==='all'?res:res.filter(r=>(TY[ft]||(()=>true))(r.d));
       list.innerHTML=shown.slice(0,40).map((r,i)=>item(r.d,i,med)).join('');
-      cnt.textContent=q?(AR?`${shown.length} ${T.res} لـ «${q}»`:`${shown.length} result${shown.length===1?'':'s'} for “${q}”`):(AR?'اكتب للبحث':'Type to search');
+      cnt.textContent=q?(AR?`${showing(Math.min(shown.length,40),shown.length)} لـ «${q}»`:`${showing(Math.min(shown.length,40),shown.length)} for “${q}”`):(AR?'اكتب للبحث':'Type to search');
       empty.hidden=!!(q&&shown.length);
       var eh=$('[data-sempty-h]');if(eh)eh.textContent=q?(AR?`لا توجد نتائج لـ «${q}».`:`No results for “${q}”.`):'';
       const u=new URL(location);u.searchParams.set('q',q);if(ft!=='all')u.searchParams.set('type',ft);else u.searchParams.delete('type');history.replaceState(null,'',u);

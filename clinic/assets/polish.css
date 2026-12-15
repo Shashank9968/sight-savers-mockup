@@ -1,0 +1,161 @@
+/* polish.css: design polish, batch 2 (2026-12-14). Loaded after refresh.css on every page.
+   ":not(#_#_#_#_)" never matches anything; it only adds 4 ids of specificity so these rules beat
+   the ":not(#_)" chains in the older sheets. Heroes (.shx-hero, .xq1) are deliberately left out. */
+
+/* IBM Plex Sans Arabic 600 (same family the site already uses; the 600 cut was missing, so
+   Arabic headings were synthetic bold or fell back to a thin face). SIL OFL. */
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-arabic-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-arabic-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ── 1 · one type + spacing scale ─────────────────────────────────────────────
+   Body copy stays at the site's existing large reading size (21px, body.lv-large) at every width. */
+:root{--pl-h2:48px;--pl-sec:96px;--pl-tint:#F4F7FA;--pl-line:rgba(30,41,59,.12);--pl-rule:#D5DFEA;--pl-slate:#4A5563;--pl-blue:#2564B8;--pl-ink:#1D242B}
+@media (max-width:1023px){:root{--pl-h2:38px;--pl-sec:80px}}
+@media (max-width:767px){:root{--pl-h2:30px;--pl-sec:64px}}
+
+html body main :is(main>section,main>div.sec,.about-pg>section,.sv2>section,main>.wrap>section):not(.shx-hero):not(.xq1):not(.hq):not(#_#_#_#_){padding-block:var(--pl-sec)!important}
+/* continuation bands: share the section above, no second top padding */
+html body main section.sv2-myo:not(#_#_#_#_){padding-top:0!important}
+html body main :is(section.gf-why,div.cl-trust):not(#_#_#_#_){margin-top:calc(var(--pl-sec) / -2)!important;padding-top:0!important;padding-bottom:var(--pl-sec)!important}
+
+html body main :is(h2,.hs-h2):not(.sr):not(.sr-only):not(.visually-hidden):not(.shx-hero *):not(.xq1 *):not(#_#_#_#_){font-size:var(--pl-h2)!important;line-height:1.1!important;font-weight:500!important;letter-spacing:-.01em!important}
+
+/* nothing visible under 14px */
+html body .hdr .brand :is(.brand-tag,.word):not(#_#_#_#_),html body .brand-tag:not(#_#_#_#_){font-size:14px!important}
+html body .info-nb:not(#_#_#_#_){font-size:max(14px,1em)!important}
+html body .search-dd .sdd-gh:not(#_#_#_#_){font-size:14px!important}
+@media (max-width:760px){html body .hdr .brand .word:not(#_#_#_#_){max-width:150px!important;letter-spacing:.04em!important;line-height:1.2!important}
+  /* phones: the box was fixed at 104px, 2px short of "SIGHT SAVERS" at 14px, so it broke into 3 lines; size it to the first line instead */
+  html body .hdr .brand .brand-txt:not(#_#_#_#_){width:auto!important}
+  html body .hdr .brand .word:not(#_#_#_#_){max-width:112px!important}}
+/* booking panel header: the button drops below the title rather than squeezing it */
+@media (max-width:760px){html body main .hq .hq-rh:not(#_#_#_#_){flex-wrap:wrap!important;gap:12px!important}html body main .hq #hq-all:not(#_#_#_#_){white-space:nowrap!important}}
+html body main .ab-focus b:not(#_#_#_#_){font-size:15px!important}
+
+/* ── 2 · Arabic headings: one face and weight, no italic or swash ──────────── */
+html[lang=ar] body :is(main h1,main h2,main .hs-h2,.shx-h1,.xq1 h1):not(#_#_#_#_#_){font-family:'IBM Plex Sans Arabic','Instrument Sans',Tahoma,sans-serif!important;font-weight:600!important;font-style:normal!important;font-variation-settings:normal!important;letter-spacing:0!important}
+html[lang=ar] body main h2:not(.shx-hero *):not(.xq1 *):not(#_#_#_#_#_){line-height:1.35!important}
+html[lang=ar] body :is(main h1,main h2,.shx-h1,.xq1 h1) :is(em,.focus-word,i):not(#_#_#_#_){font-family:inherit!important;font-weight:inherit!important;font-style:normal!important}
+html[lang=ar] body :is(main h1,main h2) :is(em,.focus-word)::after{display:none!important}
+
+/* ── 4 · one section-header recipe ────────────────────────────────────────── */
+html body main :is(.sh .mono,.wrap>span.mono:first-child,.mono:has(+h2),.gf-eb,.sv2-eb,.pstory .in .mono):not(.shx-hero *):not(#_#_#_#_){display:block!important;font-family:var(--body,'Instrument Sans',sans-serif)!important;font-size:15px!important;line-height:1.4!important;font-weight:600!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--pl-slate)!important;margin:0 0 12px!important}
+html[lang=ar] body main :is(.sh .mono,.wrap>span.mono:first-child,.mono:has(+h2),.gf-eb,.sv2-eb,.pstory .in .mono):not(#_#_#_#_){letter-spacing:0!important;font-size:16px!important}
+html body main :is(.sv2-eb svg,.czi-badge):not(#_#_#_#_){display:none!important}
+/* no rules, swashes or underlines on section headings */
+html body main :is(h2,.hs-h2)::before,html body main :is(.hs-close,.about-close) .wrap::before,html body main span.mono::before{display:none!important}
+html body main h2 .focus-word::after{display:none!important}
+html body main h2 :is(.focus-word,em,.about-num):not(#_#_#_#_){color:inherit!important}
+html body main .cz-db h3:not(#_#_#_#_){border:0!important;padding-bottom:0!important;text-decoration:none!important}
+
+/* ── 5 · flat cool tints + hairlines instead of blurred blobs and drop shadows ── */
+html body main :is(main>section,.about-pg>section,.sv2>section,main>.wrap>section):not(.shx-hero):not(.xq1):not(#_#_#_#_){background:#fff!important;border-top:1px solid var(--pl-line)!important}
+html body main :is(main>section,.about-pg>section,.sv2>section,main>.wrap>section):not(.shx-hero):not(.xq1)::before,html body main :is(main>section,.about-pg>section,.sv2>section,main>.wrap>section):not(.shx-hero):not(.xq1)::after{background-image:none!important;filter:none!important}
+html body:not(.h17) main :is(main>section,.about-pg>section,.sv2>section,main>.wrap>section):nth-of-type(even):not(.shx-hero):not(#_#_#_#_){background:var(--pl-tint)!important}
+/* home: explicit order so paired bands share a tint */
+html body.h17 main :is(.sv2-scl,.cz-svsec,.cl-trust,section.hs:not([class*=hs-]),.gf-why,.hs-rv,.hs-close):not(#_#_#_#_#_){background:var(--pl-tint)!important}
+html body.h17 main :is(.sv2-myo,.gf-why,.hq+script+.sv2-scl,.hq+.sv2-scl):not(#_#_#_#_#_){border-top:0!important}
+html body.h17 main section.hq:not(#_#_#_#_#_){background:none!important;border-top:0!important}
+html body main div.cl-trust:not(#_#_#_#_){border-top:0!important}
+
+/* drop shadows off (buttons, form fields, focus rings and the animated figures keep theirs) */
+html body main :not(.shx-hero):not(.shx-hero *):not(.xq1):not(.xq1 *):not(.btn):not(input):not(button):not(select):not(textarea):not(:focus-visible):not([class*=mxd] *):not([class*=lvf] *):not(.lvv *):not(#_#_#_#_){box-shadow:none!important}
+/* card fills: flat white on tint, flat tint on white */
+html body main :is(.lx-bcard,.clp-feat,.eg-ph,.ab-focus,.about-timeline,.lx-cc-book):not(#_#_#_#_){background:#fff!important}
+html body main :is(.pstory,.r2-book,.clp-pros-g,.lx-bask):not(#_#_#_#_){background:var(--pl-tint)!important}
+html body main :is(main>section,.about-pg>section,.sv2>section):nth-of-type(even) :is(.pstory,.r2-book,.clp-pros-g,.lx-bask):not(#_#_#_#_),html body.h17 main .hs-close :is(.pstory):not(#_#_#_#_){background:#fff!important}
+html body main .lx-bcard::before{display:none!important}
+
+/* ── 3 · numbered, hairline-ruled rows (same recipe as the home 01-09 services list) ── */
+html body main :is(.gf-ol,.clp-steps,.clp-care,.sp-steps,.sv2-steps,.czi-list,.kc-pts):not(#_#_#_#_){list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:40px!important;row-gap:0!important;border:0!important;border-top:1px solid var(--pl-rule)!important;background:none!important;box-shadow:none!important;counter-reset:pl;max-width:none!important}
+html body main .kc-pts:not(#_#_#_#_){grid-template-columns:minmax(0,1fr)!important}
+@media (max-width:1023px){html body main :is(.gf-ol,.clp-steps,.clp-care,.sp-steps,.sv2-steps,.czi-list,.kc-pts):not(#_#_#_#_){grid-template-columns:minmax(0,1fr)!important}}
+html body main :is(.gf-ol,.clp-steps,.clp-care,.sp-steps,.sv2-steps,.czi-list,.kc-pts)>li:not(#_#_#_#_){display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;grid-auto-rows:auto!important;column-gap:16px!important;row-gap:0!important;align-items:center!important;align-content:center!important;padding:18px 4px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--pl-rule)!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:0!important;height:auto!important;position:relative!important;counter-increment:pl;text-align:start!important;transform:none!important}
+html body main :is(.gf-ol,.clp-steps,.sp-steps,.sv2-steps)>li::before,html body main :is(.gf-ol,.clp-steps,.sp-steps,.sv2-steps)>li::after{display:none!important}
+/* numbers: existing number spans, or a counter where the list had icons */
+html body main :is(.gf-ol>li>.n,.clp-steps>li>.clp-step-n,.sp-steps>li>.n,.sv2-steps>li>.sv2-num):not(#_#_#_#_),html body main :is(.clp-care,.czi-list,.kc-pts)>li::before{grid-column:1!important;grid-row:1 / span 2!important;align-self:center!important;position:static!important;inset:auto!important;display:block!important;width:auto!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-family:var(--body,'Instrument Sans',sans-serif)!important;font-size:18px!important;line-height:1.5!important;font-weight:600!important;font-style:normal!important;letter-spacing:.06em!important;color:var(--pl-blue)!important;font-variant-numeric:tabular-nums;text-align:start!important;transform:none!important;opacity:1!important}
+html body main :is(.clp-care,.czi-list,.kc-pts)>li::before{content:counter(pl,decimal-leading-zero)!important}
+html body main :is(.gf-ol,.clp-care)>li>svg,html body main :is(.czi-tick,.kc-pt-ic):not(#_#_#_#_){display:none!important}
+html body main :is(.gf-ol,.clp-steps,.clp-care,.sp-steps,.sv2-steps,.kc-pts)>li :is(h3,b):not(#_#_#_#_){grid-column:2!important;display:block!important;margin:0!important;padding:0!important;font-family:var(--body,'Instrument Sans',sans-serif)!important;font-size:21px!important;line-height:1.4!important;font-weight:600!important;font-style:normal!important;letter-spacing:0!important;color:var(--pl-ink)!important}
+html body main :is(.gf-ol,.clp-steps,.clp-care,.sp-steps,.sv2-steps)>li p:not(#_#_#_#_),html body main .kc-pts>li>span:not(.kc-pt-ic):not(#_#_#_#_){grid-column:2!important;margin:4px 0 0!important;font-size:18px!important;line-height:1.5!important;color:var(--pl-slate)!important;text-align:start!important}
+html body main .sp-steps>li>div:not(#_#_#_#_){grid-column:2!important;grid-row:1 / span 2!important;margin:0!important;padding:0!important}
+html body main .kc-pts>li>span:not(.kc-pt-ic):not(#_#_#_#_){grid-row:1 / span 2!important}
+html body main .czi-list>li>span:not(.czi-tick):not(#_#_#_#_){grid-column:2!important;grid-row:1 / span 2!important;font-size:21px!important;line-height:1.5!important;color:var(--pl-ink)!important}
+html[lang=ar] body main :is(.gf-ol,.clp-steps,.clp-care,.sp-steps,.sv2-steps,.kc-pts)>li :is(h3,b):not(#_#_#_#_){font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif!important}
+html[lang=ar] body main :is(.gf-ol>li>.n,.clp-steps>li>.clp-step-n,.sp-steps>li>.n,.sv2-steps>li>.sv2-num):not(#_#_#_#_),html[lang=ar] body main :is(.clp-care,.czi-list,.kc-pts)>li::before{letter-spacing:0!important}
+
+/* trust strip (check circles) -> one hairline-ruled row of plain labels */
+html body main .cl-trust .wrap:not(#_#_#_#_){max-width:calc(var(--wrap) + 2*var(--gut))!important;padding-inline:var(--gut)!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:0!important;border:0!important;padding-block:0!important}
+html body main .cl-trust .wrap>span:not(#_#_#_#_){flex:1 1 0!important;min-width:0!important;display:block!important;padding:16px 4px!important;margin:0!important;border:0!important;border-block:1px solid var(--pl-rule)!important;background:none!important;font-size:18px!important;line-height:1.5!important;font-weight:600!important;color:var(--pl-ink)!important;text-align:start!important}
+html body main .cl-trust .wrap>span+span:not(#_#_#_#_){border-inline-start:1px solid var(--pl-rule)!important;padding-inline-start:20px!important}
+html body main .cl-trust svg,html body main .gf-why svg{display:none!important}
+html body main .gf-why .gf-why-g:not(#_#_#_#_){display:block!important;border:0!important;padding-block:0!important}
+html body main .gf-why .gf-why-g>div:not(#_#_#_#_){display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:4px 16px!important;padding:18px 4px!important;margin:0!important;border:0!important;border-block:1px solid var(--pl-rule)!important;background:none!important}
+html body main .gf-why .gf-why-g b:not(#_#_#_#_){font-size:21px!important;font-weight:600!important;color:var(--pl-ink)!important}
+html body main .gf-why .gf-why-g span:not(#_#_#_#_){font-size:18px!important;color:var(--pl-slate)!important}
+
+/* keratoconus-style panels: the blue panel with a white panel inside -> plain ruled rows */
+html body main .czi:not(#_#_#_#_){background:none!important;border:0!important;border-radius:0!important;padding:0!important}
+html body main .czi-signs:not(#_#_#_#_){background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:8px!important}
+html body main .czi-signs>h2:not(#_#_#_#_){margin:0 0 20px!important}
+html body main .czi-signs>.muted:not(#_#_#_#_){border-top:0!important;padding-top:16px!important;margin:0!important}
+/* "Options compared" and "Who it helps": columns divided by hairlines, no boxes */
+html body main :is(.kc-opts,.cz-dbs):not(#_#_#_#_){gap:0 40px!important;border-top:1px solid var(--pl-rule)!important}
+html body main :is(.kc-opt,.cz-db):not(#_#_#_#_){background:none!important;border:0!important;border-radius:0!important;padding:24px 0 0!important}
+html body main .kc-opt .kc-opt-ph:not(#_#_#_#_){border-radius:12px!important;background:var(--pl-tint)!important;border:0!important;margin:0 0 20px!important}
+html body main :is(.kc-opt-ph,.cz-dfig) img:not(#_#_#_#_){box-shadow:none!important}
+@media (max-width:1023px){html body main :is(.kc-opts,.cz-dbs):not(#_#_#_#_){border-top:0!important}html body main :is(.kc-opt,.cz-db):not(#_#_#_#_){border-top:1px solid var(--pl-rule)!important;padding-bottom:24px!important}}
+
+/* ── 6 · home at phone width ─────────────────────────────────────────────── */
+@media (max-width:760px){
+  /* scleral (and the myopia band, same markup): heading, then the photo full width, then text, the full-size EyePal panel (original look) and the buttons */
+  html body.h17 main .sv2-scl .sv2-g:not(#_#_#_#_){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+  html body.h17 main .sv2-scl .sv2-g>div:not(.sv2-ph):not(#_#_#_#_){display:contents!important}
+  html body.h17 main .sv2-scl .sv2-eb:not(#_#_#_#_){order:1}
+  html body.h17 main .sv2-scl h2:not(#_#_#_#_){order:2;margin:0 0 20px!important}
+  html body.h17 main .sv2-scl .sv2-ph:not(#_#_#_#_){order:3;width:100%!important;max-width:none!important;margin:0 0 20px!important;aspect-ratio:4/3!important;height:auto!important}
+  html body.h17 main .sv2-scl .sv2-ph img:not(#_#_#_#_){width:100%!important;height:100%!important;object-fit:cover!important}
+  html body.h17 main .sv2-scl :is(.sv2-lead,.sv2-note):not(#_#_#_#_){order:4;margin:0 0 16px!important}
+  html body.h17 main .sv2-scl .sv2-brand:not(#_#_#_#_){order:5}
+  html body.h17 main .sv2-scl .sv2-cta:not(#_#_#_#_){order:6}
+  /* "Book an eye test": card title larger than its description */
+  html body main .hq :is(.hq-pb h3,.hq-ct h3):not(#_#_#_#_),html body main .hq :is(.hq-pb h3,.hq-ct h3) a:not(#_#_#_#_){font-family:var(--serif,'Cormorant Garamond',serif)!important;font-size:22px!important;line-height:1.2!important;font-weight:600!important;font-style:normal!important;letter-spacing:0!important}
+  html[lang=ar] body main .hq :is(.hq-pb h3,.hq-ct h3):not(#_#_#_#_),html[lang=ar] body main .hq :is(.hq-pb h3,.hq-ct h3) a:not(#_#_#_#_){font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:21px!important;line-height:1.4!important}
+  html body main .hq :is(.hq-pb .mt,.hq-ct p):not(#_#_#_#_){font-size:16px!important;line-height:1.5!important;color:var(--pl-slate)!important}
+  html body main .hq .hq-pb small:not(#_#_#_#_){font-size:14px!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--pl-slate)!important;margin-bottom:4px!important;display:block!important}
+  html[lang=ar] body main .hq .hq-pb small:not(#_#_#_#_){letter-spacing:0!important;font-size:15px!important}
+}
+
+/* ── 7 · keratoconus: in-page jump row under the hero (scrolls sideways on phones) ── */
+.kc-jump{background:#fff;border-bottom:1px solid var(--pl-line)}
+.kc-jump ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 28px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.kc-jump ul::-webkit-scrollbar{display:none}
+.kc-jump li{flex:0 0 auto}
+html body .kc-jump a:not(#_#_#_#_){display:inline-flex;align-items:center;min-height:56px;padding:0 2px;font-size:16px;font-weight:600;line-height:1.2;color:var(--pl-slate);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s ease-out,border-color .15s ease-out}
+html body .kc-jump a:hover:not(#_#_#_#_){color:var(--pl-ink);border-bottom-color:var(--pl-rule)}
+html body .kc-jump a:focus-visible:not(#_#_#_#_){outline:2px solid var(--pl-blue);outline-offset:-4px;border-radius:4px}
+@media (max-width:767px){.kc-jump .wrap{padding-inline:0}.kc-jump ul{padding-inline:20px;gap:4px 22px}}
+
+/* ── 8 · language switch: 48px tap target ─────────────────────────────────── */
+html body .info-lang-btn:not(#_#_#_#_){min-width:48px!important;height:48px!important;min-height:48px!important}
+
+/* ── tap targets ≥ 48px ────────────────────────────────────────────────────── */
+/* home hero search: the field grows to 48px inside the same 52px pill (padding 4 → 2), so the hero looks the same */
+html body .xq1 form.xq-s:not(#_#_#_#_){padding-block:2px!important}
+html body .xq1 form.xq-s input:not(#_#_#_#_){height:48px!important;min-height:48px!important}
+/* booking-panel card titles are links: taller hit area, same layout */
+html body main .hq .hq-pb h3 a:not(#_#_#_#_){display:inline-block!important;padding-block:12px!important;margin-block:-12px!important}
+html body .kc-jump a:not(#_#_#_#_){min-width:48px;justify-content:center}
+html body main .lvz-toggle:not(#_#_#_#_){width:48px!important;height:48px!important}
+html body main .info-sopts a:not(#_#_#_#_),html body main .info-sopts~* a:not(#_#_#_#_){min-height:48px!important}
+/* specialty "How it works": drop the dashed connector between the old step cards */
+html body main .sv2-steps::before,html body main .sv2-steps::after,html body main .sv2-steps>li>*::before,html body main .sv2-steps>li>*::after{display:none!important}
+/* batch 4 tap targets (>=48px): hit areas grow via padding cancelled by negative margin, so layout stays put */
+html body .lx-tel a:not(#_#_#_#_){display:inline-flex;align-items:center;min-height:48px;padding-block:0}
+html body main .hq-pb h3 a:not(#_#_#_#_),html body main .sres-b h2 a:not(#_#_#_#_){display:inline-block;padding-block:8px;margin-block:-8px}
+html body main .lx-bext:not(#_#_#_#_){min-height:48px}
+html body main .oks input[type=range]:not(#_#_#_#_){inset:-10px 0 auto;height:48px}
+html body main .consent:not(#_#_#_#_){padding:12px 14px;margin:6px -14px 0}
+/* RGP section: product shot (white bg, text on box) shown whole and unmirrored */
+html body main .clp-ph.clp-ph-prod:not(#_#_#_#_){position:static;aspect-ratio:4/3;background:#fff;border:1px solid var(--line)}
+html body main .clp-ph.clp-ph-prod img:not(#_#_#_#_){object-fit:contain;transform:none}

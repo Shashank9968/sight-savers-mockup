@@ -46,3 +46,10 @@ $$('.acc-btn').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute
 
 /* LARQ-grade transparent header: solid once scrolled (works with reduced motion too) */
 (function(){var h=document.querySelector('.hdr');if(!h||!document.body.classList.contains('ohero'))return;var t=0;function u(){t=0;h.classList.toggle('m-scrolled',(window.scrollY||0)>8)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u()})();
+
+/* Language toggle keeps the current query string and hash (book.html?s=rta <-> ar/book.html?s=rta) */
+(function(){var B=[].slice.call(document.querySelectorAll('a.info-lang-btn'));if(!B.length)return;
+B.forEach(function(a){a.dataset.base=a.getAttribute('href').split(/[?#]/)[0];});
+function u(){B.forEach(function(a){a.setAttribute('href',a.dataset.base+location.search+location.hash);});}
+u();addEventListener('hashchange',u);addEventListener('popstate',u);
+B.forEach(function(a){a.addEventListener('click',u);a.addEventListener('focus',u);a.addEventListener('mouseenter',u);});})();
