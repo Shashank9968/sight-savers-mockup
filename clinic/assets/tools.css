@@ -1,0 +1,120 @@
+/* Sight Savers Optics · visitor tools (tools/*.html, ar/tools/*.html). Shared by all three tools.
+   Site tokens only: --ink (dark cool ink, never Book red), --hair, --r-card / --r-md (store-card radii). */
+.tl-sec{padding-block:40px 24px}
+.tl-card{--tl-ink:var(--ink,#1D242B);--tl-sel:#f3f5f8;--tl-ease:cubic-bezier(.22,1,.36,1);
+  max-width:960px;margin-inline:auto;padding:6px;background:#fff;border:1px solid var(--hair);border-radius:var(--r-card,18px);box-shadow:var(--sh-1)}
+.tl-in{padding:18px 18px 20px}
+.tl-card [hidden]{display:none!important}
+.tl-privacy{max-width:960px;margin:12px auto 0;text-align:center;font-size:14px;line-height:1.5;color:var(--ink-3)}
+
+/* progress: "Question 2 of 6" + 3px neutral track, ink fill that grows from the start edge (mirrors in RTL) */
+.tl-prog{margin:0 0 20px}
+.tl-count{margin:0 0 10px;font-size:14px;line-height:1.4;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tl-track{height:3px;border-radius:3px;background:var(--hair-2);overflow:hidden}
+.tl-fill{display:block;height:100%;background:var(--tl-ink);transform:scaleX(0);transform-origin:left center;transition:transform .25s var(--tl-ease)}
+[dir=rtl] .tl-fill{transform-origin:right center}
+
+/* one question: legend, photo, options. Mobile order: legend -> photo -> options */
+.tl-step{min-width:0;margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "m" "o" "h";row-gap:16px;align-content:start}
+.tl-step+.tl-step{margin-top:32px}
+.tl-js .tl-step+.tl-step{margin-top:0}
+/* a floated legend is not the "rendered legend", so it becomes a normal grid item */
+.tl-q{float:inline-start;grid-area:q;width:100%;margin:0;padding:0;display:flex;align-items:flex-start;gap:12px;
+  font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-.01em;color:var(--tl-ink);text-wrap:balance}
+[lang=ar] .tl-q{font-family:var(--ar);font-weight:500;font-size:23px;line-height:1.45;letter-spacing:0}
+.tl-q:focus{outline:none}
+.tl-q:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
+.tl-q .ico{width:22px;height:22px;margin-top:.2em;color:var(--ink-2);stroke-width:1.5}
+.tl-media{grid-area:m;position:relative;margin:0;border-radius:var(--r-md,12px);overflow:hidden;background:#f5f6f8;aspect-ratio:16/9;max-height:180px}
+.tl-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px oklch(0 0 0/.08);pointer-events:none}
+.tl-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.tl-contain img{object-fit:contain;object-position:center;padding:12px}
+.tl-opts{grid-area:o;display:grid;gap:10px;margin:0}
+.tl-help{grid-area:h;margin:0;font-size:15px;line-height:1.5;color:var(--ink-3);text-wrap:pretty}
+.tl-opt{display:flex;align-items:center;gap:14px;min-height:52px;padding:12px 16px;border:1px solid var(--hair-2);border-radius:var(--r-md,12px);background:#fff;
+  font-size:16px;line-height:1.35;color:var(--tl-ink);cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,box-shadow .15s ease-out}
+.tl-opt:hover{border-color:rgba(29,36,43,.32)}
+.tl-opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--tl-ink);cursor:pointer}
+.tl-opt:has(input:checked){border-color:var(--tl-ink);box-shadow:inset 0 0 0 1px var(--tl-ink);background:var(--tl-sel)}
+.tl-opt:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.tl-opt input:focus-visible{outline:none}
+.tl-month{display:grid;gap:6px;font-size:16px;color:var(--tl-ink)}
+.tl-month input{min-height:52px;padding:0 14px;border:1px solid var(--hair-2);border-radius:var(--r-md,12px);font:inherit;color:inherit;background:#fff}
+
+/* Back / Next row */
+.tl-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--hair)}
+.tl-back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;border:0;background:none;font:500 16px/1.2 var(--body);color:var(--ink-2);cursor:pointer;border-radius:8px}
+.tl-back:hover{color:var(--tl-ink);text-decoration:underline;text-underline-offset:4px}
+.tl-back.tl-off{visibility:hidden}
+.tl-back .ico{transform:scaleX(-1)}
+[dir=rtl] .tl-back .ico{transform:none}
+html[dir=rtl] .btn.tl-next .ico{transform:scaleX(-1)}
+html[dir=rtl] .btn.tl-next:hover .ico:last-child:not(:first-child){transform:scaleX(-1) translateX(3px)}
+.tl-next{min-height:48px}
+.tl-err{flex:1 1 auto;margin:0;font-size:15px;line-height:1.4;color:var(--tl-ink);text-align:center}
+@media (max-width:767px){.tl-nav{flex-wrap:wrap}.tl-err{order:-1;flex-basis:100%;text-align:start}}
+.tl-err::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;vertical-align:middle;border-radius:50%;background:var(--tl-ink)}
+
+/* results */
+.tl-result:focus{outline:none}
+.tl-res-top{display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;margin-bottom:20px}
+.tl-res-top .tl-media{grid-area:auto}
+.tl-rh{margin:0 0 8px;font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.01em;color:var(--tl-ink);text-wrap:balance}
+[lang=ar] .tl-rh{font-family:var(--ar);font-weight:500;font-size:26px;line-height:1.4;letter-spacing:0}
+.tl-rh:focus{outline:none}
+.tl-rh:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
+.tl-sum{margin:0;font-size:17px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+html body main .tl-list:not(#_#_#_#_){grid-template-columns:minmax(0,1fr)!important;margin:0 0 16px!important}
+.tl-note{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.tl-disc,.tl-ctanote{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--ink-3)}
+
+/* bottom CTA: red Book (only solid red), outlined WhatsApp, note, quiet links */
+.tl-cta{margin-top:24px;padding-top:20px;border-top:1px solid var(--hair)}
+.tl-cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.tl-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;margin-top:8px}
+.tl-restart{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:none;font:500 16px/1.2 var(--body);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;cursor:pointer}
+.tl-restart:hover{color:var(--tl-ink);text-decoration-color:currentColor}
+
+/* no-JS: every question shows as plain text, the nav/progress hide, the CTA stays */
+.tl-card:not(.tl-js) :is(.tl-prog,.tl-nav,.tl-restart){display:none}
+.tl-js .tl-nojs,.tl-js:not(.tl-done) .tl-cta{display:none}
+.tl-nojs{margin-top:24px}
+
+/* step transition: page slide (250ms, 8px, 3px blur, smooth-out); none under reduced motion */
+@keyframes tl-in{from{opacity:0;transform:translateX(var(--tl-dx));filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.tl-fwd{--tl-dx:8px;animation:tl-in .25s var(--tl-ease) both}
+.tl-bwd{--tl-dx:-8px;animation:tl-in .25s var(--tl-ease) both}
+[dir=rtl] .tl-fwd{--tl-dx:-8px}
+[dir=rtl] .tl-bwd{--tl-dx:8px}
+@media (prefers-reduced-motion:reduce){.tl-fwd,.tl-bwd{animation:none}.tl-fill,.tl-opt{transition:none}}
+
+/* desktop: 42% photo / 58% question, photo on the start side (left EN, right AR via grid direction) */
+@media (min-width:768px){
+  .tl-in{padding:28px 32px 28px}
+  .tl-step{grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-areas:"m q" "m o" "m h";column-gap:32px;row-gap:18px;grid-template-rows:auto auto 1fr}
+  .tl-step>.tl-media,.tl-res-top>.tl-media{aspect-ratio:4/3;max-height:none;align-self:start}
+  .tl-q{font-size:30px}
+  [lang=ar] .tl-q{font-size:26px}
+  .tl-res-top{grid-template-columns:minmax(0,42fr) minmax(0,58fr);column-gap:32px;align-items:center}
+  .tl-rh{font-size:36px}
+  [lang=ar] .tl-rh{font-size:30px}
+}
+
+/* pass E: myopia quiz + next eye test (shared engine additions) */
+.tl-q .tl-optional{font-family:var(--body);font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink-3);white-space:nowrap}
+.tl-month{margin:-2px 0 4px;padding-inline-start:34px}
+.tl-month>span{font-size:15px;color:var(--ink-2)}
+.tl-month input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tl-month input:invalid{border-color:var(--hair-2)}
+/* neutral result label: never traffic-light colours */
+.tl-label{display:inline-flex;align-items:center;min-height:28px;margin:0 0 12px;padding:2px 12px;border:1px solid var(--hair-2);border-radius:999px;background:#f5f6f8;font-size:14px;line-height:1.3;color:var(--ink-2)}
+/* product shots side by side, nothing cropped */
+.tl-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.tl-strip img{min-width:0;height:100%;object-fit:contain;object-position:center}
+/* calendar reminder: two outlined secondary buttons on one row */
+.tl-cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tl-cal .btn{min-height:48px}
+@media (max-width:479px){.tl-cal .btn{flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;white-space:normal;text-align:center;line-height:1.2}}
+/* the site-wide large-text mode (body.lv-large) sets every main <p> to 21px ink; the tool's small muted notes stay 14px by design */
+html body.lv-large main :is(.tl-privacy,.tl-disc,.tl-ctanote):not(#_):not(#_):not(#_){font-size:14px!important;line-height:1.5!important;color:var(--ink-3)!important}
+html body.lv-large main :is(.tl-count,.tl-label):not(#_):not(#_):not(#_){font-size:14px!important;line-height:1.4!important;color:var(--ink-2)!important}

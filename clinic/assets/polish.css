@@ -175,3 +175,84 @@ html body main .about-founder-fig img{display:block;width:100%;height:auto;aspec
 @media (min-width:760px){html body main .about-founder-grid:has(>figure){grid-template-columns:minmax(240px,360px) minmax(0,1fr);align-items:center;column-gap:clamp(32px,5vw,64px)}html body main .about-founder-fig{--fo:18px;margin-inline-end:18px;margin-block-end:18px}html body main .about-founder-fig img{max-height:none}}
 html body main .about-why .gf-ol:not(#_#_#_#_){grid-template-columns:minmax(0,1fr)!important;max-width:760px!important}
 html body main .about-nw:not(#_#_#_#_){white-space:nowrap!important}
+
+/* v79 store contact cards (stores.html #karama/#burjuman/#dip) and real opening hours */
+html body main .stc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+html body main .stc-card{display:flex;flex-direction:column;min-width:0;padding:6px;background:#fff;border:1px solid var(--hair);border-radius:var(--r-card);box-shadow:var(--sh-1);scroll-margin-top:96px;transition:box-shadow .25s cubic-bezier(.22,1,.36,1),border-color .25s cubic-bezier(.22,1,.36,1)}
+html body main .stc-card:hover{box-shadow:var(--sh-2);border-color:var(--hair-2)}
+/* photo sits on a soft mat: shown whole (contain), never cropped; 18 = 12 + 6 keeps the corners concentric */
+html body main .stc-ph{position:relative;aspect-ratio:3/2;margin:0;border-radius:var(--r-md);background:var(--lx-cool-2,#EEF4FB);overflow:hidden}
+html body main .stc-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px oklch(0 0 0/.06);pointer-events:none}
+html body main .stc-ph img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;aspect-ratio:auto}
+/* .ph-portrait: portrait photo in the landscape slot. A blurred copy (img.ph-bd) fills the sides; the sharp photo stays whole on top */
+/* inset -56px = 2x the blur radius, so the blur's transparent fade falls outside the frame */
+html body main .ph-portrait img.ph-bd:not(#_#_#_#_#_){position:absolute;inset:-56px;width:calc(100% + 112px);max-width:none;height:calc(100% + 112px);object-fit:cover;transform:scale(1.2);filter:blur(28px) saturate(.85) brightness(.8)!important}
+html body main .ph-portrait img:not(.ph-bd):not(#_#_#_#_#_){position:relative;width:auto;max-width:100%;margin-inline:auto;box-shadow:0 0 24px rgba(0,0,0,.25)!important}
+html body main .stc-b{display:flex;flex-direction:column;flex:1;min-width:0;padding:18px 16px 8px}
+html body main h2.stc-name:not(#_#_#_#_#_){margin:0 0 12px!important;font-family:var(--disp)!important;font-weight:400!important;font-size:32px!important;line-height:1.1!important;letter-spacing:-.01em!important;color:var(--ink)!important;text-wrap:balance}
+html[dir=rtl] body main h2.stc-name:not(#_#_#_#_#_){font-family:var(--ar)!important;font-weight:500!important;font-size:26px!important;line-height:1.35!important;letter-spacing:0!important}
+html body main .stc-info{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+html body main .stc-info li{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:12px;align-items:start;margin:0;padding:12px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+html body main .stc-info li:has(.stc-tels){align-items:center;padding-block:0}
+html body main .stc-info .ico{width:18px;height:18px;margin-top:3px;color:var(--book);fill:none;stroke:currentColor;stroke-width:1.6}
+html body main .stc-info li:has(.stc-tels) .ico{margin-top:0}
+html body main .stc-sub{display:block;margin-top:2px;font-size:15px;color:var(--ink-3)}
+html body main .stc-hrs{color:var(--ink)}
+html body main :is(.stc-hrs,.stc-tels) bdi{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body main .stc-tels{display:flex;flex-wrap:wrap;column-gap:18px}
+html body main .stc-tels a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink)!important;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;background:none;transition:text-decoration-color .15s ease-out}
+html body main .stc-tels a:hover{text-decoration-color:var(--book)}
+html body main .stc-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+html body main .stc-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid rgba(29,36,43,.2);border-radius:var(--r-pill);background:#fff;color:var(--ink)!important;font-size:16px;font-weight:500;line-height:1.2;text-decoration:none!important;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out,transform .15s ease-out}
+html body main .stc-btn:hover{border-color:var(--ink);background:var(--lx-cool,#F7FAFE)}
+html body main .stc-btn:active{transform:scale(.96)}
+html body main .stc-btn .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
+html[dir=rtl] body main .stc-btn:not(.stc-wa) .ico{transform:scaleX(-1)}
+html body main .stc-wa{color:var(--wa,#1E6B46)!important;border-color:var(--wa-line,#BED7C9)}
+html body main .stc-wa:hover{border-color:var(--wa,#1E6B46);background:var(--wa-tint,#E8F1EC)}
+html body main .stc-book{display:inline-flex;align-items:center;align-self:flex-start;min-height:48px;margin-top:4px}
+@media (min-width:700px) and (max-width:1099px){
+  html body main .stc{grid-template-columns:minmax(0,1fr)}
+  html body main .stc-card{flex-direction:row;align-items:flex-start}
+  html body main .stc-ph{flex:0 0 42%}
+  html body main .stc-b{align-self:stretch;padding:14px 18px 6px 22px}
+  html[dir=rtl] body main .stc-b{padding:14px 22px 6px 18px}
+}
+@media (max-width:699px){html body main .stc{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (prefers-reduced-motion:reduce){html body main :is(.stc-card,.stc-btn,.stc-tels a){transition:none}html body main .stc-btn:active{transform:none}}
+/* compact per-store hours lines: footer, Stores mega menu, home store cards, Book page store options */
+html body .ftr .f-hrs{display:block;margin:-4px 0 8px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+html body :is(.ftr .f-hrs,.mega-hrs,.gf-hrs,.o-hrs) bdi{white-space:nowrap;font-variant-numeric:tabular-nums}
+html body .mega-store .mega-hrs{margin:0 0 4px;color:var(--ink)}
+html body .gf-store .gf-hrs{display:flex;align-items:center;gap:8px;margin:-6px 0 14px;font-size:16px;color:var(--ink)}
+html body :is(.gf-hrs,.o-hrs) .ico{width:16px;height:16px;flex:none;color:var(--book);fill:none;stroke:currentColor;stroke-width:1.6}
+html body .svc .o .o-hrs{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:16px;color:var(--ink)}
+html body .svc.c3 .o .o-hrs:not(#_):not(#_):not(#_){grid-column:2}
+/* Homepage H1 (P2-02) is longer: keep it to 1–2 lines on small screens so hero text stays clear of the face */
+html body.h17 .xq1 h1#h1:not(#_#_#_#_){max-width:20ch!important}
+@media (max-width:1023px){html body.h17 .xq1 h1#h1:not(#_#_#_#_){max-width:420px!important}}
+@media (max-width:480px){html body.h17 .xq1 h1#h1:not(#_#_#_#_){font-size:38px!important}}
+
+/* store pages (stores/*.html): one store card, laid out as a row from 700px up */
+@media (min-width:700px){
+  html body main .stc.stc-one{grid-template-columns:minmax(0,1fr);max-width:1040px}
+  html body main .stc-one .stc-card{flex-direction:row;align-items:flex-start}
+  html body main .stc-one .stc-ph{flex:0 0 46%}
+  html body main .stc-one .stc-b{align-self:stretch;padding:14px 18px 6px 22px}
+  html[dir=rtl] body main .stc-one .stc-b{padding:14px 22px 6px 18px}
+}
+html body main .st-head .lead{max-width:68ch}
+html body main .st-head .ctas{margin:28px 0 14px}
+html body main .st-note{margin-top:20px;max-width:72ch}
+html body main .st-note + .st-note{margin-top:10px}
+
+/* pass D: store cards: "Book here →" (start) and "View store" (end) on one row; store titles link to their pages */
+html body main .stc-foot{display:flex;justify-content:space-between;align-items:center;column-gap:16px;margin-top:4px}
+html body main .stc-foot .stc-book{margin-top:0;align-self:auto}
+html body main .stc-view{display:inline-flex;align-items:center;min-height:48px;font-size:16px;font-weight:400;line-height:1.2;color:var(--ink-2);white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line-2);text-underline-offset:4px;background:none;transition:color .15s ease-out,text-decoration-color .15s ease-out}
+html body main .stc-view:hover{color:var(--ink);text-decoration-color:currentColor}
+html body main h2.stc-name a{padding-block:5px;color:inherit;text-decoration:none;background:none;transition:text-decoration-color .15s ease-out}
+html body main h2.stc-name a:hover,html body main h2.stc-name a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line-2);text-underline-offset:6px}
+@media (prefers-reduced-motion:reduce){html body main :is(.stc-view,h2.stc-name a){transition:none}}
+/* pass D: lens options advisor callout under the lens makers row (ophthalmic-lenses.html) */
+html body main .lb-tool{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:24px 0 0;font-size:17px;line-height:1.5;color:var(--ink-2)}

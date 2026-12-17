@@ -45,8 +45,8 @@ if(modal){
       if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
   });
 }
-function waModal(msg){
-  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+function waModal(msg,num){
+  const url='https://wa.me/'+(num||WA)+'?text='+encodeURIComponent(msg);
   openModal(AR?
     `<span class="mono">واتساب</span><h2 id="mh">المحادثة عبر واتساب</h2><p>سنفتح واتساب مع هذه الرسالة:</p><p class="bubble">${esc(msg)}</p><div class="btns"><a class="btn btn-wa" href="${url}" target="_blank" rel="noopener">افتح واتساب</a><button class="btn btn-line" type="button" data-mclose>إغلاق</button></div>`:
     `<span class="mono">WhatsApp</span><h2 id="mh">Chat on WhatsApp</h2><p>We'll open WhatsApp with this message ready to send:</p><p class="bubble">${esc(msg)}</p><div class="btns"><a class="btn btn-wa" href="${url}" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn btn-line" type="button" data-mclose>Close</button></div>`);
@@ -56,7 +56,7 @@ function mockModal(text){
 }
 document.addEventListener('click',e=>{
   const w=e.target.closest('[data-wa]');
-  if(w&&!w.closest('#modal')){e.preventDefault();waModal(w.dataset.wa);return;}
+  if(w&&!w.closest('#modal')){e.preventDefault();waModal(w.dataset.wa,((w.getAttribute('href')||'').match(/wa\.me\/(\d+)/)||[])[1]);return;}
   const m=e.target.closest('[data-mock]');
   if(m){e.preventDefault();mockModal(m.dataset.mock);}
 });
@@ -227,9 +227,11 @@ if(bk){
   }
   const note=document.createElement('p');note.className='small muted';note.hidden=true;note.textContent=AR?'لا توجد أوقات متاحة اليوم. يُرجى اختيار يوم آخر.':'No times left today. Please choose another day.';
   if(slotsEl)slotsEl.after(note);
+  // store hours: [label, opens, closes] (24h, same every day); slots outside them are off
+  const HRS={karama:['9:30am – 10:00pm','09:30','22:00'],burjuman:['10:00am – 10:00pm','10:00','22:00'],dip:['11:00am – 9:00pm','11:00','21:00']};
   function setSlots(){// on today, a slot is gone once its start time has passed in Dubai
-    const n=dxb(),dy=S('day'),today=!!dy&&dy.value===n.day;let left=0;
-    $$('input[name=slot]',bk).forEach(r=>{const off=today&&r.value<=n.hm;r.disabled=off;if(off)r.checked=false;else left++;});
+    const n=dxb(),dy=S('day'),today=!!dy&&dy.value===n.day,st=S('store'),hr=st&&HRS[st.value];let left=0;
+    $$('input[name=slot]',bk).forEach(r=>{const off=(today&&r.value<=n.hm)||!!(hr&&(r.value<hr[1]||r.value>=hr[2]));r.disabled=off;if(off)r.checked=false;else left++;});
     note.hidden=!(today&&!left);
   }
   const ALIAS={scleral:'kc',keratoconus:'kc',rv:'vt',revital:'vt',revitalvision:'vt','vision-therapy':'vt',ortho:'ok','ortho-k':'ok',orthok:'ok',myopia:'myo',lowvision:'lv','low-vision':'lv',contacts:'cl',fitting:'cl',frames:'fit',sunglasses:'fit'};pre('svc',ALIAS[(Q.get('s')||'').toLowerCase()]||Q.get('s'));pre('store',Q.get('store'));pre('day',Q.get('d'));
@@ -286,8 +288,8 @@ if(bk){
       const arWhen=new Date(f.day+'T12:00:00').toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'، '+f.slot;
       const L='\u200E';// keeps "+971 …" in order inside Arabic plain text
       const auto=AR
-        ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يفتح يومياً\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
-        :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
+        ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يومياً ${L}${HRS[f.store][0]}\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
+        :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily, ${HRS[f.store][0]}\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
       req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({name:f.name,email:f.email,phone:f.tel,service:sv,store:st,preferred_time:when,language:f.lang,notes:f.notes,whatsapp_reminder:f.remind,
           page:AR?'Arabic booking page':'English booking page',_subject:'Booking request: '+sv+' at '+st,_template:'table',_captcha:'false',_honey:f._honey,_autoresponse:auto})})

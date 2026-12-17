@@ -22,7 +22,7 @@
     send: 'اطلب هذا الموعد', sending: 'جارٍ الإرسال…', edit: 'تعديل البيانات',
     no: 'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.',
     orChat: 'أو احجز في محادثة', openWa: 'افتح واتساب',
-    qStores: 'فروعنا الثلاثة في دبي:', hours: 'يفتح يومياً', dir: 'الاتجاهات', wa: 'واتساب', bookHere: 'احجز هنا',
+    qStores: 'فروعنا الثلاثة في دبي:', hours: 'يومياً ', dir: 'الاتجاهات', wa: 'واتساب', bookHere: 'احجز هنا',
     waStore: function (n) { return 'مرحباً Sight Savers Optics، لدي سؤال عن فرع ' + n + '.'; },
     qServices: 'صفحات العناية بالبصر:',
     qLenses: 'اقرأ عن العدسات اللاصقة.', lensPage: 'عن العدسات اللاصقة',
@@ -51,7 +51,7 @@
     send: 'Request this appointment', sending: 'Sending…', edit: 'Change details',
     no: 'Sorry, we could not send your request. Please try again, or book on WhatsApp.',
     orChat: 'Or book in a chat', openWa: 'Open WhatsApp',
-    qStores: 'Our three stores across Dubai:', hours: 'Open daily', dir: 'Directions', wa: 'WhatsApp', bookHere: 'Book here',
+    qStores: 'Our three stores across Dubai:', hours: 'Open daily, ', dir: 'Directions', wa: 'WhatsApp', bookHere: 'Book here',
     waStore: function (n) { return 'Hello Sight Savers Optics, I have a question for the ' + n + ' store.'; },
     qServices: 'Our vision care pages:',
     qLenses: 'Read about contact lenses.', lensPage: 'About contact lenses',
@@ -70,6 +70,9 @@
   };
 
   /* ---------- helpers ---------- */
+  // store hours: [label, opens, closes] (24h, same every day)
+  var HRS = {karama:['9:30am – 10:00pm','09:30','22:00'],burjuman:['10:00am – 10:00pm','10:00','22:00'],dip:['11:00am – 9:00pm','11:00','21:00']};
+  function hrs(id) { return HRS[id] ? esc(T.hours) + '<bdi dir="ltr" translate="no" class="notranslate">' + HRS[id][0] + '</bdi>' : ''; }
   // phone numbers stay LTR and untouched by Google Translate
   function ph(s) { return esc(s).replace(/(\+971(?: \d{1,4}){3,4}|0\d{2} \d{3} \d{4})/g, '<bdi dir="ltr" translate="no" class="notranslate">$1</bdi>'); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -80,7 +83,7 @@
     return e;
   }
   function ico(id) { return '<svg class="sa-ico" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
-  function waUrl(msg) { return 'https://wa.me/' + A.wa + '?text=' + encodeURIComponent(msg); }
+  function waUrl(msg, num) { return 'https://wa.me/' + (num || A.wa) + '?text=' + encodeURIComponent(msg); }
   function telHref(v) { return 'tel:+' + String(v).replace(/\D/g, ''); }
   function find(list, k) { for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i]; return null; }
   /* Dubai is UTC+4 all year: same day list and "already started" rule as the Book page and the server. */
@@ -164,7 +167,7 @@
     time: function () {
       var n = dxb(), today = S.day === n.day, left = 0, w = h('div', { class: 'sa-grid sa-times' });
       A.slots.forEach(function (sl) {
-        var off = today && sl <= n.hm;
+        var hr = HRS[S.store], off = (today && sl <= n.hm) || !!(hr && (sl < hr[1] || sl >= hr[2]));
         if (!off) left++;
         var b = h('button', { type: 'button', class: 'sa-ch sa-time', disabled: off, dir: 'ltr' }, esc(sl));
         b.addEventListener('click', function () { S.slot = sl; go('details', sl); });
@@ -225,9 +228,9 @@
       var w = h('div', { class: 'sa-stores' });
       A.store.forEach(function (s) {
         var c = h('div', { class: 'sa-store' });
-        c.innerHTML = '<h3>' + esc(s[1]) + '</h3><p>' + esc(s[2]) + '<br>' + esc(T.hours) + '</p>' +
+        c.innerHTML = '<h3>' + esc(s[1]) + '</h3><p>' + esc(s[2]) + '<br>' + hrs(s[0]) + '</p>' +
           '<p class="sa-tels"><a href="' + telHref(s[3]) + '" dir="ltr">' + esc(s[3]) + '</a><a href="' + telHref(s[4]) + '" dir="ltr">' + esc(s[4]) + '</a></p>' +
-          '<div class="sa-row">' + linkRow('sa-line', s[5], ico('i-pin') + esc(T.dir), true) + linkRow('sa-wa', waUrl(T.waStore(s[1])), ico('i-wa') + esc(T.wa), true) + '</div>';
+          '<div class="sa-row">' + linkRow('sa-line', s[5], ico('i-pin') + esc(T.dir), true) + linkRow('sa-wa', waUrl(T.waStore(s[1]), s[4].replace(/\D/g, '')), ico('i-wa') + esc(T.wa), true) + '</div>';
         var b = h('button', { type: 'button', class: 'sa-btn sa-line' }, esc(T.bookHere));
         b.addEventListener('click', function () { S.svc = S.day = S.slot = ''; S.store = s[0]; go('svc', T.bookHere + T.comma + s[1]); });
         c.querySelector('.sa-row').appendChild(b);
@@ -303,8 +306,8 @@
       var arWhen = new Date(f.day + 'T12:00:00').toLocaleDateString('ar-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '، ' + f.slot;
       var L = '‎'; // keeps "+971 …" in order inside Arabic plain text
       var auto = AR
-        ? 'عزيزي/عزيزتي ' + f.name + '،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ' + sv + ' في فرع ' + st + '، ' + arWhen + '.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n' + st + '\n' + adr + '\nعرض على خرائط Google: ' + SP[2] + '\nالهاتف: ' + L + SP[0] + '\nواتساب: ' + L + SP[1] + '\nساعات العمل: يفتح يومياً\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/'
-        : 'Dear ' + f.name + ',\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ' + sv + ' at ' + st + ', ' + bw + '.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n' + st + '\n' + adr + '\nView on Google Maps: ' + SP[2] + '\nPhone: ' + SP[0] + '\nWhatsApp: ' + SP[1] + '\nOpening hours: Open daily\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/';
+        ? 'عزيزي/عزيزتي ' + f.name + '،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ' + sv + ' في فرع ' + st + '، ' + arWhen + '.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n' + st + '\n' + adr + '\nعرض على خرائط Google: ' + SP[2] + '\nالهاتف: ' + L + SP[0] + '\nواتساب: ' + L + SP[1] + '\nساعات العمل: يومياً ' + L + (HRS[S.store] ? HRS[S.store][0] : '') + '\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/'
+        : 'Dear ' + f.name + ',\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ' + sv + ' at ' + st + ', ' + bw + '.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n' + st + '\n' + adr + '\nView on Google Maps: ' + SP[2] + '\nPhone: ' + SP[0] + '\nWhatsApp: ' + SP[1] + '\nOpening hours: Open daily, ' + (HRS[S.store] ? HRS[S.store][0] : '') + '\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/';
       req = fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name: f.name, email: f.email, phone: f.tel, service: sv, store: st, preferred_time: bw, language: f.lang, notes: f.notes, whatsapp_reminder: f.remind,
           page: AR ? 'Arabic booking assistant' : 'English booking assistant', _subject: 'Booking request: ' + sv + ' at ' + st, _template: 'table', _captcha: 'false', _honey: f._honey, _autoresponse: auto }) })

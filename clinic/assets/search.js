@@ -35,6 +35,8 @@ const variants=q=>[[q,1]].concat((SYN[q]||[]).map(s=>[s,.92]));
 let IDX=null,loading=null;
 function prep(d){d._t=toks(d.title+' '+(d.t_ar||''));d._b=toks(d.brand||'');d._a=toks((d.aliases||[]).join(' '));d._y=toks((d.body||'')+' '+(d.b_ar||''));d._n=norm(AR&&d.t_ar?d.t_ar:d.title);return d;}
 const ROOT=(document.documentElement.getAttribute('data-root')||'');
+// page links in the index are relative to the language root; pages in a subfolder (stores/) need ../ in front
+const UP=AR?ROOT.replace(/^\.\.\//,''):ROOT;
 const tt=d=>AR&&d.t_ar?d.t_ar:d.title, bb=d=>AR&&d.b_ar?d.b_ar:(d.body||''), im=d=>d.image?ROOT+d.image:'';
 function load(){if(IDX)return Promise.resolve(IDX);if(loading)return loading;
   loading=fetch((document.documentElement.getAttribute('data-root')||'./').replace(/\/?$/, '/')+'assets/search-index.json'+(V?'?v='+V:'')).then(r=>r.json()).then(j=>{j.docs.forEach(prep);j._s=j.suggest.map(s=>({s,_t:toks(s)}));IDX=j;return j;});return loading;}
@@ -84,9 +86,9 @@ function makeDropdown(qi,box,st,onEscape){
   function render(){
     const q=qi.value,qt=q.trim();const {head,docs,total,empty}=listFor(q);let html='';const pfx=box.id+'-o';
     if(head)html+=`<p class="sdd-gh mono" role="presentation">${esc(head)}</p>`;
-    docs.forEach((d,i)=>{html+=`<a class="sdd-opt" role="option" id="${pfx}${i}" href="${esc(d.url)}" tabindex="-1" aria-selected="false">${rowHtml(d)}</a>`;});
+    docs.forEach((d,i)=>{html+=`<a class="sdd-opt" role="option" id="${pfx}${i}" href="${esc(UP+d.url)}" tabindex="-1" aria-selected="false">${rowHtml(d)}</a>`;});
     if(empty)html+=`<p class="sdd-none" role="presentation"><b>${esc(AR?`لا توجد نتائج لـ «${qt}».`:`No results for “${qt}”.`)}</b> ${AR?'جرّب «فحص النظر» أو «عدسات لاصقة»، أو اسألنا عبر واتساب.':'Try “eye test” or “contact lenses”, or ask us on WhatsApp.'}</p>`;
-    if(qt&&total>docs.length)html+=`<a class="sdd-opt sdd-all" role="option" id="${pfx}all" href="search.html?q=${encodeURIComponent(qt)}" tabindex="-1" aria-selected="false">${T.all} (${total}) →</a>`;
+    if(qt&&total>docs.length)html+=`<a class="sdd-opt sdd-all" role="option" id="${pfx}all" href="${UP}search.html?q=${encodeURIComponent(qt)}" tabindex="-1" aria-selected="false">${T.all} (${total}) →</a>`;
     box.innerHTML=html;act=-1;qi.removeAttribute('aria-activedescendant');
     const open=!!html;qi.setAttribute('aria-expanded',open?'true':'false');box.classList.toggle('open',open);
     clearTimeout(tmr);tmr=setTimeout(()=>{if(st)st.textContent=qt?(total?showing(docs.length,total):T.none):'';},400);
