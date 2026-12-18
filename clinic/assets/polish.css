@@ -256,3 +256,66 @@ html body main h2.stc-name a:hover,html body main h2.stc-name a:focus-visible{te
 @media (prefers-reduced-motion:reduce){html body main :is(.stc-view,h2.stc-name a){transition:none}}
 /* pass D: lens options advisor callout under the lens makers row (ophthalmic-lenses.html) */
 html body main .lb-tool{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:24px 0 0;font-size:17px;line-height:1.5;color:var(--ink-2)}
+
+/* ===== launch fixes (Dec 2026) ===== */
+/* 2. mobile "Read more" collapse: content stays in the DOM, clipped (never display:none) */
+.rm-btn{display:none}
+@media (max-width:767px){
+  html body main .rm-box{overflow:hidden;transition:max-height .25s cubic-bezier(.22,1,.36,1)}
+  html body main .rm-box.rm-closed{max-height:var(--rm-h);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent)}
+  html body main .rm-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);max-width:350px;min-height:48px;margin:12px auto 0;padding:0 20px;font:600 16px/1.2 inherit;font-family:inherit;color:var(--pl-ink,#1D242B);background:#fff;border:1px solid var(--line-2,#ABBACB);border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease-out,transform .15s ease-out}
+  html body main .rm-btn:active{transform:scale(.96)}
+  html body main .rm-btn:focus-visible{outline:2px solid var(--pl-blue,#2564B8);outline-offset:3px}
+  html body main .rm-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  html body main .rm-btn[aria-expanded=true] svg{transform:scaleY(-1)}
+}
+@media (prefers-reduced-motion:reduce){html body main .rm-box,html body main .rm-btn,html body main .rm-btn svg{transition:none}}
+
+/* 3. mobile Book + WhatsApp strip: Book is the only solid red button, WhatsApp stays outlined */
+.m-cta{display:none}
+@media (max-width:767px){
+  html body main .m-cta{display:flex;gap:8px;margin:0;padding:20px;border-block:1px solid var(--pl-line,#E3E9F0);background:#fff}
+  html body main .m-cta .btn:not(#_#_#_#_){flex:1 1 auto;min-width:0;min-height:48px;margin:0;padding:0 16px!important;font-size:17px!important;white-space:nowrap;justify-content:center}
+  html body main .m-cta .btn-wa:not(#_#_#_#_){flex:0 0 auto}
+  html body main .m-cta .btn-wa:not(#_#_#_#_){background:#fff;color:var(--pl-ink,#1D242B);border:1px solid var(--line-2,#ABBACB)}
+}
+
+/* 5. swipe rows: soft RTL-aware edge fade + chevron while more items remain */
+.sw-cue{position:relative;container-type:inline-size}
+.sw-cue::before,.sw-cue::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .25s cubic-bezier(.22,1,.36,1);z-index:2}
+.sw-cue::after{inset-block:0;inset-inline-end:0;width:56px;background:linear-gradient(to left,var(--cue-bg,#fff) 50%,transparent)}
+html[dir=rtl] .sw-cue::after{background:linear-gradient(to right,var(--cue-bg,#fff) 50%,transparent)}
+.sw-cue::before{z-index:3;top:50%;inset-inline-end:8px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D242B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 1px 2px rgba(13,27,42,.12),0 4px 12px -4px rgba(13,27,42,.25)}
+html[dir=rtl] .sw-cue::before{transform:scaleX(-1)}
+.sw-cue.is-more::before,.sw-cue.is-more::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.sw-cue::before,.sw-cue::after{transition:none}}
+html body .kc-jump ul.kc-more,html[dir=rtl] body .kc-jump ul.kc-more{-webkit-mask-image:none;mask-image:none}
+@media (max-width:767px){html body .kc-jump .wrap:not(#_#_#_#_){padding-inline:0!important}} /* jump links run edge to edge; the ul keeps the 20px inset */
+/* cards sized from the row width (cqw) so the next one peeks ~28px under the fade: no labels sliced mid-word */
+@media (max-width:767px){
+  html body main .sw-cue .bf-row > .bf-i:not(#_#_#_),html body main .sw-cue .rv-track > *:not(#_#_#_){flex:0 0 calc(100cqw - 60px);width:calc(100cqw - 60px);max-width:none}
+}
+@media (min-width:768px) and (max-width:1023px){
+  html body main .sw-cue .bf-row > .bf-i:not(#_#_#_){flex:0 0 calc((100cqw - 52px)/2);width:calc((100cqw - 52px)/2);max-width:none}
+  html body main .sw-cue .rv-track > *:not(#_#_#_){flex:0 0 calc((100cqw - 60px)/2);width:calc((100cqw - 60px)/2);max-width:none}
+}
+
+/* 6. tablet stores banner: show the whole storefront photo so the full shop sign is visible */
+@media (min-width:768px) and (max-width:1024px){
+  html body .shx-hero.shx-stores:not(#_#_#_){min-height:max(calc(44vw*4/3),0px)}
+  html body .shx-hero.shx-stores .shx-media:not(#_#_#_){inset-block:0;height:auto;margin-block:auto;aspect-ratio:3/4;-webkit-mask-image:none;mask-image:none}
+  html body .shx-hero.shx-stores .shx-media img:not(#_#_#_){object-fit:cover;object-position:50% 50%}
+  html body .shx-hero.shx-stores .shx-scrim:not(#_#_#_){inset-inline-end:44%}
+}
+
+/* 7. Arabic header on phones: breathing room between controls, pill (not circle) language button, slightly smaller brand text */
+@media (max-width:767px){
+  html[dir=rtl] body .hdr .hr:not(#_#_#_#_#_#_){gap:4px!important}
+  html[dir=rtl] body .hdr .hr .ic:not(#_#_#_#_#_#_){width:44px!important;height:44px!important;min-width:44px!important}
+  html[dir=rtl] body .hdr .hr .info-lang:not(#_#_#_#_#_#_){margin-inline-end:8px;padding:2px!important}
+  html[dir=rtl] body .hdr .hr .info-lang-btn:not(#_#_#_#_#_#_){height:44px!important;min-height:44px!important;padding-inline:12px!important}
+  html[dir=rtl] body .hdr .brand-txt:not(#_#_#_#_#_#_){font-size:16px!important}
+}
+
+/* 8. inline text links: >=40px tap height without changing line wrapping (inline padding doesn't affect line boxes) */
+html body main a.ab-tl:not(#_#_#_#_){padding-block:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}

@@ -378,3 +378,86 @@ if(ff){const F=(D.frames||[]),C=D.cols||{};const f=F.find(x=>x.id===Q.get('p'))|
 
 /* Label table cells so rows can stack as cards on small screens */
 document.querySelectorAll('table.sp-tbl').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&h[i])c.setAttribute('data-l',h[i]);}));});
+
+/* launch fixes: mobile "Read more" collapse + repeat Book/WhatsApp strips on the long pages; swipe-row cues */
+(function(){
+  var de=document.documentElement, ar=de.dir==='rtl', main=document.getElementById('main');
+  var mobile=matchMedia('(max-width:767px)').matches;
+  var page=(location.pathname.match(/([^\/]*?)(?:\.html)?$/)||[])[1]||'index';
+  var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+
+  if(main&&mobile&&/^(index|keratoconus|myopia-control|contact-lenses)$/.test(page)){
+    var T=ar?['اقرأ المزيد','عرض أقل']:['Read more','Show less'], PEEK=130, n=0;
+    [].slice.call(main.children).forEach(function(sec){
+      if(!/^(SECTION|DIV)$/.test(sec.tagName)||sec.matches('.shx-hero,.xq1')||sec.querySelector('.pstory,.bf-scroll,.rv-track,.faq,form'))return;
+      var box=sec.querySelector(':scope > .wrap')||sec, h=box.querySelector('h2'); if(!h)return;
+      var intro=h.nextElementSibling; intro=intro&&intro.tagName==='P'?intro:h;
+      var keep=Math.round(intro.getBoundingClientRect().bottom-box.getBoundingClientRect().top+PEEK);
+      if(box.scrollHeight-keep<260)return; // not worth a toggle
+      box.id=box.id||'rm-'+(++n);
+      box.style.setProperty('--rm-h',keep+'px');
+      box.classList.add('rm-box','rm-closed');
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='rm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',box.id);
+      btn.innerHTML='<span>'+T[0]+'</span>'+CHEV;
+      box.insertAdjacentElement('afterend',btn);
+      function set(open){
+        box.style.maxHeight=box.scrollHeight+'px';
+        if(open){box.classList.remove('rm-closed');}
+        else{void box.offsetHeight;box.classList.add('rm-closed');box.style.maxHeight='';
+          if(sec.getBoundingClientRect().top<0)sec.scrollIntoView({block:'start'});}
+        btn.setAttribute('aria-expanded',open);btn.firstChild.textContent=T[open?1:0];
+      }
+      box.addEventListener('transitionend',function(e){if(e.target===box&&!box.classList.contains('rm-closed'))box.style.maxHeight='';});
+      btn.addEventListener('click',function(){set(btn.getAttribute('aria-expanded')!=='true');});
+      // keyboard users tabbing into the clipped part get it opened instead of a hidden focus
+      box.addEventListener('focusin',function(e){if(box.classList.contains('rm-closed')&&e.target.getBoundingClientRect().bottom>box.getBoundingClientRect().top+keep-60)set(true);});
+    });
+
+    // compact Book + WhatsApp strip every ~3 screens, reusing this page's own Book and WhatsApp links
+    var book=main.querySelector('a.btn-book'), wa=main.querySelector('a.btn-wa');
+    if(book&&wa){
+      var kids=[].slice.call(main.children), last=0, end=main.getBoundingClientRect().bottom;
+      kids.forEach(function(s){
+        if(s.tagName==='SCRIPT'||!s.offsetHeight)return;
+        var r=s.getBoundingClientRect();
+        var bk=s.querySelector('a.btn-book');if(bk&&!bk.closest('.rm-closed')){last=r.bottom;return;}
+        if(r.bottom-last<2100||end-r.bottom<1000)return;
+        var strip=document.createElement('div');
+        strip.className='m-cta';strip.setAttribute('role','group');strip.setAttribute('aria-label',ar?'احجز أو راسلنا':'Book or message us');
+        var b=book.cloneNode(true), w=wa.cloneNode(true);
+        b.className='btn btn-book';w.className='btn btn-wa';b.removeAttribute('id');w.removeAttribute('id');
+        if(b.lastChild&&b.lastChild.nodeType===3)b.lastChild.textContent=' '+(ar?'احجز زيارة':'Book a visit'); // the site's short Book label, fits beside WhatsApp
+        strip.appendChild(b);strip.appendChild(w);
+        s.insertAdjacentElement('afterend',strip);
+        last=strip.getBoundingClientRect().bottom;end=main.getBoundingClientRect().bottom;
+      });
+    }
+  }
+
+  // swipe rows: trailing-edge fade + chevron while more items remain; jump links spaced so none is cut mid-word
+  function bg(el){for(;el&&el!==de;el=el.parentElement){var c=getComputedStyle(el).backgroundColor;if(c&&!/rgba\(.*,\s*0\)|transparent/.test(c))return c;}return '#fff';}
+  function fit(ul){
+    ul.style.columnGap='';
+    if(innerWidth>1023)return;
+    var cs=getComputedStyle(ul), pad=parseFloat(cs.paddingInlineStart)||0, W=ul.clientWidth, ws=[].map.call(ul.children,function(li){return li.getBoundingClientRect().width;}), s=0, k=0;
+    while(k<ws.length&&pad+s+ws[k]+k*14<=W-44){s+=ws[k];k++;}
+    if(k&&k<ws.length){var g=(W-28-pad-s)/k;if(g>=14&&g<=64)ul.style.columnGap=g+'px';} // next label peeks 28px, under the fade
+  }
+  [].forEach.call(document.querySelectorAll('.kc-jump ul,.bf-scroll,.rv-track'),function(sc){
+    var w=document.createElement('div'), cs=getComputedStyle(sc);
+    w.className='sw-cue';w.style.marginInline=cs.marginLeft+' '+cs.marginRight;sc.style.marginInline='0';
+    sc.parentNode.insertBefore(w,sc);w.appendChild(sc);
+    w.style.setProperty('--cue-bg',bg(w));
+    var jump=sc.tagName==='UL';
+    function upd(){
+      if(jump)fit(sc);
+      var left=sc.scrollWidth-sc.clientWidth-Math.abs(sc.scrollLeft);
+      w.classList.toggle('is-more',left>4&&getComputedStyle(sc).overflowX!=='visible');
+    }
+    sc.addEventListener('scroll',function(){w.classList.toggle('is-more',sc.scrollWidth-sc.clientWidth-Math.abs(sc.scrollLeft)>4);},{passive:true});
+    addEventListener('resize',upd);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(upd);
+    upd();
+  });
+})();
