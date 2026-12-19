@@ -325,3 +325,6 @@ html body main a.ab-tl:not(#_#_#_#_){padding-block:10px;-webkit-box-decoration-b
 .mega-brandlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:4px;margin:0;padding:0}
 .acc-grp ul.acc-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
 .acc-grp ul.acc-brands .acc-brands-all{grid-column:1/-1}
+
+/* RTA card: photo fills the card, RTA logo as a badge */
+.hq-pi .rta-badge{position:absolute;z-index:2;top:12px;inset-inline-start:12px;width:84px;height:40px;background:#fff url(img/rta-logo.webp) center/72px auto no-repeat;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.18);pointer-events:none}
