@@ -328,3 +328,6 @@ html body main a.ab-tl:not(#_#_#_#_){padding-block:10px;-webkit-box-decoration-b
 
 /* RTA card: photo fills the card, RTA logo as a badge */
 .hq-pi .rta-badge{position:absolute;z-index:2;top:12px;inset-inline-start:12px;width:84px;height:40px;background:#fff url(img/rta-logo.webp) center/72px auto no-repeat;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.18);pointer-events:none}
+
+/* Vision care "How it works": three steps on one line */
+@media (min-width:1024px){html body main .sv2-steps:not(#_#_#_#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}html body main .sv2-steps>li:not(#_#_#_#_):not(#_){align-items:start!important;align-content:start!important}html body main .sv2-steps>li>.sv2-num:not(#_#_#_#_):not(#_){grid-column:1!important;grid-row:1!important;align-self:center!important}}
