@@ -10,7 +10,7 @@ page can be changed in English and Arabic, plus the phone numbers, WhatsApp, ema
 Build (from a checkout with clinic/):
 
 ```
-python -X utf8 build_wp.py <path to clinic> sight-savers-optics --version 3.1.3
+python -X utf8 build_wp.py <path to clinic> sight-savers-optics --version 3.1.4
 python -X utf8 editable.py sight-savers-optics --pages pages.json --old v213-content-defaults.php
 python -X utf8 prune.py sight-savers-optics        # drop images no page uses
 python -X utf8 render.py                           # optional: preview/ as WordPress would serve it

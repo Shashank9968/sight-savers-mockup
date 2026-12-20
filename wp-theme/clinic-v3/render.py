@@ -37,7 +37,7 @@ for k,p in P.items():
     body=re.sub(r"<\?php echo sso_js_url\( (.*?) \); \?>",lambda m:u(*args(m.group(1))).replace('/','\\/'),body)
     assert '<?php' not in body,(k,re.search(r'<\?php.{0,80}',body).group(0))
     extra=re.sub(r'\{\{(u|a):([^}]*)\}\}',lambda m:TH+'/assets/'+m.group(2) if m.group(1)=='a' else u(*(lambda x:[x[1],x[0],x[2]])((m.group(2).split('|')+['',''])[:3])),p['head_extra'])
-    css=''.join(f'<link rel="stylesheet" href="{TH}/assets/{c}">' for c in p['css'])
+    css=''.join(f'<link rel="stylesheet" href="{TH}/assets/{c}">'+(f"<style>{p['css_inline'][str(i)]}</style>" if str(i) in p.get('css_inline',{}) else '') for i,c in enumerate(p['css']))
     hj=''.join(f'<script src="{TH}/assets/{s}"></script>' for s in p['js_head'])
     sw={'home':'/','theme':TH,'page':key,'lang':lang,'urls':urls,'langRedirect':False,'book':{'url':'/wp-admin/admin-post.php','nonce':'test'}}
     js=f'<script>window.SSO_WP={json.dumps(sw,ensure_ascii=False)};</script><script src="{TH}/assets/wp-shim.js"></script>'+''.join(f'<script{" defer" if s["defer"] else ""} src="{TH}/assets/{s["src"]}"></script>' for s in p['js'])

@@ -133,10 +133,14 @@ add_action(
 		$p    = sso_page();
 		$css  = $p ? $p['css'] : sso_base_css();
 		$prev = array();
-		foreach ( $css as $rel ) {
+		foreach ( $css as $i => $rel ) {
 			$h = 'sso-' . sanitize_key( str_replace( array( '/', '.css' ), array( '-', '' ), $rel ) );
 			wp_enqueue_style( $h, sso_asset( $rel ), $prev, sso_ver( $rel ) );
 			$prev = array( $h );
+			// the page's own <style> block from the source, right after the stylesheet it follows there
+			if ( $p && ! empty( $p['css_inline'][ $i ] ) ) {
+				wp_add_inline_style( $h, $p['css_inline'][ $i ] );
+			}
 		}
 		// Admin bar: keep the sticky header below WordPress's bar when logged in.
 		if ( is_admin_bar_showing() ) {
