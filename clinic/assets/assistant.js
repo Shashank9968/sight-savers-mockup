@@ -92,7 +92,16 @@
   function dayOf(v) { return new Date(v + 'T00:00:00Z'); }
   function dayLong(v) { var d = dayOf(v); return T.WDL[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + T.MO[d.getUTCMonth()]; }
   function whenTxt() { return S.day ? dayLong(S.day) + (S.slot ? T.comma + S.slot : '') : ''; }
-  var telOk = function (v) { return /^(?:(?:\+?971|0)?5\d{8}|(?:\+|00)[1-9]\d{7,14})$/.test(v.replace(/[\s().-]/g,'')); };
+  var telNorm = function (v) {
+    var d = String(v).replace(/[\s().\/-]/g, ''), intl = /^(\+|00)/.test(d);
+    d = d.replace(/^(\+|00)/, '');
+    if (!/^\d+$/.test(d)) return '';
+    if (intl && d.indexOf('971') !== 0) return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : '';
+    d = d.replace(/^0/, '');
+    if (d.indexOf('971') === 0) d = d.slice(3).replace(/^0/, '');
+    return /^5\d{8}$/.test(d) ? '+971' + d : '';
+  };
+  var telOk = function (v) { return !!telNorm(v); };
   var mailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
 
   /* ---------- state ---------- */
@@ -293,7 +302,7 @@
     busy = true; er.textContent = '';
     btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = T.sending;
     var sv = svcName(), st = storeName(), when = whenTxt(), mail = S.email.trim();
-    var f = { name: S.name.trim(), email: mail, tel: S.tel.trim(), svc: S.svc, store: S.store, day: S.day, slot: S.slot,
+    var f = { name: S.name.trim(), email: mail, tel: telNorm(S.tel), svc: S.svc, store: S.store, day: S.day, slot: S.slot,
       lang: AR ? 'العربية' : 'English', notes: S.notes.trim(), remind: 'no', _honey: '' };
     var req;
     if (A.post) {

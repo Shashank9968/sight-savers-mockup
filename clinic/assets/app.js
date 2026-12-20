@@ -274,11 +274,16 @@ if(bk){
   // phone: country code from the picker (UAE by default) + the number with or without its first 0;
   // a number typed in full with + or 00 wins over the picker. Returns '+<digits>' or '' when it can't be a real number.
   const cc=$('#f-cc');
+  const CCS=cc?[...cc.options].map(o=>o.value).sort((a,b)=>b.length-a.length):['971'];
   const telNorm=v=>{let d=String(v).replace(/[\s().\/-]/g,'');
-    if(/^(\+|00)/.test(d)){d=d.replace(/^(\+|00)/,'');return /^[1-9]\d{7,14}$/.test(d)?'+'+d:'';}
+    const intl=/^(\+|00)/.test(d);d=d.replace(/^(\+|00)/,'');
     if(!/^\d+$/.test(d))return '';
-    const c=cc?cc.value:'971';d=d.replace(/^0/,'');
-    if(d.indexOf(c)===0&&d.length>=c.length+7)d=d.slice(c.length); // typed the country code without +
+    let c=cc?cc.value:'971';
+    if(intl){const k=CCS.find(x=>d.indexOf(x)===0);
+      if(!k)return /^[1-9]\d{7,14}$/.test(d)?'+'+d:'';
+      c=k;d=d.slice(k.length);}
+    else{d=d.replace(/^0/,'');if(d.indexOf(c)===0&&d.length>=c.length+7)d=d.slice(c.length);} // typed the code without +
+    if(c!=='39')d=d.replace(/^0/,''); // trunk 0 is not dialled after the country code (Italy keeps it)
     if(c==='971')return /^5\d{8}$/.test(d)?'+971'+d:'';
     return /^\d{6,13}$/.test(d)&&(c+d).length<=15?'+'+c+d:'';};
   const telOk=v=>!!telNorm(v);
