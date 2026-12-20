@@ -369,3 +369,9 @@ html body #bkf .fld .ferr:empty{display:none}
 html body #bkf .tel-row .tel-cc:not(#_#_#_){direction:ltr;text-align:left;background-position:right 10px center!important;padding-left:10px!important;padding-right:30px!important}
 
 html body main [data-confirm] .bk-dlv:not(#_#_#_#_){font-size:17px!important;margin-top:12px}
+
+/* Home hero on phones: no photo (the heading covered the man's face), just the studio grey it fades into */
+@media (max-width:760px){
+html body .xq1:not(#_#_#_#_){isolation:isolate;background:linear-gradient(180deg,#a9b2bc 0%,#7d8894 38%,#465260 100%)}
+html body .xq1 picture:not(#_#_#_#_),html body .xq1 img.bg:not(#_#_#_#_),html body .xq1 .xq-iris:not(#_#_#_#_){display:none!important}
+}
