@@ -68,6 +68,8 @@ function sso_book_data_raw() {
 		),
 		// vision care is offered only at BurJuman (booking form and chat show only BurJuman for these)
 		'only'  => array( 'kc' => 'burjuman', 'ok' => 'burjuman', 'myo' => 'burjuman', 'lv' => 'burjuman', 'vt' => 'burjuman' ),
+		// opening hours as on the stores pages
+		'hours' => array( 'karama' => '9:30am – 10:00pm', 'burjuman' => '10:00am – 10:00pm', 'dip' => '11:00am – 9:00pm' ),
 		'slots' => array( '10:00', '10:30', '11:00', '11:30', '12:00', '16:00', '16:30', '17:00', '18:00', '19:00', '20:00' ),
 		'langs' => array( 'English', 'العربية', 'Hindi', 'Malayalam', 'الإنجليزية', 'الهندية', 'الماليالامية' ),
 	);
@@ -270,6 +272,7 @@ function sso_book_customer_mail( $kind, $b ) {
 	$name  = $b['name'];
 	$store = $s[ $ar ? 1 : 0 ];
 	$addr  = $s[ $ar ? 3 : 2 ];
+	$hrs   = isset( $d['hours'][ $b['store'] ] ) ? $d['hours'][ $b['store'] ] : '';
 	$when  = sso_bk_when( $b['day'], $b['slot'], $ar );
 	$site  = 'https://sightsaversoptics.ae/';
 	$book  = sso_url( 'book', $ar ? 'ar' : 'en' );
@@ -350,7 +353,7 @@ function sso_book_customer_mail( $kind, $b ) {
 		$text .= "{$x[0]}\n{$x[1]}\n\n";
 	}
 	$text .= implode( '', array_map( $para_t, $ps2 ) )
-		. "{$t['h']}\n{$store}\n{$addr}\n{$t['map']}: {$s[6]}\n{$t['tel']}: {$ltr}{$s[4]}\n{$t['wa']}: {$ltr}{$s[5]}\n{$t['hours']}: {$t['open']}\n\n"
+		. "{$t['h']}\n{$store}\n{$addr}\n{$t['map']}: {$s[6]}\n{$t['tel']}: {$ltr}{$s[4]}\n{$t['wa']}: {$ltr}{$s[5]}\n{$t['hours']}: {$t['open']}" . ( $hrs ? ( $ar ? '، ' : ', ' ) . $ltr . $hrs : '' ) . "\n\n"
 		. "{$t['bye']}\n{$t['team']}\n{$site}\n";
 
 	// HTML
@@ -400,7 +403,7 @@ function sso_book_customer_mail( $kind, $b ) {
 			. '<p style="margin:0 0 14px;font-size:15px;line-height:1.5"><a href="' . esc_url( $s[6] ) . '" style="color:' . $red . ';text-decoration:underline">' . $e( $t['map'] ) . '</a></p>'
 			. '<p style="' . $row . '">' . $e( $t['tel'] ) . ': ' . $num( $s[4], 'tel:+' . $digits( $s[4] ) ) . '</p>'
 			. '<p style="' . $row . '">' . $e( $t['wa'] ) . ': ' . $num( $s[5], 'https://wa.me/' . $digits( $s[5] ) ) . '</p>'
-			. '<p style="margin:0;font-size:15px;line-height:1.5;color:' . $ink . '">' . $e( $t['hours'] ) . ': ' . $e( $t['open'] ) . '</p>'
+			. '<p style="margin:0;font-size:15px;line-height:1.5;color:' . $ink . '">' . $e( $t['hours'] ) . ': ' . $e( $t['open'] ) . ( $hrs ? ( $ar ? '، ' : ', ' ) . '<span dir="ltr" style="white-space:nowrap">' . $e( $hrs ) . '</span>' : '' ) . '</p>'
 		)
 		. '</td></tr>'
 		. '<tr><td style="padding:0 28px 28px">'
