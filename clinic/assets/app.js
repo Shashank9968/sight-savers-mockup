@@ -301,25 +301,32 @@ if(bk){
     fieldErr(tel,!telOk(tel.value),cc&&cc.value!=='971'&&!/^\s*(\+|00)/.test(tel.value)?(AR?'تحقّق من الرقم: اكتبه بعد رمز الدولة المختار، أو اكتبه كاملاً مع + في أوله.':'Check the number: type it after the country code you chose, or type it in full starting with +.'):AR?'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو اختر رمز دولة أخرى.':'Enter a UAE mobile, e.g. 050 123 4567, or choose another country code.');
     fieldErr(em,!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()),AR?'أدخل بريدك الإلكتروني، مثل name@example.com.':'Enter your email address, e.g. name@example.com.');
     if(first){$('[data-err="all"]').textContent=(AR?'يُرجى إكمال الخطوات المحددة.':'Please complete the highlighted steps.');first.focus();return;}
-    /* BD-14: send for real; success only after an OK from the WordPress handler or FormSubmit. No reference number. */
+    /* The confirmation shows at once; the request is sent in the background (FormSubmit can take 20-30 s).
+       A status line on the confirmation says when it has reached the team, or asks the visitor to use WhatsApp if it fails. */
     const sv=strip(S('svc').closest('label').querySelector('h3').innerHTML),st=strip(S('store').closest('label').querySelector('h3').innerHTML);
     const when=dayTxt(S('day').value)+', '+S('slot').value;
     const cmsg=AR?'مرحباً Sight Savers Optics، لدي سؤال عن طلب موعدي ('+sv+'، '+st+'، '+when+').':'Hello Sight Savers Optics, I have a question about my appointment request ('+sv+', '+st+', '+when+').';
-    const cf=$('[data-confirm]'),errAll=$('[data-err="all"]'),btns=$$('button[form="bkf"],#bkf [type=submit]');
+    const cf=$('[data-confirm]');
     const fn=esc(nm.value.trim().split(' ')[0]),mail=em.value.trim();
-    // FormSubmit can take 20-30 s to answer: say so on the button and under it, so the page never looks frozen
-    let stat=$('.bk-status');if(!stat){stat=document.createElement('p');stat.className='small muted bk-status';stat.setAttribute('aria-live','polite');errAll.before(stat);}
-    const busy=b=>{btns.forEach(x=>{if(!x.dataset.t)x.dataset.t=x.textContent;x.disabled=b;x.textContent=b?(AR?'جارٍ إرسال طلبك…':'Sending your request…'):x.dataset.t;if(b)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy');});
-      stat.textContent=b?(AR?'قد يستغرق ذلك حتى 30 ثانية. يُرجى إبقاء هذه الصفحة مفتوحة.':'This can take up to 30 seconds. Please keep this page open.'):'';};
-    const ac=window.AbortController?new AbortController():null,tmo=setTimeout(()=>ac&&ac.abort(),45000);
     const f={name:nm.value.trim(),email:mail,tel:telNorm(tel.value),svc:S('svc').value,store:S('store').value,day:S('day').value,slot:S('slot').value,
       lang:$('#f-lang').value,notes:$('#f-notes').value.trim(),remind:bk.elements.remind.checked?'yes':'no',_honey:bk.elements._honey.value};
-    const NO=AR?'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.':'Sorry, we could not send your request. Please try again, or book on WhatsApp.';
-    const SLOW=AR?'لم نتمكن من التأكد من إرسال طلبك. يُرجى الحجز عبر واتساب أدناه، أو المحاولة مرة أخرى بعد قليل.':'We could not confirm that your request was sent. Please book on WhatsApp below, or try again in a moment.';
+    const bmsg=AR?'مرحباً Sight Savers Optics، أود حجز موعد: '+sv+' في '+st+'، '+when+'. الاسم: '+f.name+'، الجوال: '+f.tel+'.':'Hello Sight Savers Optics, I’d like to book: '+sv+' at '+st+', '+when+'. Name: '+f.name+', mobile: '+f.tel+'.';
+    cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب</span><h2>تم إرسال طلب موعدك.</h2>
+      <p class="lead">شكراً لك يا ${fn}. طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.</p>
+      <p>سنرسل تفاصيل طلبك إلى <b dir="ltr">${esc(mail)}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
+      <p class="small muted bk-dlv" aria-live="polite">جارٍ التسليم إلى فريقنا…</p>
+      <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">راسلنا عبر واتساب بخصوص هذا الطلب</a><a class="btn btn-line" href="index.html">العودة إلى الصفحة الرئيسية</a></div>`
+    :`<span class="mono">Request sent</span><h2>Your appointment request has been sent.</h2>
+      <p class="lead">Thank you, ${fn}. Your request is for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will message or call you to confirm the time.</p>
+      <p>We’ll email the details of your request to <b>${esc(mail)}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
+      <p class="small muted bk-dlv" aria-live="polite">Delivering to our team…</p>
+      <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
+    bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);
+    const dlv=$('.bk-dlv',cf),wab=$('.btn-wa',cf);
+    const ac=window.AbortController?new AbortController():null,tmo=setTimeout(()=>ac&&ac.abort(),45000);
     const WPB=window.SSO_WP&&window.SSO_WP.book;let req;
-    busy(true);errAll.textContent='';
     if(WPB){
-      req=fetch(WPB.url,{method:'POST',credentials:'same-origin',signal:ac&&ac.signal,body:new URLSearchParams(Object.assign({action:'sso_book',_wpnonce:WPB.nonce,page_lang:AR?'ar':'en'},f))})
+      req=fetch(WPB.url,{method:'POST',credentials:'same-origin',keepalive:true,signal:ac&&ac.signal,body:new URLSearchParams(Object.assign({action:'sso_book',_wpnonce:WPB.nonce,page_lang:AR?'ar':'en'},f))})
         .then(r=>r.json()).then(j=>{if(!j||j.success!==true)throw {m:j&&j.data&&j.data.msg};});
     }else{
       // BD-15: phone, WhatsApp and Google Maps link as on the stores pages; the address is the store card's own line.
@@ -330,22 +337,17 @@ if(bk){
       const auto=AR
         ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يومياً ${L}${HRS[f.store][0]}\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
         :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily, ${HRS[f.store][0]}\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
-      req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',signal:ac&&ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({name:f.name,email:f.email,phone:f.tel,service:sv,store:st,preferred_time:when,language:f.lang,notes:f.notes,whatsapp_reminder:f.remind,
+      // form-encoded, not JSON: no CORS pre-check round trip; keepalive lets it finish even if the visitor leaves the page
+      req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',keepalive:true,signal:ac&&ac.signal,headers:{Accept:'application/json'},
+        body:new URLSearchParams({name:f.name,email:f.email,phone:f.tel,service:sv,store:st,preferred_time:when,language:f.lang,notes:f.notes,whatsapp_reminder:f.remind,
           page:AR?'Arabic booking page':'English booking page',_subject:'Booking request: '+sv+' at '+st,_template:'table',_captcha:'false',_honey:f._honey,_autoresponse:auto})})
         .then(r=>r.json()).then(j=>{if(String(j&&j.success)!=='true'){console.warn('FormSubmit:',j&&j.message);throw {};}});
     }
-    req.then(()=>{clearTimeout(tmo);busy(false);
-    cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب</span><h2>تم إرسال طلب موعدك.</h2>
-      <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.</p>
-      <p>أرسلنا رسالة بتفاصيل طلبك إلى <b dir="ltr">${esc(mail)}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
-      <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">راسلنا عبر واتساب بخصوص هذا الطلب</a><a class="btn btn-line" href="index.html">العودة إلى الصفحة الرئيسية</a></div>`
-    :`<span class="mono">Request sent</span><h2>Your appointment request has been sent.</h2>
-      <p class="lead">Thank you, ${fn}. We’ve received your request for <b>${esc(sv)}</b> at <b>${esc(st)}</b>, ${esc(when)}. <b>This is not a confirmed appointment yet.</b> Our team will message or call you to confirm the time.</p>
-      <p>We’ve emailed the details of your request to <b>${esc(mail)}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
-      <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
-    bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);
-    }).catch(e=>{clearTimeout(tmo);busy(false);errAll.textContent=(e&&e.name==='AbortError')?SLOW:((e&&e.m)||NO);});
+    req.then(()=>{clearTimeout(tmo);dlv.textContent=AR?'✓ وصل طلبك إلى فريقنا.':'✓ Delivered to our team.';})
+    .catch(()=>{clearTimeout(tmo);
+      dlv.className='ferr bk-dlv';dlv.setAttribute('role','alert');
+      dlv.textContent=AR?'لم يصل طلبك إلى فريقنا بسبب مشكلة في الاتصال. يُرجى إرساله عبر واتساب حتى لا يفوتنا.':'Your request did not reach our team because of a connection problem. Please send it on WhatsApp so we don’t miss it.';
+      if(wab){wab.href='https://wa.me/'+WA+'?text='+encodeURIComponent(bmsg);wab.dataset.wa=bmsg;wab.textContent=AR?'أرسل الطلب عبر واتساب':'Send this request on WhatsApp';}});
   });
 }
 })();

@@ -367,3 +367,5 @@ html body main .ferr:not(#_#_#_#_){color:#B42318!important;font-size:17px!import
 html body #bkf .fld .ferr:not(#_#_#_){margin:6px 0 0}
 html body #bkf .fld .ferr:empty{display:none}
 html body #bkf .tel-row .tel-cc:not(#_#_#_){direction:ltr;text-align:left;background-position:right 10px center!important;padding-left:10px!important;padding-right:30px!important}
+
+html body main [data-confirm] .bk-dlv:not(#_#_#_#_){font-size:17px!important;margin-top:12px}

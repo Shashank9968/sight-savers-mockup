@@ -168,3 +168,5 @@
 /* the page end scrolls clear of the launcher (48px + 12px from the bottom) */
 @media (max-width:1339px){footer.ftr{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.sa-launch{transition:none}}
+
+.sa-done .sa-dlv{font-size:14px;color:var(--sa-muted,#475569)}.sa-done .sa-dlv.sa-err{font-size:15px;color:var(--sa-book)}
