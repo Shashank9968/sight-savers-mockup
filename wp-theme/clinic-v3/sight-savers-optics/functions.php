@@ -170,6 +170,10 @@ add_action(
 			'url'   => admin_url( 'admin-post.php' ),
 			'nonce' => wp_create_nonce( 'sso_book' ),
 		);
+		// current WhatsApp number and store phones / map links for assets/app.js (wp-admin > Sight Savers Content)
+		if ( function_exists( 'sso_contact_js' ) ) {
+			$data += sso_contact_js();
+		}
 		wp_add_inline_script( 'sso-wp-shim', 'window.SSO_WP=' . wp_json_encode( $data ) . ';', 'before' );
 		$prev = array( 'sso-wp-shim' );
 		foreach ( $p['js'] as $s ) {
@@ -384,6 +388,7 @@ add_action(
 
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/booking.php';
+require get_template_directory() . '/inc/content.php';
 
 /* Inline scripts that follow the site scripts in the source (e.g. the home page placeholder swap). */
 add_action(

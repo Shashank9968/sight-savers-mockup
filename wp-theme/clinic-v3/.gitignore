@@ -6,3 +6,7 @@ sight-savers-optics/inc/stubs.php
 preview/
 pages.json
 __pycache__/
+content.json
+sight-savers-optics/inc/content/
+sight-savers-optics/inc/content-defaults.php
+sight-savers-optics/inc/content-migrate.php

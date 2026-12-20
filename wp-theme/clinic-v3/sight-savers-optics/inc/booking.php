@@ -46,7 +46,7 @@ add_action(
 );
 
 /** Service and store names exactly as on the booking pages; store phone/WhatsApp as on the stores pages. */
-function sso_book_data() {
+function sso_book_data_raw() {
 	return array(
 		'svc'   => array(
 			'eye' => array( 'Comprehensive eye test', 'فحص نظر شامل' ),
@@ -71,6 +71,34 @@ function sso_book_data() {
 		'slots' => array( '10:00', '10:30', '11:00', '11:30', '12:00', '16:00', '16:30', '17:00', '18:00', '19:00', '20:00' ),
 		'langs' => array( 'English', 'العربية', 'Hindi', 'Malayalam', 'الإنجليزية', 'الهندية', 'الماليالامية' ),
 	);
+}
+
+/** Store names, addresses, phones and map links as currently shown on the site (wp-admin > Sight Savers Content). */
+function sso_book_data() {
+	static $d = null;
+	if ( null !== $d ) {
+		return $d;
+	}
+	$d = sso_book_data_raw();
+	if ( ! function_exists( 'sso_cv' ) ) {
+		return $d;
+	}
+	$keys = array(
+		'karama'   => array( 'karama_tel', 'wa', 'karama_map' ),
+		'burjuman' => array( 'burjuman_tel', 'burjuman_mob', 'burjuman_map' ),
+		'dip'      => array( 'dip_tel', 'dip_mob', 'dip_map' ),
+	);
+	foreach ( $d['store'] as $st => $v ) {
+		$v[0] = sso_follow( $v[0], 'en' );
+		$v[1] = sso_follow( $v[1], 'ar' );
+		$v[2] = sso_follow( $v[2], 'en' );
+		$v[3] = sso_follow( $v[3], 'ar' );
+		if ( isset( $keys[ $st ] ) ) {
+			list( $v[4], $v[5], $v[6] ) = array_map( 'sso_cv', $keys[ $st ] );
+		}
+		$d['store'][ $st ] = $v;
+	}
+	return $d;
 }
 
 /** 'Tuesday 8 December 2026' / 'الثلاثاء 8 ديسمبر 2026' (no locale files needed). */

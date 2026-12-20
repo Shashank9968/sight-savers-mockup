@@ -1,9 +1,11 @@
 """Render the built theme as WordPress would serve it (pretty permalinks), for a local browser check. No PHP needed:
 the generated PHP in parts/ is only echo sso_url / sso_js_url / theme URI calls."""
-import json,os,re,shutil,sys
+import html as H,json,os,re,shutil,sys
 W=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(W,'sight-savers-optics'); O=os.path.join(W,'preview')
 D=json.load(open(os.path.join(W,'pages.json'),encoding='utf-8')); P=D['pages']
 TH='/wp-content/themes/sight-savers-optics'
+SV=json.load(open(os.environ['SSO_SAVED'],encoding='utf-8')) if os.environ.get('SSO_SAVED') else {}  # simulate saved edits (text only escaped; no contact swap)
+CF=os.path.join(W,'content.json'); C=json.load(open(CF,encoding='utf-8')) if os.path.exists(CF) else {'groups':{}}
 os.makedirs(O,exist_ok=True)
 for x in os.listdir(O):
     q=os.path.join(O,x); shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
@@ -22,6 +24,14 @@ for k in P: l,key=k.split('/',1); urls[l][key]=u(key,l)
 for k,p in P.items():
     lang,key=k.split('/',1)
     body=open(os.path.join(T,'parts',lang,key+'.php'),encoding='utf-8').read().split('?>',1)[1]
+    # editable slots (editable.py) with nothing saved: the original content
+    body=re.sub(r"<\?php \$sso_im = sso_img\( '([^']*)', (\d+) \); if \( \$sso_im \) : \?>(.*?)<\?php echo \$sso_im; \?>>(.*?)<\?php else : \?>(.*?)<\?php endif; \?>",
+                lambda m:(m.group(3)+'src="%s">'%H.escape(SV[m.group(1)+'|'+m.group(2)+'|img']) if m.group(1)+'|'+m.group(2)+'|img' in SV else m.group(5)),body,flags=re.S)
+    def slot(m):
+        k='%s|%s|%s'%(m.group(2),m.group(3),('alt_' if m.group(1)=='alt' else '')+m.group(4))
+        if k in SV: return H.escape(SV[k],quote=True)
+        return C['groups'][m.group(2)]['rows'][m.group(3)].get(m.group(4),'')
+    body=re.sub(r"<\?php sso_(t|alt)\( '([^']*)', (\d+), '(en|ar)' \); \?>",slot,body)
     body=body.replace("<?php echo esc_url( get_template_directory_uri() ); ?>",TH)
     body=re.sub(r"<\?php echo esc_url\( sso_url\( (.*?) \) \); \?>",lambda m:u(*args(m.group(1))).replace('&','&amp;'),body)
     body=re.sub(r"<\?php echo sso_js_url\( (.*?) \); \?>",lambda m:u(*args(m.group(1))).replace('/','\\/'),body)

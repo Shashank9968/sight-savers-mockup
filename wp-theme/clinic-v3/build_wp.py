@@ -204,6 +204,9 @@ def copy_assets(src, theme):
         ('app.js', "var page=(location.pathname.match(/([^\\/]*?)(?:\\.html)?$/)||[])[1]||'index';",
          "var page=(window.SSO_WP&&window.SSO_WP.page)||(location.pathname.match(/([^\\/]*?)(?:\\.html)?$/)||[])[1]||'index';"),
         # chat bubble hidden on phones on the booking and search pages: /book/ and /search/ too
+        # WhatsApp number and store phones / map links can be changed in wp-admin (inc/content.php -> SSO_WP.wa / .sp)
+        ('app.js', "const WA='971567103775';", "const WA=(window.SSO_WP&&window.SSO_WP.wa)||'971567103775';"),
+        ('app.js', "const SP={karama:", "const SP=(window.SSO_WP&&window.SSO_WP.sp)||{karama:"),
         ('assistant.js', "if (/(?:^|\\/)(?:book|search)\\.html$/.test(location.pathname))",
          "if (/(?:^|\\/)(?:book|search)(?:\\.html|\\/)$/.test(location.pathname))"),
     ]
