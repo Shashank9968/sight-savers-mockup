@@ -71,7 +71,7 @@
 
   /* ---------- helpers ---------- */
   // store hours: [label, opens, closes] (24h, same every day)
-  var ONLY = { kc: 'burjuman', ok: 'burjuman' }; // scleral lenses and Ortho-K: BurJuman only
+  var ONLY = { kc: 'burjuman', ok: 'burjuman', myo: 'burjuman', lv: 'burjuman', vt: 'burjuman' }; // all vision care: BurJuman only
   var HRS = {karama:['9:30am – 10:00pm','09:30','22:00'],burjuman:['10:00am – 10:00pm','10:00','22:00'],dip:['11:00am – 9:00pm','11:00','21:00']};
   function hrs(id) { return HRS[id] ? esc(T.hours) + '<bdi dir="ltr" translate="no" class="notranslate">' + HRS[id][0] + '</bdi>' : ''; }
   // phone numbers stay LTR and untouched by Google Translate

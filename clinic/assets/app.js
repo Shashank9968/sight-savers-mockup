@@ -236,13 +236,13 @@ if(bk){
   }
   const ALIAS={scleral:'kc',keratoconus:'kc',rv:'vt',revital:'vt',revitalvision:'vt','vision-therapy':'vt',ortho:'ok','ortho-k':'ok',orthok:'ok',myopia:'myo',lowvision:'lv','low-vision':'lv',contacts:'cl',fitting:'cl',frames:'fit',sunglasses:'fit'};pre('svc',ALIAS[(Q.get('s')||'').toLowerCase()]||Q.get('s'));pre('store',Q.get('store'));pre('day',Q.get('d'));
   // scleral lenses and Ortho-K are fitted only at BurJuman: show that store alone for those services
-  const ONLY={kc:'burjuman',ok:'burjuman'};
+  const ONLY={kc:'burjuman',ok:'burjuman',myo:'burjuman',lv:'burjuman',vt:'burjuman'};
   const onlyNote=document.createElement('p');onlyNote.className='small muted only-note';onlyNote.hidden=true;
-  onlyNote.textContent=AR?'نركّب العدسات السكليرالية وعدسات Ortho‑K في فرع برجمان فقط.':'Scleral lenses and Ortho‑K are fitted at our BurJuman store only.';
+  onlyNote.textContent=AR?'خدمات العناية بالبصر متوفرة في فرع برجمان فقط.':'Vision care services are available at our BurJuman store only.';
   const stIn=bk.querySelector('input[name=store]'),stGrp=stIn&&stIn.closest('[role=radiogroup]');if(stGrp)stGrp.after(onlyNote);
   // and the other way round: with Al Karama or DIP chosen, those two services are hidden, with a one-line pointer to BurJuman
   const svNote=document.createElement('p');svNote.className='small muted only-note';svNote.hidden=true;
-  svNote.textContent=AR?'العدسات السكليرالية وعدسات Ortho‑K متوفرة في فرع برجمان فقط.':'Scleral lenses and Ortho‑K are available at our BurJuman store only.';
+  svNote.textContent=AR?'خدمات العناية بالبصر (العدسات السكليرالية وOrtho‑K والسيطرة على قصر النظر وضعف البصر والعلاج البصري) متوفرة في فرع برجمان فقط.':'Vision care (scleral lenses, Ortho‑K, myopia control, low vision and vision therapy) is available at our BurJuman store only.';
   const svIn=bk.querySelector('input[name=svc]'),svGrp=svIn&&svIn.closest('[role=radiogroup]');if(svGrp)svGrp.after(svNote);
   // inline !important: some layout rules force display on these cards at wider widths
   const hideLab=(l,off)=>{l.hidden=off;if(off)l.style.setProperty('display','none','important');else l.style.removeProperty('display');};
@@ -252,7 +252,8 @@ if(bk){
     onlyNote.hidden=!only;
     const st=S('store');let gone=0;
     $$('input[name=svc]',bk).forEach(r=>{const off=!!st&&!!ONLY[r.value]&&ONLY[r.value]!==st.value;hideLab(r.closest('label'),off);r.disabled=off;if(off){gone++;if(r.checked)r.checked=false;}});
-    svNote.hidden=!gone;}
+    svNote.hidden=!gone;
+    $$('.grp',bk).forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')){if(n.matches('label')&&!n.hidden)any=true;n=n.nextElementSibling;}hideLab(g,!any);});}
   function upd(){
     storeRule();setSlots();
     const sv=S('svc'),st=S('store'),dy=S('day'),sl=S('slot');
