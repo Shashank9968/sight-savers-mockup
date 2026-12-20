@@ -235,8 +235,17 @@ if(bk){
     note.hidden=!(today&&!left);
   }
   const ALIAS={scleral:'kc',keratoconus:'kc',rv:'vt',revital:'vt',revitalvision:'vt','vision-therapy':'vt',ortho:'ok','ortho-k':'ok',orthok:'ok',myopia:'myo',lowvision:'lv','low-vision':'lv',contacts:'cl',fitting:'cl',frames:'fit',sunglasses:'fit'};pre('svc',ALIAS[(Q.get('s')||'').toLowerCase()]||Q.get('s'));pre('store',Q.get('store'));pre('day',Q.get('d'));
+  // scleral lenses and Ortho-K are fitted only at BurJuman: show that store alone for those services
+  const ONLY={kc:'burjuman',ok:'burjuman'};
+  const onlyNote=document.createElement('p');onlyNote.className='small muted only-note';onlyNote.hidden=true;
+  onlyNote.textContent=AR?'نركّب العدسات السكليرالية وعدسات Ortho‑K في فرع برجمان فقط.':'Scleral lenses and Ortho‑K are fitted at our BurJuman store only.';
+  const stIn=bk.querySelector('input[name=store]'),stGrp=stIn&&stIn.closest('[role=radiogroup]');if(stGrp)stGrp.after(onlyNote);
+  function storeRule(){const sv=S('svc'),only=sv&&ONLY[sv.value];
+    $$('input[name=store]',bk).forEach(r=>{const off=!!only&&r.value!==only;r.closest('label').hidden=off;r.disabled=off;if(off&&r.checked)r.checked=false;});
+    if(only){const r=bk.querySelector('input[name=store][value="'+only+'"]');if(r)r.checked=true;}
+    onlyNote.hidden=!only;}
   function upd(){
-    setSlots();
+    storeRule();setSlots();
     const sv=S('svc'),st=S('store'),dy=S('day'),sl=S('slot');
     const svT=sv?strip(sv.closest('label').querySelector('h3').innerHTML):'';const stT=st?strip(st.closest('label').querySelector('h3').innerHTML):'';
     $('[data-sum="svc"]').innerHTML=sv?esc(svT)+'<br><span class="small muted">'+esc((()=>{const meta=sv.closest('label').querySelector('.meta');const parts=meta?Array.from(meta.children).map(x=>x.textContent.trim()).filter(Boolean):[];return parts.join(' · ');})())+'</span>':NC;
@@ -252,7 +261,18 @@ if(bk){
   bk.addEventListener('change',upd);upd();
   const tel=$('#f-tel'),nm=$('#f-name'),em=$('#f-mail');
   const mark=(el,bad)=>{el.classList.toggle('err',bad);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');};
-  const telOk=v=>/^(?:\+?971|0)?5\d{8}$/.test(v.replace(/[\s-]/g,''));
+  // phone: country code from the picker (UAE by default) + the number with or without its first 0;
+  // a number typed in full with + or 00 wins over the picker. Returns '+<digits>' or '' when it can't be a real number.
+  const cc=$('#f-cc');
+  const telNorm=v=>{let d=String(v).replace(/[\s().\/-]/g,'');
+    if(/^(\+|00)/.test(d)){d=d.replace(/^(\+|00)/,'');return /^[1-9]\d{7,14}$/.test(d)?'+'+d:'';}
+    if(!/^\d+$/.test(d))return '';
+    const c=cc?cc.value:'971';d=d.replace(/^0/,'');
+    if(d.indexOf(c)===0&&d.length>=c.length+7)d=d.slice(c.length); // typed the country code without +
+    if(c==='971')return /^5\d{8}$/.test(d)?'+971'+d:'';
+    return /^\d{6,13}$/.test(d)&&(c+d).length<=15?'+'+c+d:'';};
+  const telOk=v=>!!telNorm(v);
+  if(cc)cc.addEventListener('change',()=>{if(tel.getAttribute('aria-invalid')==='true'&&telOk(tel.value)){mark(tel,false);$('#f-tel-err').textContent='';}});
   bk.addEventListener('submit',e=>{
     e.preventDefault();let first=null;const E=k=>$(`[data-err="${k}"]`,bk);$$('.ferr').forEach(x=>x.textContent='');
     const need=(cond,el,k,msg)=>{if(!cond){if(!first)first=el;E(k).textContent=msg;}};
@@ -260,11 +280,11 @@ if(bk){
     need(S('store'),bk.querySelector('input[name=store]'),'store',(AR?'اختر فرعاً.':'Choose a store.'));
     need(S('day'),bk.querySelector('input[name=day]'),'time',(AR?'اختر يوماً ووقتاً.':'Choose a day and a time.'));
     if(S('day'))need(S('slot'),bk.querySelector('input[name=slot]:not(:disabled)'),'time',(AR?'اختر وقتاً.':'Choose a time.'));
-    const msgs=[];
-    if(!nm.value.trim()){mark(nm,true);msgs.push((AR?'أدخل اسمك.':'Enter your name.'));if(!first)first=nm;}else mark(nm,false);
-    if(!telOk(tel.value)){mark(tel,true);msgs.push((AR?'أدخل رقم هاتف متحرك إماراتي، مثل 050 123 4567.':'Enter a UAE mobile number, e.g. 050 123 4567.'));if(!first)first=tel;}else mark(tel,false);
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){mark(em,true);msgs.push((AR?'أدخل بريدك الإلكتروني، مثل name@example.com.':'Enter your email address, e.g. name@example.com.'));if(!first)first=em;}else mark(em,false);
-    E('details').innerHTML=msgs.join(' ').replace(/(0\d{2} \d{3} \d{4})/g,'<bdi dir="ltr" translate="no" class="notranslate">$1</bdi>');/* msgs are fixed strings, safe for innerHTML */
+    // each problem is explained right under its own field, not only by the red outline
+    const fieldErr=(el,bad,msg)=>{mark(el,bad);const m=$('#'+el.id+'-err');if(m)m.innerHTML=bad?msg.replace(/(0\d{2} \d{3} \d{4})/g,'<bdi dir="ltr" translate="no" class="notranslate">$1</bdi>'):'';if(bad&&!first)first=el;};/* fixed strings, safe for innerHTML */
+    fieldErr(nm,!nm.value.trim(),AR?'أدخل اسمك.':'Enter your name.');
+    fieldErr(tel,!telOk(tel.value),cc&&cc.value!=='971'&&!/^\s*(\+|00)/.test(tel.value)?(AR?'تحقّق من الرقم: اكتبه بعد رمز الدولة المختار، أو اكتبه كاملاً مع + في أوله.':'Check the number: type it after the country code you chose, or type it in full starting with +.'):AR?'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو اختر رمز دولة أخرى.':'Enter a UAE mobile, e.g. 050 123 4567, or choose another country code.');
+    fieldErr(em,!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()),AR?'أدخل بريدك الإلكتروني، مثل name@example.com.':'Enter your email address, e.g. name@example.com.');
     if(first){$('[data-err="all"]').textContent=(AR?'يُرجى إكمال الخطوات المحددة.':'Please complete the highlighted steps.');first.focus();return;}
     /* BD-14: send for real; success only after an OK from the WordPress handler or FormSubmit. No reference number. */
     const sv=strip(S('svc').closest('label').querySelector('h3').innerHTML),st=strip(S('store').closest('label').querySelector('h3').innerHTML);
@@ -273,7 +293,7 @@ if(bk){
     const cf=$('[data-confirm]'),errAll=$('[data-err="all"]'),btns=$$('button[form="bkf"],#bkf [type=submit]');
     const fn=esc(nm.value.trim().split(' ')[0]),mail=em.value.trim();
     const busy=b=>btns.forEach(x=>{x.disabled=b;if(b)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy');});
-    const f={name:nm.value.trim(),email:mail,tel:tel.value.trim(),svc:S('svc').value,store:S('store').value,day:S('day').value,slot:S('slot').value,
+    const f={name:nm.value.trim(),email:mail,tel:telNorm(tel.value),svc:S('svc').value,store:S('store').value,day:S('day').value,slot:S('slot').value,
       lang:$('#f-lang').value,notes:$('#f-notes').value.trim(),remind:bk.elements.remind.checked?'yes':'no',_honey:bk.elements._honey.value};
     const NO=AR?'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.':'Sorry, we could not send your request. Please try again, or book on WhatsApp.';
     const WPB=window.SSO_WP&&window.SSO_WP.book;let req;

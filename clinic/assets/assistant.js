@@ -17,7 +17,7 @@
     noTimes: 'لا توجد أوقات متاحة اليوم. يُرجى اختيار يوم آخر.', otherDay: 'اختر يوماً آخر',
     qDetails: 'بياناتك، ليتواصل معك فريقنا لتأكيد الموعد.', name: 'الاسم الكامل', tel: 'الجوال (واتساب)', telHint: 'جوال إماراتي، مثال: 050 123 4567',
     email: 'البريد الإلكتروني', notes: 'ملاحظات (اختياري)', next: 'متابعة',
-    eName: 'أدخل اسمك.', eTel: 'أدخل رقم هاتف متحرك إماراتي، مثل 050 123 4567.', eMail: 'أدخل بريدك الإلكتروني، مثل name@example.com.',
+    eName: 'أدخل اسمك.', eTel: 'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو رقماً دولياً يبدأ بـ +.', eMail: 'أدخل بريدك الإلكتروني، مثل name@example.com.',
     qReview: 'يُرجى مراجعة طلبك.', rSvc: 'الخدمة', rStore: 'الفرع', rTime: 'الوقت', rName: 'الاسم', rTel: 'الجوال', rMail: 'البريد الإلكتروني', rNotes: 'ملاحظات',
     send: 'اطلب هذا الموعد', sending: 'جارٍ الإرسال…', edit: 'تعديل البيانات',
     no: 'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.',
@@ -46,7 +46,7 @@
     noTimes: 'No times left today. Please choose another day.', otherDay: 'Choose another day',
     qDetails: 'Your details, so our team can confirm the time.', name: 'Full name', tel: 'Mobile (WhatsApp)', telHint: 'UAE mobile, e.g. 050 123 4567',
     email: 'Email', notes: 'Notes (optional)', next: 'Continue',
-    eName: 'Enter your name.', eTel: 'Enter a UAE mobile number, e.g. 050 123 4567.', eMail: 'Enter your email address, e.g. name@example.com.',
+    eName: 'Enter your name.', eTel: 'Enter a UAE mobile, e.g. 050 123 4567, or an international number starting with +.', eMail: 'Enter your email address, e.g. name@example.com.',
     qReview: 'Please check your request.', rSvc: 'Service', rStore: 'Store', rTime: 'Time', rName: 'Name', rTel: 'Mobile', rMail: 'Email', rNotes: 'Notes',
     send: 'Request this appointment', sending: 'Sending…', edit: 'Change details',
     no: 'Sorry, we could not send your request. Please try again, or book on WhatsApp.',
@@ -71,6 +71,7 @@
 
   /* ---------- helpers ---------- */
   // store hours: [label, opens, closes] (24h, same every day)
+  var ONLY = { kc: 'burjuman', ok: 'burjuman' }; // scleral lenses and Ortho-K: BurJuman only
   var HRS = {karama:['9:30am – 10:00pm','09:30','22:00'],burjuman:['10:00am – 10:00pm','10:00','22:00'],dip:['11:00am – 9:00pm','11:00','21:00']};
   function hrs(id) { return HRS[id] ? esc(T.hours) + '<bdi dir="ltr" translate="no" class="notranslate">' + HRS[id][0] + '</bdi>' : ''; }
   // phone numbers stay LTR and untouched by Google Translate
@@ -91,7 +92,7 @@
   function dayOf(v) { return new Date(v + 'T00:00:00Z'); }
   function dayLong(v) { var d = dayOf(v); return T.WDL[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + T.MO[d.getUTCMonth()]; }
   function whenTxt() { return S.day ? dayLong(S.day) + (S.slot ? T.comma + S.slot : '') : ''; }
-  var telOk = function (v) { return /^(?:\+?971|0)?5\d{8}$/.test(v.replace(/[\s-]/g, '')); };
+  var telOk = function (v) { return /^(?:(?:\+?971|0)?5\d{8}|(?:\+|00)[1-9]\d{7,14})$/.test(v.replace(/[\s().-]/g,'')); };
   var mailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
 
   /* ---------- state ---------- */
@@ -142,12 +143,12 @@
       ]) };
     },
     svc: function () {
-      var w = choices(A.svc.map(function (s) { return [esc(s[1]), function () { S.svc = s[0]; S.day = S.slot = ''; go(S.store ? 'day' : 'store', s[1]); }]; }));
+      var w = choices(A.svc.map(function (s) { return [esc(s[1]), function () { S.svc = s[0]; S.day = S.slot = ''; if (ONLY[s[0]]) S.store = ONLY[s[0]]; go(S.store ? 'day' : 'store', s[1]); }]; }));
       var f = document.createDocumentFragment(); f.appendChild(w); f.appendChild(waAlt(waBookMsg()));
       return { say: esc(T.qSvc), body: f };
     },
     store: function () {
-      return { say: esc(T.qStore), body: choices(A.store.map(function (s) {
+      return { say: esc(T.qStore), body: choices(A.store.filter(function (s) { return !ONLY[S.svc] || s[0] === ONLY[S.svc]; }).map(function (s) {
         return ['<b>' + esc(s[1]) + '</b><small>' + esc(s[2]) + '</small>', function () { S.store = s[0]; go('day', s[1]); }];
       })) };
     },
