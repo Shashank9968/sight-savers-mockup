@@ -20,7 +20,7 @@
     eName: 'أدخل اسمك.', eTel: 'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو رقماً دولياً يبدأ بـ +.', eMail: 'أدخل بريدك الإلكتروني، مثل name@example.com.',
     qReview: 'يُرجى مراجعة طلبك.', rSvc: 'الخدمة', rStore: 'الفرع', rTime: 'الوقت', rName: 'الاسم', rTel: 'الجوال', rMail: 'البريد الإلكتروني', rNotes: 'ملاحظات',
     send: 'اطلب هذا الموعد', sending: 'جارٍ الإرسال…', edit: 'تعديل البيانات',
-    no: 'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.',
+    no: 'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.', slow: 'لم نتمكن من التأكد من إرسال طلبك. يُرجى الحجز عبر واتساب، أو المحاولة مرة أخرى بعد قليل.',
     orChat: 'أو احجز في محادثة', openWa: 'افتح واتساب',
     qStores: 'فروعنا الثلاثة في دبي:', hours: 'يومياً ', dir: 'الاتجاهات', wa: 'واتساب', bookHere: 'احجز هنا',
     waStore: function (n) { return 'مرحباً Sight Savers Optics، لدي سؤال عن فرع ' + n + '.'; },
@@ -49,7 +49,7 @@
     eName: 'Enter your name.', eTel: 'Enter a UAE mobile, e.g. 050 123 4567, or an international number starting with +.', eMail: 'Enter your email address, e.g. name@example.com.',
     qReview: 'Please check your request.', rSvc: 'Service', rStore: 'Store', rTime: 'Time', rName: 'Name', rTel: 'Mobile', rMail: 'Email', rNotes: 'Notes',
     send: 'Request this appointment', sending: 'Sending…', edit: 'Change details',
-    no: 'Sorry, we could not send your request. Please try again, or book on WhatsApp.',
+    no: 'Sorry, we could not send your request. Please try again, or book on WhatsApp.', slow: 'We could not confirm that your request was sent. Please book on WhatsApp, or try again in a moment.',
     orChat: 'Or book in a chat', openWa: 'Open WhatsApp',
     qStores: 'Our three stores across Dubai:', hours: 'Open daily, ', dir: 'Directions', wa: 'WhatsApp', bookHere: 'Book here',
     waStore: function (n) { return 'Hello Sight Savers Optics, I have a question for the ' + n + ' store.'; },
@@ -301,12 +301,14 @@
     if (busy) return;
     busy = true; er.textContent = '';
     btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = T.sending;
+    /* FormSubmit can be slow; stop waiting after 45 s so the button never stays stuck */
+    var ac = window.AbortController ? new AbortController() : null, tmo = setTimeout(function () { if (ac) ac.abort(); }, 45000);
     var sv = svcName(), st = storeName(), when = whenTxt(), mail = S.email.trim();
     var f = { name: S.name.trim(), email: mail, tel: telNorm(S.tel), svc: S.svc, store: S.store, day: S.day, slot: S.slot,
       lang: AR ? 'العربية' : 'English', notes: S.notes.trim(), remind: 'no', _honey: '' };
     var req;
     if (A.post) {
-      req = fetch(A.post, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams(Object.assign({ action: 'sso_book', _wpnonce: A.nonce, page_lang: AR ? 'ar' : 'en' }, f)) })
+      req = fetch(A.post, { method: 'POST', credentials: 'same-origin', signal: ac && ac.signal, body: new URLSearchParams(Object.assign({ action: 'sso_book', _wpnonce: A.nonce, page_lang: AR ? 'ar' : 'en' }, f)) })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (!j || j.success !== true) throw { m: j && j.data && j.data.msg }; });
     } else {
@@ -318,23 +320,23 @@
       var auto = AR
         ? 'عزيزي/عزيزتي ' + f.name + '،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ' + sv + ' في فرع ' + st + '، ' + arWhen + '.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n' + st + '\n' + adr + '\nعرض على خرائط Google: ' + SP[2] + '\nالهاتف: ' + L + SP[0] + '\nواتساب: ' + L + SP[1] + '\nساعات العمل: يومياً ' + L + (HRS[S.store] ? HRS[S.store][0] : '') + '\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/'
         : 'Dear ' + f.name + ',\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ' + sv + ' at ' + st + ', ' + bw + '.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n' + st + '\n' + adr + '\nView on Google Maps: ' + SP[2] + '\nPhone: ' + SP[0] + '\nWhatsApp: ' + SP[1] + '\nOpening hours: Open daily, ' + (HRS[S.store] ? HRS[S.store][0] : '') + '\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/';
-      req = fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      req = fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae', { method: 'POST', signal: ac && ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name: f.name, email: f.email, phone: f.tel, service: sv, store: st, preferred_time: bw, language: f.lang, notes: f.notes, whatsapp_reminder: f.remind,
           page: AR ? 'Arabic booking assistant' : 'English booking assistant', _subject: 'Booking request: ' + sv + ' at ' + st, _template: 'table', _captcha: 'false', _honey: f._honey, _autoresponse: auto }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (String(j && j.success) !== 'true') throw {}; });
+        .then(function (j) { if (String(j && j.success) !== 'true') { console.warn('FormSubmit:', j && j.message); throw {}; } });
     }
     req
       .then(function () {
-        busy = false;
+        clearTimeout(tmo); busy = false;
         var data = { fn: esc(S.name.trim().split(' ')[0]), sv: esc(sv), st: esc(st), when: esc(when), mail: esc(mail), cmsg: T.waQ(sv, st, when) };
         S.svc = S.store = S.day = S.slot = S.notes = '';
         stack = [{ id: 'menu', echo: T.menu[0] }, { id: 'done', data: data }];
         render();
       })
       .catch(function (e) {
-        busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = T.send;
-        er.textContent = (e && e.m) || T.no;
+        clearTimeout(tmo); busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = T.send;
+        er.textContent = (e && e.name === 'AbortError') ? T.slow : ((e && e.m) || T.no);
       });
   }
 

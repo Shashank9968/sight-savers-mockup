@@ -307,14 +307,19 @@ if(bk){
     const cmsg=AR?'مرحباً Sight Savers Optics، لدي سؤال عن طلب موعدي ('+sv+'، '+st+'، '+when+').':'Hello Sight Savers Optics, I have a question about my appointment request ('+sv+', '+st+', '+when+').';
     const cf=$('[data-confirm]'),errAll=$('[data-err="all"]'),btns=$$('button[form="bkf"],#bkf [type=submit]');
     const fn=esc(nm.value.trim().split(' ')[0]),mail=em.value.trim();
-    const busy=b=>btns.forEach(x=>{x.disabled=b;if(b)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy');});
+    // FormSubmit can take 20-30 s to answer: say so on the button and under it, so the page never looks frozen
+    let stat=$('.bk-status');if(!stat){stat=document.createElement('p');stat.className='small muted bk-status';stat.setAttribute('aria-live','polite');errAll.before(stat);}
+    const busy=b=>{btns.forEach(x=>{if(!x.dataset.t)x.dataset.t=x.textContent;x.disabled=b;x.textContent=b?(AR?'جارٍ إرسال طلبك…':'Sending your request…'):x.dataset.t;if(b)x.setAttribute('aria-busy','true');else x.removeAttribute('aria-busy');});
+      stat.textContent=b?(AR?'قد يستغرق ذلك حتى 30 ثانية. يُرجى إبقاء هذه الصفحة مفتوحة.':'This can take up to 30 seconds. Please keep this page open.'):'';};
+    const ac=window.AbortController?new AbortController():null,tmo=setTimeout(()=>ac&&ac.abort(),45000);
     const f={name:nm.value.trim(),email:mail,tel:telNorm(tel.value),svc:S('svc').value,store:S('store').value,day:S('day').value,slot:S('slot').value,
       lang:$('#f-lang').value,notes:$('#f-notes').value.trim(),remind:bk.elements.remind.checked?'yes':'no',_honey:bk.elements._honey.value};
     const NO=AR?'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.':'Sorry, we could not send your request. Please try again, or book on WhatsApp.';
+    const SLOW=AR?'لم نتمكن من التأكد من إرسال طلبك. يُرجى الحجز عبر واتساب أدناه، أو المحاولة مرة أخرى بعد قليل.':'We could not confirm that your request was sent. Please book on WhatsApp below, or try again in a moment.';
     const WPB=window.SSO_WP&&window.SSO_WP.book;let req;
     busy(true);errAll.textContent='';
     if(WPB){
-      req=fetch(WPB.url,{method:'POST',credentials:'same-origin',body:new URLSearchParams(Object.assign({action:'sso_book',_wpnonce:WPB.nonce,page_lang:AR?'ar':'en'},f))})
+      req=fetch(WPB.url,{method:'POST',credentials:'same-origin',signal:ac&&ac.signal,body:new URLSearchParams(Object.assign({action:'sso_book',_wpnonce:WPB.nonce,page_lang:AR?'ar':'en'},f))})
         .then(r=>r.json()).then(j=>{if(!j||j.success!==true)throw {m:j&&j.data&&j.data.msg};});
     }else{
       // BD-15: phone, WhatsApp and Google Maps link as on the stores pages; the address is the store card's own line.
@@ -325,12 +330,12 @@ if(bk){
       const auto=AR
         ?`عزيزي/عزيزتي ${f.name}،\n\nشكراً لاختيارك سايت سيفرز للبصريات. لقد استلمنا طلب موعدك لخدمة ${sv} في فرع ${st}، ${arWhen}.\n\nهذا ليس موعداً مؤكداً بعد. سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.\n\nالفرع الذي اخترته\n${st}\n${adr}\nعرض على خرائط Google: ${SP[2]}\nالهاتف: ${L}${SP[0]}\nواتساب: ${L}${SP[1]}\nساعات العمل: يومياً ${L}${HRS[f.store][0]}\n\nمع أطيب التحيات،\nفريق سايت سيفرز للبصريات\nhttps://sightsaversoptics.ae/`
         :`Dear ${f.name},\n\nThank you for choosing Sight Savers Optics. We have received your appointment request for ${sv} at ${st}, ${when}.\n\nThis is not a confirmed appointment yet. Our team will message or call you to confirm the time.\n\nYour chosen store\n${st}\n${adr}\nView on Google Maps: ${SP[2]}\nPhone: ${SP[0]}\nWhatsApp: ${SP[1]}\nOpening hours: Open daily, ${HRS[f.store][0]}\n\nWarm regards,\nThe Sight Savers Optics Team\nhttps://sightsaversoptics.ae/`;
-      req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      req=fetch('https://formsubmit.co/ajax/info@sightsaversoptics.ae',{method:'POST',signal:ac&&ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({name:f.name,email:f.email,phone:f.tel,service:sv,store:st,preferred_time:when,language:f.lang,notes:f.notes,whatsapp_reminder:f.remind,
           page:AR?'Arabic booking page':'English booking page',_subject:'Booking request: '+sv+' at '+st,_template:'table',_captcha:'false',_honey:f._honey,_autoresponse:auto})})
-        .then(r=>r.json()).then(j=>{if(String(j&&j.success)!=='true')throw {};});
+        .then(r=>r.json()).then(j=>{if(String(j&&j.success)!=='true'){console.warn('FormSubmit:',j&&j.message);throw {};}});
     }
-    req.then(()=>{
+    req.then(()=>{clearTimeout(tmo);busy(false);
     cf.innerHTML=AR?`<span class="mono">تم إرسال الطلب</span><h2>تم إرسال طلب موعدك.</h2>
       <p class="lead">شكراً لك يا ${fn}. استلمنا طلبك لـ <b>${esc(sv)}</b> في <b>${esc(st)}</b>، ${esc(when)}. <b>هذا ليس موعداً مؤكداً بعد.</b> سيتواصل معك فريقنا برسالة أو اتصال لتأكيد الموعد.</p>
       <p>أرسلنا رسالة بتفاصيل طلبك إلى <b dir="ltr">${esc(mail)}</b>. لا يُعدّ موعدك مؤكداً إلا بعد تواصلنا معك.</p>
@@ -340,7 +345,7 @@ if(bk){
       <p>We’ve emailed the details of your request to <b>${esc(mail)}</b>. Your appointment is only confirmed once we’ve been in touch with you.</p>
       <div class="ctas" style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(cmsg)}" data-wa="${esc(cmsg)}">WhatsApp us about this request</a><a class="btn btn-line" href="index.html">Back to home</a></div>`;
     bk.classList.add('hide');cf.classList.remove('hide');$('.aside').classList.add('hide');$('.mbar')&&$('.mbar').classList.add('hide');cf.focus();window.scrollTo(0,cf.getBoundingClientRect().top+scrollY-100);
-    }).catch(e=>{busy(false);errAll.textContent=(e&&e.m)||NO;});
+    }).catch(e=>{clearTimeout(tmo);busy(false);errAll.textContent=(e&&e.name==='AbortError')?SLOW:((e&&e.m)||NO);});
   });
 }
 })();
