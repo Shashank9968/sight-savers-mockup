@@ -392,7 +392,18 @@ document.querySelectorAll('table.sp-tbl').forEach(t=>{const h=[...t.querySelecto
       if(!/^(SECTION|DIV)$/.test(sec.tagName)||sec.matches('.shx-hero,.xq1')||sec.querySelector('.pstory,.bf-scroll,.rv-track,.faq,form'))return;
       var box=sec.querySelector(':scope > .wrap')||sec, h=box.querySelector('h2'); if(!h)return;
       var intro=h.nextElementSibling; intro=intro&&intro.tagName==='P'?intro:h;
-      var keep=Math.round(intro.getBoundingClientRect().bottom-box.getBoundingClientRect().top+PEEK);
+      var top0=box.getBoundingClientRect().top, ib=intro.getBoundingClientRect().bottom-top0;
+      var keep=Math.round(ib+PEEK);
+      // the preview must show real words, not an empty gap or the corner of a chart:
+      // reach down to the end of the first text block below the intro (bounded)
+      var txt=[].slice.call(box.querySelectorAll('h3,p,li')).filter(function(e){var r=e.getBoundingClientRect();return r.height>0&&r.top-top0>ib+4&&e.textContent.trim().length>2;})[0];
+      if(txt)keep=Math.max(keep,Math.min(Math.round(txt.getBoundingClientRect().bottom-top0+56),Math.round(ib+PEEK+360)));
+      // never leave a button half-faded at the cut: lift the cut above it, or show it whole
+      [].slice.call(box.querySelectorAll('.btn,a.lnk')).forEach(function(b){var r=b.getBoundingClientRect(),t=r.top-top0,bt=r.bottom-top0;
+        if(r.height&&bt>keep-96&&t<keep)keep=t-ib>PEEK?Math.round(t-8):Math.round(bt+104);});
+      // a photo that would only show as a faded sliver: end the preview just above it
+      [].slice.call(box.querySelectorAll('img,picture,svg:not(.ico)')).forEach(function(m){var r=m.getBoundingClientRect(),t=r.top-top0;
+        if(r.height>60&&t<keep&&t>keep-140&&t-ib>24)keep=Math.round(t-8);});
       if(box.scrollHeight-keep<260)return; // not worth a toggle
       box.id=box.id||'rm-'+(++n);
       box.style.setProperty('--rm-h',keep+'px');

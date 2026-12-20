@@ -331,3 +331,28 @@ html body main a.ab-tl:not(#_#_#_#_){padding-block:10px;-webkit-box-decoration-b
 
 /* Vision care "How it works": three steps on one line */
 @media (min-width:1024px){html body main .sv2-steps:not(#_#_#_#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}html body main .sv2-steps>li:not(#_#_#_#_):not(#_){align-items:start!important;align-content:start!important}html body main .sv2-steps>li>.sv2-num:not(#_#_#_#_):not(#_){grid-column:1!important;grid-row:1!important;align-self:center!important}}
+
+/* ===== mobile audit (Dec 18) ===== */
+/* Arabic header: the "English" switch is wider than "العربية" and pushed the logo off-screen at 360-390; show "EN" on phones (link text stays "English" for screen readers) */
+.info-lang-btn .ll-short{display:none}
+@media (max-width:420px){
+  html[dir=rtl] body .hdr .hr .info-lang-btn .ll-full{display:none}
+  html[dir=rtl] body .hdr .hr .info-lang-btn .ll-short{display:inline;letter-spacing:.04em}
+}
+/* reviews carousel now runs right-to-left in Arabic: point the arrows the reading way */
+html[dir=rtl] body .rv-btn svg{transform:scaleX(-1)}
+/* drawer "About us" arrow in Arabic */
+html[dir=rtl] body .drawer .panel a > span > .ico:not(#_#_#_#_){transform:scaleX(-1)!important}
+/* closing Book / WhatsApp pair on Vision care: stack full width on phones instead of squeezing onto two lines */
+@media (max-width:480px){
+  html body main .sv2-end .sv2-cta:not(#_#_#_#_){flex-wrap:wrap!important}
+  html body main .sv2-end .sv2-cta .btn:not(#_#_#_#_){flex:1 1 100%!important;white-space:nowrap}
+}
+/* Arabic small print: 14px Arabic reads smaller than Latin, lift what people need to read to 16px */
+html[lang=ar] body :is(.f-hrs,.shx-eyebrow,.tl-count,.tl-privacy,.tl-disc,.act-t > span,.stc-sub,.shx-award,.hq-chip):not(#_#_#_#_#_){font-size:16px!important}
+/* full-width buttons (booking form, WhatsApp box) wrapped onto two lines at 360-400 */
+@media (max-width:400px){html body main .btn.btn-block:not(#_#_#_#_){font-size:17px!important;padding-inline:14px!important;white-space:nowrap}}
+/* long external web address on keratoconus ran past the screen edge at 360 */
+html body main .lx-bext > span[style]:not(#_#_#_#_){white-space:normal!important;overflow-wrap:anywhere}
+/* small print people need to read: opening hours, tool steps and notes, branch addresses (both languages) */
+html body :is(.f-hrs,.f-hrs .notranslate,.tl-count,.tl-privacy,.tl-disc,.act-t > span,.stc-sub):not(#_#_#_#_#_){font-size:16px!important}

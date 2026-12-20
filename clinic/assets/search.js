@@ -37,7 +37,7 @@ function prep(d){d._t=toks(d.title+' '+(d.t_ar||''));d._b=toks(d.brand||'');d._a
 const ROOT=(document.documentElement.getAttribute('data-root')||'');
 // page links in the index are relative to the language root; pages in a subfolder (stores/) need ../ in front
 const UP=AR?ROOT.replace(/^\.\.\//,''):ROOT;
-const tt=d=>AR&&d.t_ar?d.t_ar:d.title, bb=d=>AR&&d.b_ar?d.b_ar:(d.body||''), im=d=>d.image?ROOT+d.image:'';
+const tt=d=>AR&&d.t_ar?d.t_ar.replace(/([A-Za-z])-([A-Za-z])/g,'$1\u2011$2'):d.title, bb=d=>AR&&d.b_ar?d.b_ar:(d.body||''), im=d=>d.image?ROOT+d.image:'';
 function load(){if(IDX)return Promise.resolve(IDX);if(loading)return loading;
   loading=fetch((document.documentElement.getAttribute('data-root')||'./').replace(/\/?$/, '/')+'assets/search-index.json'+(V?'?v='+V:'')).then(r=>r.json()).then(j=>{j.docs.forEach(prep);j._s=j.suggest.map(s=>({s,_t:toks(s)}));IDX=j;return j;});return loading;}
 function scoreDoc(d,qt){let total=0,matched=0,need=0;

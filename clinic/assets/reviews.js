@@ -8,18 +8,19 @@
         st = root.querySelector(".rv-status"),
         fmt = root.getAttribute("data-rv-status") || "Review {n} of {t}",
         more = root.getAttribute("data-rv-more") || "Read more",
-        less = root.getAttribute("data-rv-less") || "Show less", cur = -1;
-    function off(i) { return sl[i].offsetLeft - sl[0].offsetLeft; }
+        less = root.getAttribute("data-rv-less") || "Show less", cur = -1,
+        dir = getComputedStyle(tr).direction === "rtl" ? -1 : 1; // RTL: scrollLeft runs 0 → negative
+    function off(i) { return Math.abs(sl[i].offsetLeft - sl[0].offsetLeft); }
     function max() { return tr.scrollWidth - tr.clientWidth; }
     function idx() {
-      var x = tr.scrollLeft, best = 0;
+      var x = Math.abs(tr.scrollLeft), best = 0;
       if (x >= max() - 2 && max() > 2) return n - 1; // last card can't reach the start edge
       for (var k = 1; k < n; k++) if (Math.abs(off(k) - x) < Math.abs(off(best) - x)) best = k;
       return best;
     }
     function go(i) {
       i = Math.max(0, Math.min(n - 1, i));
-      tr.scrollTo({ left: Math.min(off(i), max()), behavior: rm.matches ? "auto" : "smooth" });
+      tr.scrollTo({ left: dir * Math.min(off(i), max()), behavior: rm.matches ? "auto" : "smooth" });
     }
     function sync() {
       root.classList.toggle("rv-fit", max() <= 2);
@@ -52,11 +53,11 @@
     dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
     tr.addEventListener("keydown", function (e) {
       var k = e.key;
-      if (k === "ArrowRight") go(idx() + 1); else if (k === "ArrowLeft") go(idx() - 1);
+      if (k === "ArrowRight") go(idx() + dir); else if (k === "ArrowLeft") go(idx() - dir);
       else if (k === "Home") go(0); else if (k === "End") go(n - 1); else return;
       e.preventDefault();
     });
-    addEventListener("resize", function () { var i = cur; cur = -1; tr.scrollLeft = Math.min(off(Math.max(0, i)), max()); clampCheck(); sync(); });
+    addEventListener("resize", function () { var i = cur; cur = -1; tr.scrollLeft = dir * Math.min(off(Math.max(0, i)), max()); clampCheck(); sync(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(clampCheck);
     clampCheck();
     sync();
