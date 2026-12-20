@@ -240,10 +240,17 @@ if(bk){
   const onlyNote=document.createElement('p');onlyNote.className='small muted only-note';onlyNote.hidden=true;
   onlyNote.textContent=AR?'نركّب العدسات السكليرالية وعدسات Ortho‑K في فرع برجمان فقط.':'Scleral lenses and Ortho‑K are fitted at our BurJuman store only.';
   const stIn=bk.querySelector('input[name=store]'),stGrp=stIn&&stIn.closest('[role=radiogroup]');if(stGrp)stGrp.after(onlyNote);
+  // and the other way round: with Al Karama or DIP chosen, those two services are hidden, with a one-line pointer to BurJuman
+  const svNote=document.createElement('p');svNote.className='small muted only-note';svNote.hidden=true;
+  svNote.textContent=AR?'العدسات السكليرالية وعدسات Ortho‑K متوفرة في فرع برجمان فقط.':'Scleral lenses and Ortho‑K are available at our BurJuman store only.';
+  const svIn=bk.querySelector('input[name=svc]'),svGrp=svIn&&svIn.closest('[role=radiogroup]');if(svGrp)svGrp.after(svNote);
   function storeRule(){const sv=S('svc'),only=sv&&ONLY[sv.value];
     $$('input[name=store]',bk).forEach(r=>{const off=!!only&&r.value!==only;r.closest('label').hidden=off;r.disabled=off;if(off&&r.checked)r.checked=false;});
     if(only){const r=bk.querySelector('input[name=store][value="'+only+'"]');if(r)r.checked=true;}
-    onlyNote.hidden=!only;}
+    onlyNote.hidden=!only;
+    const st=S('store');let gone=0;
+    $$('input[name=svc]',bk).forEach(r=>{const off=!!st&&!!ONLY[r.value]&&ONLY[r.value]!==st.value;r.closest('label').hidden=off;r.disabled=off;if(off){gone++;if(r.checked)r.checked=false;}});
+    svNote.hidden=!gone;}
   function upd(){
     storeRule();setSlots();
     const sv=S('svc'),st=S('store'),dy=S('day'),sl=S('slot');
