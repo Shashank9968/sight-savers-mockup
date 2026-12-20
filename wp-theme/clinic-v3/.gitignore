@@ -1,0 +1,8 @@
+sight-savers-optics/parts/
+sight-savers-optics/templates/
+sight-savers-optics/assets/
+sight-savers-optics/inc/pages.php
+sight-savers-optics/inc/stubs.php
+preview/
+pages.json
+__pycache__/
