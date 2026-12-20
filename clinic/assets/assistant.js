@@ -15,9 +15,9 @@
     back: 'رجوع', main: 'القائمة الرئيسية',
     qSvc: 'ما الخدمة التي تودّ حجزها؟', qStore: 'أي فرع تودّ زيارته؟', qDay: 'أي يوم يناسبك؟', qTime: 'أي وقت يناسبك يوم ',
     noTimes: 'لا توجد أوقات متاحة اليوم. يُرجى اختيار يوم آخر.', otherDay: 'اختر يوماً آخر',
-    qDetails: 'بياناتك، ليتواصل معك فريقنا لتأكيد الموعد.', name: 'الاسم الكامل', tel: 'الجوال (واتساب)', telHint: 'جوال إماراتي، مثال: 050 123 4567',
+    qDetails: 'بياناتك، ليتواصل معك فريقنا لتأكيد الموعد.', name: 'الاسم الكامل', tel: 'الجوال (واتساب)', cc: 'رمز الدولة', telHint: 'اختر رمز الدولة، ثم اكتب رقمك، مثال: 050 123 4567. يمكنك أيضاً كتابة الرقم كاملاً مع + في أوله.',
     email: 'البريد الإلكتروني', notes: 'ملاحظات (اختياري)', next: 'متابعة',
-    eName: 'أدخل اسمك.', eTel: 'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو رقماً دولياً يبدأ بـ +.', eMail: 'أدخل بريدك الإلكتروني، مثل name@example.com.',
+    eName: 'أدخل اسمك.', eTel: 'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو اختر رمز دولة أخرى.', eTelCc: 'تحقّق من الرقم: اكتبه بعد رمز الدولة المختار، أو اكتبه كاملاً مع + في أوله.', eMail: 'أدخل بريدك الإلكتروني، مثل name@example.com.',
     qReview: 'يُرجى مراجعة طلبك.', rSvc: 'الخدمة', rStore: 'الفرع', rTime: 'الوقت', rName: 'الاسم', rTel: 'الجوال', rMail: 'البريد الإلكتروني', rNotes: 'ملاحظات',
     send: 'اطلب هذا الموعد', sending: 'جارٍ الإرسال…', edit: 'تعديل البيانات',
     no: 'عذراً، تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى، أو الحجز عبر واتساب.', slow: 'لم نتمكن من التأكد من إرسال طلبك. يُرجى الحجز عبر واتساب، أو المحاولة مرة أخرى بعد قليل.',
@@ -46,9 +46,9 @@
     back: 'Back', main: 'Main menu',
     qSvc: 'Which service would you like to book?', qStore: 'Which store would you like to visit?', qDay: 'Which day suits you?', qTime: 'What time suits you on ',
     noTimes: 'No times left today. Please choose another day.', otherDay: 'Choose another day',
-    qDetails: 'Your details, so our team can confirm the time.', name: 'Full name', tel: 'Mobile (WhatsApp)', telHint: 'UAE mobile, e.g. 050 123 4567',
+    qDetails: 'Your details, so our team can confirm the time.', name: 'Full name', tel: 'Mobile (WhatsApp)', cc: 'Country code', telHint: 'Choose your country code, then type your number, e.g. 050 123 4567. Or type the full number starting with +.',
     email: 'Email', notes: 'Notes (optional)', next: 'Continue',
-    eName: 'Enter your name.', eTel: 'Enter a UAE mobile, e.g. 050 123 4567, or an international number starting with +.', eMail: 'Enter your email address, e.g. name@example.com.',
+    eName: 'Enter your name.', eTel: 'Enter a UAE mobile, e.g. 050 123 4567, or choose another country code.', eTelCc: 'Check the number: type it after the country code you chose, or type it in full starting with +.', eMail: 'Enter your email address, e.g. name@example.com.',
     qReview: 'Please check your request.', rSvc: 'Service', rStore: 'Store', rTime: 'Time', rName: 'Name', rTel: 'Mobile', rMail: 'Email', rNotes: 'Notes',
     send: 'Request this appointment', sending: 'Sending…', edit: 'Change details',
     no: 'Sorry, we could not send your request. Please try again, or book on WhatsApp.', slow: 'We could not confirm that your request was sent. Please book on WhatsApp, or try again in a moment.',
@@ -96,20 +96,31 @@
   function dayOf(v) { return new Date(v + 'T00:00:00Z'); }
   function dayLong(v) { var d = dayOf(v); return T.WDL[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + T.MO[d.getUTCMonth()]; }
   function whenTxt() { return S.day ? dayLong(S.day) + (S.slot ? T.comma + S.slot : '') : ''; }
-  var telNorm = function (v) {
-    var d = String(v).replace(/[\s().\/-]/g, ''), intl = /^(\+|00)/.test(d);
+  // country codes as on the Book page: code, English name, Arabic name
+  var CC = '971:UAE:الإمارات;966:Saudi Arabia:السعودية;968:Oman:عُمان;974:Qatar:قطر;973:Bahrain:البحرين;965:Kuwait:الكويت;91:India:الهند;92:Pakistan:باكستان;880:Bangladesh:بنغلاديش;94:Sri Lanka:سريلانكا;977:Nepal:نيبال;63:Philippines:الفلبين;20:Egypt:مصر;962:Jordan:الأردن;961:Lebanon:لبنان;963:Syria:سوريا;964:Iraq:العراق;970:Palestine:فلسطين;249:Sudan:السودان;212:Morocco:المغرب;216:Tunisia:تونس;213:Algeria:الجزائر;967:Yemen:اليمن;98:Iran:إيران;90:Türkiye:تركيا;44:United Kingdom:المملكة المتحدة;1:USA / Canada:الولايات المتحدة / كندا;7:Russia:روسيا;49:Germany:ألمانيا;33:France:فرنسا;39:Italy:إيطاليا;34:Spain:إسبانيا;31:Netherlands:هولندا;86:China:الصين;81:Japan:اليابان;82:South Korea:كوريا الجنوبية;62:Indonesia:إندونيسيا;60:Malaysia:ماليزيا;65:Singapore:سنغافورة;61:Australia:أستراليا;27:South Africa:جنوب أفريقيا;234:Nigeria:نيجيريا;254:Kenya:كينيا;251:Ethiopia:إثيوبيا;255:Tanzania:تنزانيا;256:Uganda:أوغندا'.split(';').map(function (x) { return x.split(':'); });
+  var CCS = CC.map(function (c) { return c[0]; }).sort(function (a, b) { return b.length - a.length; });
+  // '+971501234567' style, or '' when not a valid mobile. cc = the chosen country code (UAE by default).
+  var telNorm = function (v, cc) {
+    var c = cc || (S && S.cc) || '971', d = String(v).replace(/[\s().\/-]/g, ''), intl = /^(\+|00)/.test(d), k = null, i;
     d = d.replace(/^(\+|00)/, '');
     if (!/^\d+$/.test(d)) return '';
-    if (intl && d.indexOf('971') !== 0) return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : '';
-    d = d.replace(/^0/, '');
-    if (d.indexOf('971') === 0) d = d.slice(3).replace(/^0/, '');
-    return /^5\d{8}$/.test(d) ? '+971' + d : '';
+    if (intl) {
+      for (i = 0; i < CCS.length; i++) { if (d.indexOf(CCS[i]) === 0) { k = CCS[i]; break; } }
+      if (!k) return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : '';
+      c = k; d = d.slice(k.length);
+    } else {
+      d = d.replace(/^0/, '');
+      if (d.indexOf(c) === 0 && d.length >= c.length + 7) d = d.slice(c.length);
+    }
+    if (c !== '39') d = d.replace(/^0/, '');
+    if (c === '971') return /^5\d{8}$/.test(d) ? '+971' + d : '';
+    return /^\d{6,13}$/.test(d) && (c + d).length <= 15 ? '+' + c + d : '';
   };
   var telOk = function (v) { return !!telNorm(v); };
   var mailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
 
   /* ---------- state ---------- */
-  var S = { svc: '', store: '', day: '', slot: '', name: '', tel: '', email: '', notes: '' };
+  var S = { svc: '', store: '', day: '', slot: '', name: '', tel: '', cc: '971', email: '', notes: '' };
   var stack = [{ id: 'menu' }];
   var busy = false;
 
@@ -203,14 +214,20 @@
           (hint ? '<small id="sa-' + k + '-h">' + ph(hint) + '</small>' : '') + '<small class="sa-err" id="sa-' + k + '-e"></small></div>';
       };
       fm.innerHTML = fld('name', T.name, 'text', ' autocomplete="name" maxlength="100" required aria-describedby="sa-name-e"') +
-        fld('tel', T.tel, 'tel', ' inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="sa-tel-h sa-tel-e"', T.telHint) +
+        '<div class="sa-f"><label for="sa-tel">' + esc(T.tel) + '</label><div class="sa-telrow" dir="ltr">' +
+          '<select id="sa-cc" name="cc" aria-label="' + esc(T.cc) + '" autocomplete="tel-country-code">' +
+          CC.map(function (c) { return '<option value="' + c[0] + '" title="' + esc(AR ? c[2] : c[1]) + '">+' + c[0] + '</option>'; }).join('') + '</select>' +
+          '<input id="sa-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="sa-tel-h sa-tel-e"></div>' +
+          '<small id="sa-tel-h">' + ph(T.telHint) + '</small><small class="sa-err" id="sa-tel-e"></small></div>' +
         fld('email', T.email, 'email', ' autocomplete="email" dir="ltr" required aria-describedby="sa-email-e"') +
         fld('notes', T.notes) + '<button type="submit" class="sa-btn sa-next">' + esc(T.next) + '</button>';
       ['name', 'tel', 'email', 'notes'].forEach(function (k) { fm.elements[k].value = S[k]; fm.elements[k].addEventListener('input', function () { S[k] = this.value; }); });
+      fm.elements.cc.value = S.cc;
+      fm.elements.cc.addEventListener('change', function () { S.cc = this.value; });
       fm.addEventListener('submit', function (e) {
         e.preventDefault();
         var first = null;
-        [['name', !!S.name.trim(), T.eName], ['tel', telOk(S.tel), T.eTel], ['email', mailOk(S.email.trim()), T.eMail]].forEach(function (c) {
+        [['name', !!S.name.trim(), T.eName], ['tel', telOk(S.tel), S.cc !== '971' && !/^\s*(\+|00)/.test(S.tel) ? T.eTelCc : T.eTel], ['email', mailOk(S.email.trim()), T.eMail]].forEach(function (c) {
           var el = fm.elements[c[0]], er = fm.querySelector('#sa-' + c[0] + '-e');
           er.innerHTML = c[1] ? '' : ph(c[2]);
           if (c[1]) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); first = first || el; }
@@ -221,7 +238,7 @@
       return { say: esc(T.qDetails), body: fm };
     },
     review: function () {
-      var rows = [[T.rSvc, svcName()], [T.rStore, storeName()], [T.rTime, whenTxt()], [T.rName, S.name.trim()], [T.rTel, S.tel.trim()], [T.rMail, S.email.trim()]];
+      var rows = [[T.rSvc, svcName()], [T.rStore, storeName()], [T.rTime, whenTxt()], [T.rName, S.name.trim()], [T.rTel, telNorm(S.tel)], [T.rMail, S.email.trim()]];
       if (S.notes.trim()) rows.push([T.rNotes, S.notes.trim()]);
       var w = h('div', { class: 'sa-review' });
       w.innerHTML = '<dl>' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd' + (r[0] === T.rTel || r[0] === T.rMail ? ' dir="ltr"' : '') + '>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
