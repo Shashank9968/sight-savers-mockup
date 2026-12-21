@@ -527,7 +527,7 @@ function sso_bk_apply( $id, $act, $msg = '', $new_time = '' ) {
 	$b['status'] = 'confirm' === $act ? 'confirmed' : 'suggested';
 	foreach ( array( 'status', 'handled', 'msg', 'new_time' ) as $k ) {
 		if ( isset( $b[ $k ] ) ) {
-			update_post_meta( $id, '_sso_' . $k, $b[ $k ] );
+			update_post_meta( $id, '_sso_' . $k, wp_slash( $b[ $k ] ) );
 		}
 	}
 	sso_bk_team_note( $b, $b['status'] );
@@ -540,6 +540,8 @@ function sso_bk_render( $title, $inner, $code = 200 ) {
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=utf-8' );
 	header( 'X-Robots-Tag: noindex, nofollow' );
+	header( 'X-Frame-Options: DENY' ); // the Confirm button cannot be hidden inside another website
+	header( 'X-Content-Type-Options: nosniff' );
 	echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">'
 		. '<title>' . esc_html( $title ) . ' – Sight Savers Optics</title><style>'
 		. 'body{margin:0;background:#F4F2EF;font:16px/1.55 Helvetica,Arial,sans-serif;color:#1D242B}'
@@ -571,9 +573,9 @@ function sso_bk_page() {
 		sso_bk_render( 'Link not valid', '<p class="k">Booking</p><h1>This link is not valid or has expired.</h1><div class="msg err">Nothing was changed and no email was sent.</div><p>Open the booking in WordPress: <b>Bookings</b>, or ask the customer to book again.</p>', 403 );
 	}
 	$flash = '';
-	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-		$msg = isset( $r['msg'] ) ? mb_substr( sanitize_textarea_field( $r['msg'] ), 0, 2000 ) : '';
-		$nt  = isset( $r['new_time'] ) ? (string) $r['new_time'] : '';
+	if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$msg = isset( $r['msg'] ) && is_string( $r['msg'] ) ? mb_substr( sanitize_textarea_field( $r['msg'] ), 0, 2000 ) : '';
+		$nt  = isset( $r['new_time'] ) && is_string( $r['new_time'] ) ? $r['new_time'] : '';
 		if ( '' !== $nt && '' === sso_bk_new_time( $nt, false ) ) {
 			$nt = '';
 		}
@@ -586,7 +588,7 @@ function sso_bk_page() {
 	$st   = sso_bk_statuses()[ $b['status'] ];
 	$keep = '';
 	foreach ( array( 'id', 'act', 'exp', 'sig', '_wpnonce' ) as $k ) {
-		if ( isset( $r[ $k ] ) ) {
+		if ( isset( $r[ $k ] ) && is_string( $r[ $k ] ) ) {
 			$keep .= '<input type="hidden" name="' . $k . '" value="' . esc_attr( $r[ $k ] ) . '">';
 		}
 	}
@@ -726,7 +728,16 @@ function sso_book_handle() {
 	$err = function ( $en, $ar_msg, $code = 400 ) use ( $ar ) {
 		wp_send_json_error( array( 'msg' => $ar ? $ar_msg : $en ), $code );
 	};
-	// No nonce check: page caches serve expired nonces, which made real bookings fail. Spam: honeypot + 10 requests an hour per address.
+	// No nonce check: page caches serve expired nonces, which made real bookings fail, and the form is public (it acts for no
+	// logged-in user). Instead: requests from another website are refused, plus honeypot, 10 requests an hour per IP address
+	// and 5 bookings an hour per email address (each booking emails that address).
+	$bare   = function ( $url ) {
+		return preg_replace( '/^www\./', '', strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) );
+	};
+	$origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? $bare( (string) wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- only compared.
+	if ( '' !== $origin && $bare( home_url() ) !== $origin ) {
+		$err( 'Sorry, we could not send your request.', 'عذراً، تعذّر إرسال طلبك.', 403 );
+	}
 	$ip_key = 'sso_bk_rate_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$hits   = (int) get_transient( $ip_key );
 	if ( $hits >= 10 ) {
@@ -734,7 +745,7 @@ function sso_book_handle() {
 	}
 	set_transient( $ip_key, $hits + 1, HOUR_IN_SECONDS );
 	$in = function ( $k ) {
-		return isset( $_POST[ $k ] ) ? trim( (string) wp_unslash( $_POST[ $k ] ) ) : ''; // phpcs:ignore WordPress.Security -- sanitized per field below; nonce checked above.
+		return isset( $_POST[ $k ] ) && is_string( $_POST[ $k ] ) ? trim( wp_unslash( $_POST[ $k ] ) ) : ''; // phpcs:ignore WordPress.Security -- sanitized per field below.
 	};
 	if ( '' !== $in( '_honey' ) ) {
 		$err( 'Sorry, we could not send your request.', 'عذراً، تعذّر إرسال طلبك.' );
@@ -763,11 +774,15 @@ function sso_book_handle() {
 	if ( $day < $dxb->format( 'Y-m-d' ) || ( $day === $dxb->format( 'Y-m-d' ) && $slot <= $dxb->format( 'H:i' ) ) ) {
 		$err( 'That day or time has already passed. Please choose another time.', 'هذا اليوم أو الوقت قد مضى. يُرجى اختيار وقت آخر.' );
 	}
-	if ( '' === $name || strlen( $name ) > 100 ) {
+	if ( $day > ( clone $dxb )->modify( '+31 days' )->format( 'Y-m-d' ) ) { // the page offers the next 14 days
+		$err( 'Please choose a service, a store, a day and a time.', 'يُرجى اختيار خدمة وفرع ويوم ووقت.' );
+	}
+	// The name is printed in emails to the address given: no links in it.
+	if ( '' === $name || mb_strlen( $name ) > 100 || preg_match( '#://|www\.|@#i', $name ) ) {
 		$err( 'Enter your name.', 'أدخل اسمك.' );
 	}
 	$tel_d = preg_replace( '/[\s().\/-]/', '', $tel ); // the page sends +971501234567 or +<country><number> (assets/app.js)
-	if ( ! preg_match( '/^(?:\+?971|0)?5\d{8}$/', $tel_d ) && ! preg_match( '/^(?:\+|00)[1-9]\d{7,14}$/', $tel_d ) ) {
+	if ( strlen( $tel ) > 40 || ( ! preg_match( '/^(?:\+?971|0)?5\d{8}$/', $tel_d ) && ! preg_match( '/^(?:\+|00)[1-9]\d{7,14}$/', $tel_d ) ) ) {
 		$err( 'Enter a UAE mobile, e.g. 050 123 4567, or a number starting with +.', 'أدخل رقم جوال إماراتي، مثل 050 123 4567، أو رقماً يبدأ بـ +.' );
 	}
 	if ( ! is_email( $email ) ) {
@@ -813,16 +828,22 @@ function sso_book_handle() {
 	if ( $dup ) {
 		wp_send_json_success();
 	}
+	$mail_key  = 'sso_bk_mail_' . md5( strtolower( $email ) );
+	$mail_hits = (int) get_transient( $mail_key );
+	if ( $mail_hits >= 5 ) {
+		$err( 'Too many requests. Please book on WhatsApp.', 'طلبات كثيرة. يُرجى الحجز عبر واتساب.', 429 );
+	}
+	set_transient( $mail_key, $mail_hits + 1, HOUR_IN_SECONDS );
 	// 0) Save the booking (private, status pending).
 	$meta = array();
 	foreach ( $b as $k => $v ) {
-		$meta[ '_sso_' . $k ] = $v;
+		$meta[ '_sso_' . $k ] = wp_slash( $v );
 	}
 	$id = wp_insert_post(
 		array(
 			'post_type'   => 'sso_booking',
 			'post_status' => 'private',
-			'post_title'  => $name,
+			'post_title'  => wp_slash( $name ),
 			'meta_input'  => $meta,
 		),
 		true

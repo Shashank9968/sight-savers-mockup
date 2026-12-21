@@ -211,12 +211,27 @@ def copy_assets(src, theme):
         ('app.js', "var page=(location.pathname.match(/([^\\/]*?)(?:\\.html)?$/)||[])[1]||'index';",
          "var page=(window.SSO_WP&&window.SSO_WP.page)||(location.pathname.match(/([^\\/]*?)(?:\\.html)?$/)||[])[1]||'index';"),
         # chat bubble hidden on phones on the booking and search pages: /book/ and /search/ too
-        # WhatsApp number and store phones / map links can be changed in wp-admin (inc/content.php -> SSO_WP.wa / .sp)
+        # WhatsApp number can be changed in wp-admin (inc/content.php -> SSO_WP.wa)
         ('app.js', "const WA='971567103775';", "const WA=(window.SSO_WP&&window.SSO_WP.wa)||'971567103775';"),
-        ('app.js', "const SP={karama:", "const SP=(window.SSO_WP&&window.SSO_WP.sp)||{karama:"),
         ('assistant.js', "if (/(?:^|\\/)(?:book|search)\\.html$/.test(location.pathname))",
          "if (/(?:^|\\/)(?:book|search)(?:\\.html|\\/)$/.test(location.pathname))"),
     ]
+    # The static site sends bookings through FormSubmit. In the theme they only ever go to inc/booking.php, so visitor data
+    # cannot reach a third party: without the handler's address the visitor gets the 'send it on WhatsApp' message.
+    for f, start, end, new in (
+        ('app.js', "    }else{\n      // BD-15: phone, WhatsApp", "    req.then(()=>{clearTimeout(tmo)",
+         "    }else{req=Promise.reject(new Error('booking address missing'));}\n"),
+        ('assistant.js', "    } else {\n      /* static site: the Book page's FormSubmit", "    req\n      .then(function () { clearTimeout(tmo)",
+         "    } else { req = Promise.reject(new Error('booking address missing')); }\n"),
+    ):
+        p = os.path.join(adir, f)
+        s = rd(p).replace('\r\n', '\n')
+        if s.count(start) != 1 or s.count(end) != 1:
+            sys.exit(f'FormSubmit block in {f} did not match')
+        s = s[:s.index(start)] + new + s[s.index(end):]
+        if 'formsubmit.co' in s:
+            sys.exit(f'{f} still calls FormSubmit')
+        wr(p, s)
     for f, old, new in patches:
         p = os.path.join(adir, f)
         s = rd(p)

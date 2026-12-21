@@ -189,7 +189,9 @@ function sso_allowed( $orig ) {
 		$a[ $tag ] = isset( $a[ $tag ] ) ? $a[ $tag ] : array();
 		preg_match_all( '/([\w-]+)=/', $t[2], $at );
 		foreach ( $at[1] as $n ) {
-			$a[ $tag ][ strtolower( $n ) ] = true;
+			if ( 0 !== stripos( $n, 'on' ) ) { // never an event handler (onclick, onerror ...)
+				$a[ $tag ][ strtolower( $n ) ] = true;
+			}
 		}
 	}
 	return $a;
@@ -344,11 +346,11 @@ function sso_admin_row( $g, $id, $r, $s ) {
 	if ( 'i' === $r['k'] ) {
 		$aid  = isset( $cur['img'] ) ? (int) $cur['img'] : 0;
 		$orig = sso_asset( preg_replace( '#^assets/#', '', $r['src'] ) );
-		$cur  = $aid ? wp_get_attachment_image_url( $aid, 'medium' ) : $orig;
+		$pic  = $aid ? wp_get_attachment_image_url( $aid, 'medium' ) : $orig;
 		$alt  = function ( $l ) use ( $cur, $r ) {
 			return isset( $cur[ 'alt_' . $l ] ) ? $cur[ 'alt_' . $l ] : html_entity_decode( isset( $r[ $l ] ) ? $r[ $l ] : '', ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		};
-		echo '<td colspan="2"><div class="sso-img" data-orig="' . esc_url( $orig ) . '"><img src="' . esc_url( $cur ? $cur : $orig ) . '" alt="">'
+		echo '<td colspan="2"><div class="sso-img" data-orig="' . esc_url( $orig ) . '"><img src="' . esc_url( $pic ? $pic : $orig ) . '" alt="">'
 			. '<input type="hidden" class="id" name="f[' . (int) $id . '][img]" value="' . ( $aid ? (int) $aid : '' ) . '">'
 			. '<button type="button" class="button sso-pick">Choose photo</button><button type="button" class="button sso-orig">Use original photo</button>'
 			. '<p class="h">The photo is shown in the same frame and size as the original. Pick a photo with a similar shape.</p>'

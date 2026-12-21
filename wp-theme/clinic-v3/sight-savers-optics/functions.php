@@ -116,8 +116,30 @@ add_filter(
 	'pre_get_document_title',
 	function ( $title ) {
 		$p = sso_page();
-		return $p ? $p['title'] : $title;
+		return $p ? esc_html( $p['title'] ) : $title;
 	}
+);
+
+/* <html> attributes: the page's own language, whatever the WordPress site language is. Arabic pages opt out of browser translation. */
+add_filter(
+	'language_attributes',
+	function ( $out ) {
+		$p = sso_page();
+		if ( ! $p ) {
+			return is_404() ? 'lang="en" dir="ltr"' : $out; // shop, blog and login pages follow the WordPress site language
+		}
+		return 'ar' === $p['lang'] ? 'lang="ar" dir="rtl" translate="no"' : 'lang="en" dir="ltr"';
+	},
+	5
+);
+
+/* Site pages do not use the page builder or shop styles, so leave out the body classes those styles hang on. */
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		return sso_page() ? array_values( preg_grep( '/^(?:elementor|woocommerce)/', $classes, PREG_GREP_INVERT ) ) : $classes;
+	},
+	99
 );
 
 /* Base CSS for pages without site data (404 / fallback): the home page list. */
@@ -323,6 +345,30 @@ add_action(
 	},
 	100
 );
+
+/**
+ * Site pages have no shop, coupon or Contact Form 7 content: do not load those plugins' CSS/JS there (their global
+ * styles can change the design, and they pull in jQuery). Shop, cart and other plugin pages keep everything.
+ */
+function sso_drop_plugin_assets() {
+	if ( ! sso_page() ) {
+		return;
+	}
+	$pattern = '#/plugins/(?:woocommerce[\w-]*|contact-form-7|wt-smart-coupons[\w-]*)/#';
+	foreach ( wp_styles()->queue as $h ) {
+		if ( isset( wp_styles()->registered[ $h ] ) && preg_match( $pattern, (string) wp_styles()->registered[ $h ]->src ) ) {
+			wp_dequeue_style( $h );
+		}
+	}
+	foreach ( wp_scripts()->queue as $h ) {
+		if ( isset( wp_scripts()->registered[ $h ] ) && preg_match( $pattern, (string) wp_scripts()->registered[ $h ]->src ) ) {
+			wp_dequeue_script( $h );
+		}
+	}
+}
+add_action( 'wp_enqueue_scripts', 'sso_drop_plugin_assets', 9999 );
+add_action( 'wp_footer', 'sso_drop_plugin_assets', 1 ); // anything a plugin adds late
+
 remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
 remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
@@ -390,6 +436,7 @@ add_action(
 	9
 );
 
+require get_template_directory() . '/inc/harden.php';
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/booking.php';
 require get_template_directory() . '/inc/content.php';
