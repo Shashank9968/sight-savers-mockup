@@ -10,7 +10,7 @@ page can be changed in English and Arabic, plus the phone numbers, WhatsApp, ema
 Build (from a checkout with clinic/):
 
 ```
-python -X utf8 build_wp.py <path to clinic> sight-savers-optics --version 3.2.1
+python -X utf8 build_wp.py <path to clinic> sight-savers-optics --version 3.2.2
 python -X utf8 editable.py sight-savers-optics --pages pages.json --old v213-content-defaults.php
 python -X utf8 prune.py sight-savers-optics        # drop images no page uses
 python -X utf8 render.py                           # optional: preview/ as WordPress would serve it
@@ -18,6 +18,13 @@ python -X utf8 render.py                           # optional: preview/ as WordP
 
 Then zip `sight-savers-optics/` (forward-slash paths) and upload it in WordPress (Appearance → Themes → Add New → Upload,
 "Replace current with uploaded"). On the next wp-admin visit the theme creates any pages that are new in this version.
+
+## Browser caching (3.2.2)
+
+`assets.htaccess` is copied into the theme as `assets/.htaccess`. Apache reads it for the theme's
+assets folder only: pictures, icons and fonts are kept by visitors' browsers for 30 days. CSS, JS
+and the pages themselves are not affected. If a picture is replaced under the same file name,
+returning visitors can see the old one for up to 30 days, so give replaced pictures a new name.
 
 ## Security (3.2.0)
 

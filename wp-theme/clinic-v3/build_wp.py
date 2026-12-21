@@ -206,6 +206,8 @@ def copy_assets(src, theme):
     if os.path.exists(os.path.join(src, 'favicon.ico')):
         shutil.copyfile(os.path.join(src, 'favicon.ico'), os.path.join(adir, 'favicon.ico'))
     shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wp-shim.js'), os.path.join(adir, 'wp-shim.js'))
+    # browsers keep pictures and fonts for 30 days (Apache reads this file; it covers the assets folder only)
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets.htaccess'), os.path.join(adir, '.htaccess'))
     patches = [
         # 'Read more' folds pick the page from the file name; WordPress addresses end in '/', so use the page key
         ('app.js', "var page=(location.pathname.match(/([^\\/]*?)(?:\\.html)?$/)||[])[1]||'index';",
