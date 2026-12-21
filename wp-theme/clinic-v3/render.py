@@ -42,7 +42,8 @@ for k,p in P.items():
     sw={'home':'/','theme':TH,'page':key,'lang':lang,'urls':urls,'langRedirect':False,'book':{'url':'/wp-admin/admin-post.php','nonce':'test'}}
     js=f'<script>window.SSO_WP={json.dumps(sw,ensure_ascii=False)};</script><script src="{TH}/assets/wp-shim.js"></script>'+''.join(f'<script{" defer" if s["defer"] else ""} src="{TH}/assets/{s["src"]}"></script>' for s in p['js'])
     rob=f'<meta name="robots" content="{p["robots"]}">' if p['robots'] else ''
-    html=(f'<!doctype html><html lang="{lang}" dir="{p["dir"]}" data-theme="p2" data-root="{TH}/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{p["title"]}</title><meta name="description" content="{p["desc"]}">{rob}{extra}{css}{hj}<script>{p["head_js"]}</script></head>'
+    NT=' translate="no"'  # as header-ar.php
+    html=(f'<!doctype html><html lang="{lang}" dir="{p["dir"]}"{NT if lang=="ar" else ""} data-theme="p2" data-root="{TH}/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{p["title"]}</title><meta name="description" content="{p["desc"]}">{rob}{extra}{css}{hj}<script>{p["head_js"]}</script></head>'
           f'<body class="{p["body_class"]}">{body}{js}</body></html>')
     out=os.path.join(O,u(key,lang).strip('/'),'index.html')
     os.makedirs(os.path.dirname(out),exist_ok=True); open(out,'w',encoding='utf-8').write(html)

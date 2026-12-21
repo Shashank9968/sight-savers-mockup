@@ -7,6 +7,9 @@ P=json.load(open('wp3/pages.json',encoding='utf-8'))['pages']
 paths=[]
 for k in P:
     l,key=k.split('/',1); p=('ar/' if l=='ar' else '')+('' if key=='index' else key+'/'); paths.append('/'+p)
+# optional shard 'i/n' so the pages can be checked in parallel parts
+if len(sys.argv)>1:
+    i,n=map(int,sys.argv[1].split('/')); paths=paths[i::n]
 exists=lambda path: os.path.exists('wp3/preview'+path+('index.html' if path.endswith('/') else ''))
 bad_total=0
 with sync_playwright() as pw:
@@ -30,4 +33,4 @@ with sync_playwright() as pw:
         print(('OK  ' if not n else 'BAD ')+path, '' if not n else {'http':fails[:5],'js':errs[:3],'links':sorted(broken)[:6]})
         pg.close()
     b.close()
-print('PROBLEMS',bad_total)
+print('PAGES',len(paths),'PROBLEMS',bad_total)
