@@ -375,3 +375,8 @@ html body main [data-confirm] .bk-dlv:not(#_#_#_#_){font-size:17px!important;mar
 html body .xq1:not(#_#_#_#_){isolation:isolate;background:linear-gradient(180deg,#a9b2bc 0%,#7d8894 38%,#465260 100%)}
 html body .xq1 picture:not(#_#_#_#_),html body .xq1 img.bg:not(#_#_#_#_),html body .xq1 .xq-iris:not(#_#_#_#_){display:none!important}
 }
+/* DXB Picks "Outstanding Optician 2026" rosette beside the hero Book button (home page, EN + AR). The badge is DXB Picks' own image. */
+html body .xq-cta:not(#_#_#_#_){display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px}
+html body .xq-award:not(#_#_#_#_){display:block;line-height:0;flex:none}
+html body .xq-award img:not(#_#_#_#_){display:block;width:120px;height:auto;max-width:none}
+@media (max-width:760px){html body .xq-award img:not(#_#_#_#_){width:92px}}
