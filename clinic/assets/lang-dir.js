@@ -16,7 +16,24 @@
     return origDir;
   }
 
+  /* A browser translating our Arabic page to English (or English to Arabic) gives wrong names and wording
+     (Karama became "dignity"). We have our own page in that language, so open it instead. */
+  var moved = false;
+  function ownPage() {
+    var from = prim(origLang), to = prim(html.getAttribute('lang'));
+    if (moved || from === to || !/^(en|ar)$/.test(from) || !/^(en|ar)$/.test(to)) return;
+    var a = document.querySelector('a.info-lang-btn[hreflang="' + to + '"]');
+    if (!a) return; // header not parsed yet: apply() runs again when it is
+    try {
+      if (Date.now() - (+sessionStorage.getItem('sso-own') || 0) < 5000) return; // never bounce back and forth
+      sessionStorage.setItem('sso-own', String(Date.now()));
+    } catch (e) { return; }
+    moved = true;
+    location.replace(a.href);
+  }
+
   function apply() {
+    ownPage();
     var d = want();
     if (html.getAttribute('dir') !== d) html.setAttribute('dir', d); // guarded: no observer loop
     var a = document.getElementById('sso-assist');
