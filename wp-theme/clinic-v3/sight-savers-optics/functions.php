@@ -438,6 +438,7 @@ add_action(
 
 require get_template_directory() . '/inc/harden.php';
 require get_template_directory() . '/inc/redirects.php';
+require get_template_directory() . '/inc/sitemap.php';
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/booking.php';
 require get_template_directory() . '/inc/content.php';
