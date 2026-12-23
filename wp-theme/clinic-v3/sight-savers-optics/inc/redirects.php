@@ -11,9 +11,9 @@ function sso_old_pages() {
 	return array(
 		'rta-eye-test'              => array( 'eye-tests', '#rta' ),
 		'low-vision-aids'           => array( 'low-vision', '' ),
-		'ocutech-2'                 => array( 'low-vision', '' ),
+		'ocutech-2'                 => array( 'low-vision', '#ocutech' ),
 		'eyepal'                    => array( 'keratoconus', '' ),
-		'eaglet'                    => array( 'keratoconus', '' ),
+		'eaglet'                    => array( 'keratoconus', '#tech' ),
 		'speciality-contact-lenses' => array( 'specialty', '' ),
 		'safety-glasses'            => array( 'eyewear', '' ),
 		'contact-us'                => array( 'stores', '' ),
